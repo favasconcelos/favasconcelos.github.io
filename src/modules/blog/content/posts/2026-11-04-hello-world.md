@@ -8,7 +8,7 @@ draft: false
 
 Hiho, I'm Felipe. I'm a Senior Software Engineer and Frontend Chapter Lead at adidas, based in Zaragoza, Spain, originally from Recife, Brazil.
 
-This is the first post on the new blog. Nothing fancy, just a quick note on why it exists.
+This is the first post on the new blog.
 
 ## Why a blog
 

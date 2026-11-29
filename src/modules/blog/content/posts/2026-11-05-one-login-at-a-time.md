@@ -1,12 +1,12 @@
 ---
 title: 'One login at a time: refreshing AWS SSO inside OpenCode'
 date: 2026-11-05
-summary: 'The hard part of the Bedrock auth plugin is not aws sso login; it is single-flight refresh, late-arriving config, and guarding the right tool calls.'
+summary: 'The hard part of the Bedrock auth plugin is single-flight refresh, late-arriving config, and guarding the right tool calls.'
 tags: [aws, opencode, tooling]
 draft: false
 ---
 
-The failure has a familiar shape. A long OpenCode session is going well, then a Bedrock request comes back with an authentication error. The SSO session expired. You run `aws sso login --profile <name>`, a browser opens, you approve, and the session works again. Tomorrow it happens again.
+A long OpenCode session is going well, then a Bedrock request comes back with an authentication error. The SSO session expired. You run `aws sso login --profile <name>`, a browser opens, you approve, and the session works again. Tomorrow it happens again.
 
 [`opencode-aws-bedrock-auth`](https://npmx.dev/package/opencode-aws-bedrock-auth) automates that. It checks the session at startup and before `shell` and `subagent` tool calls. A successful check is cached for 20 minutes; a failed one is retried on the next call. If the credentials are invalid, it runs `aws sso login` for the configured profile.
 
