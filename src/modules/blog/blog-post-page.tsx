@@ -28,7 +28,7 @@ function PostView({ post }: { post: Post }) {
   return (
     <PageShell>
       <Link to="/blog" className="text-text-muted hover:text-accent text-sm transition-colors duration-200">
-        ← {blog.backToPosts}
+        {blog.backToPosts}
       </Link>
 
       <article className="mt-8" lang="en">

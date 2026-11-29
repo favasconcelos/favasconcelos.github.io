@@ -2,18 +2,16 @@ import type { Translation } from '@/shared/i18n/types';
 
 export const br: Translation = {
   meta: {
-    description:
-      'Felipe Vasconcelos — Engenheiro de Software Sênior e Líder do Frontend Chapter na adidas. Construindo plataformas de micro-frontends, ferramentas de desenvolvimento com IA e sistemas cloud-native.',
+    description: 'Engenheiro de Software Sênior e Líder do Frontend Chapter na adidas. Construo plataformas de micro-frontends, ferramentas de IA e sistemas cloud-native.',
     ogTitle: 'Felipe Vasconcelos — Engenheiro de Software Sênior',
-    ogDescription: 'Líder do Frontend Chapter na adidas. Construindo plataformas de micro-frontends, ferramentas de desenvolvimento com IA e sistemas cloud-native.',
+    ogDescription: 'Líder do Frontend Chapter na adidas. Construo plataformas de micro-frontends, ferramentas de IA e sistemas cloud-native.',
     twitterTitle: 'Felipe Vasconcelos — Engenheiro de Software Sênior',
-    twitterDescription: 'Líder do Frontend Chapter na adidas. Construindo plataformas de micro-frontends, ferramentas de desenvolvimento com IA e sistemas cloud-native.',
+    twitterDescription: 'Líder do Frontend Chapter na adidas. Construo plataformas de micro-frontends, ferramentas de IA e sistemas cloud-native.',
   },
   skipToContent: 'Pular para o conteúdo',
   hero: {
     role: 'Engenheiro de Software Sênior',
-    tagline: 'Líder do Frontend Chapter na adidas. Construindo plataformas de micro-frontends, ferramentas de desenvolvimento com IA e sistemas cloud-native.',
-    quote: 'Dos tambores do Recife ao DOM — mesmo ritmo, palco diferente.',
+    tagline: 'Líder do Frontend Chapter na adidas. Construo plataformas de micro-frontends, ferramentas de IA e sistemas cloud-native.',
     location: 'Zaragoza, Espanha',
     origin: 'Natural de Recife, Brasil',
   },
@@ -21,7 +19,6 @@ export const br: Translation = {
     title: 'Sobre',
     paragraphs: [
       'Engenheiro de Software Sênior com mais de 15 anos construindo produtos full-stack em mobile, web e cloud. Lidero uma equipe de 3 engenheiros, colidero o Frontend Chapter e sou responsável pela arquitetura de uma plataforma de micro-frontends usada por vários times de produto. Crio integrações personalizadas com IA usando ferramentas MCP que conectam sistemas de engenharia e aceleram a entrega.',
-      'Nascido em Recife, Brasil, levo a mesma energia para a engenharia: consistente, persistente e sempre alinhado com o time.',
     ],
   },
   experience: {
@@ -54,7 +51,7 @@ export const br: Translation = {
               'Liderei a reescrita de um sistema legado entregue em 2 meses contra uma estimativa de 1 ano, integrando ferramentas de IA em todas as disciplinas de engenharia',
               'Projetei um sistema de notificações em tempo real na AWS (CDK, Lambda, DynamoDB, API Gateway) atendendo ~3.000 usuários simultâneos',
               'Migrei o shell de micro-frontends de Webpack para Vite; reescrevi pipelines de bibliotecas compartilhadas do Jenkins em Groovy para reutilização entre times',
-              'Liderei a migração de Jest para Vitest — alcancei mais de 40% de redução no tempo de CI, benchmark com Hyperfine em vários ambientes',
+              'Liderei a migração de Jest para Vitest. O tempo de CI caiu mais de 40%, medido com Hyperfine em vários ambientes',
             ],
           },
         ],
@@ -76,7 +73,7 @@ export const br: Translation = {
         location: 'Recife, Brasil',
         highlights: [
           'Construí mais de 20 aplicativos Android publicados na Samsung App Store ao longo de cinco anos',
-          'Lancei o Kids Mode — um launcher sandbox adotado como produto Samsung',
+          'Lancei o Kids Mode, um launcher sandbox adotado como produto Samsung',
           'Construí infraestrutura escalável na AWS (CDK, Lambda, SQS, CloudFormation) e web scrapers em tempo real',
           'Desenvolvi dashboards React/Java/MySQL para equipes de liderança no local em Chicago',
         ],
@@ -120,7 +117,7 @@ export const br: Translation = {
     navBlog: 'Blog',
     navHome: 'Início',
     title: 'Blog',
-    description: 'Trabalhos em andamento, descobertas semanais, pacotes e ideias que valem compartilhar.',
+    description: 'Notas sobre micro-frontends, ferramentas de build, infraestrutura cloud e engenharia assistida por IA.',
     languageNote: 'Os posts são escritos em inglês.',
     empty: 'Nenhum post ainda.',
     filteredBy: 'Filtrado por',

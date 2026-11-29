@@ -31,7 +31,6 @@ export type Translation = {
   hero: {
     role: string;
     tagline: string;
-    quote: string;
     location: string;
     origin: string;
   };

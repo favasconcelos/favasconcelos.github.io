@@ -36,7 +36,6 @@ export function Hero() {
         <h1 className="reveal text-4xl leading-[1.1] font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">Felipe Vasconcelos</h1>
         <div className="reveal from-accent via-vermillion mt-6 h-0.5 w-24 bg-linear-to-r to-transparent" />
         <p className="reveal text-text-muted mt-6 max-w-xl text-base leading-relaxed sm:text-lg">{hero.tagline}</p>
-        <p className="reveal text-accent dark:text-accent/70 mt-3 text-sm italic">{hero.quote}</p>
         <div className="reveal text-text-muted mt-8 flex items-center justify-center gap-2 text-sm">
           <span>{hero.location}</span>
           <span className="bg-accent/50 h-1 w-1 rounded-full" />
