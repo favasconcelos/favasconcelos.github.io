@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Repository structure — avasconcelos.com</title>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      :root {
+        --color-paper:  #f8f7f2;
+        --color-ink:    #1a1a1a;
+        --color-muted:  #5c5c5c;
+        --color-soft:   #6b6b6b;
+        --color-accent: #7a5a00;
+        --color-rule:   rgba(26, 26, 26, 0.12);
+        --font-sans:    'Space Grotesk', system-ui, sans-serif;
+        --font-serif:   'Instrument Serif', serif;
+        --font-mono:    'Geist Mono', ui-monospace, monospace;
+      }
+
+      body {
+        font-family: var(--font-sans);
+        background: var(--color-paper);
+        color: var(--color-ink);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 3rem 2rem;
+      }
+
+      .frame { max-width: 1200px; width: 100%; }
+      /* min-width equals the viewBox width so a narrow screen scrolls this box
+         instead of shrinking the type ramp. */
+      .diagram-container { width: 100%; overflow-x: auto; }
+
+      .eyebrow {
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--color-muted);
+        margin-bottom: 0.5rem;
+      }
+
+      h1 {
+        font-family: var(--font-serif);
+        font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+        font-weight: 400;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+        color: var(--color-ink);
+        margin-bottom: 0.25rem;
+      }
+
+      .deck {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--color-soft);
+        margin-bottom: 1.75rem;
+      }
+
+      svg { width: 100%; min-width: 960px; display: block; }
+
+      .name      { font-family: var(--font-sans); font-size: 12px; font-weight: 600; fill: var(--color-ink); }
+      .sub       { font-family: var(--font-mono); font-size: 9px; font-weight: 400; fill: var(--color-muted); }
+      .sub-soft  { font-family: var(--font-mono); font-size: 9px; font-weight: 400; fill: var(--color-soft); }
+      .micro     { font-family: var(--font-mono); font-size: 7px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; fill: var(--color-soft); }
+      .note      { font-family: var(--font-mono); font-size: 8px; font-weight: 400; fill: var(--color-soft); }
+      .legend    { font-family: var(--font-mono); font-size: 8px; font-weight: 400; letter-spacing: 0.06em; fill: var(--color-muted); }
+
+      @media print {
+        .diagram-container { overflow-x: visible; }
+        svg { min-width: 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <p class="eyebrow">Architecture · src/</p>
+      <h1>How the repo is put together</h1>
+      <p class="deck">Three page owners over one shared layer; the router is the only thing above them.</p>
+
+      <div class="diagram-container">
+        <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="repo-structure-title repo-structure-desc">
+          <title id="repo-structure-title">How the repository is put together</title>
+          <desc id="repo-structure-desc">
+            A router in app.tsx sends three routes to three page modules — home, blog and not-found — and every module draws on one shared layer of layout, components, hooks, i18n and utils.
+          </desc>
+          <defs>
+            <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5c5c5c" /></marker>
+            <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#7a5a00" /></marker>
+            <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2b5fa8" /></marker>
+          </defs>
+
+          <rect width="100%" height="100%" fill="#f8f7f2" />
+
+          <!-- column labels -->
+          <text class="micro" x="48" y="52">ENTRY</text>
+          <text class="micro" x="328" y="52">MODULES · ONE FOLDER PER PAGE OWNER</text>
+          <text class="micro" x="648" y="52">SHARED · CROSS-MODULE ONLY</text>
+
+          <!-- connectors, drawn before the boxes -->
+          <line x1="248" y1="144" x2="328" y2="144" stroke="#5c5c5c" stroke-width="1" marker-end="url(#arrow)" />
+          <line x1="248" y1="288" x2="328" y2="288" stroke="#7a5a00" stroke-width="1.2" marker-end="url(#arrow-accent)" />
+          <line x1="248" y1="432" x2="328" y2="432" stroke="#5c5c5c" stroke-width="1" marker-end="url(#arrow)" />
+          <line x1="568" y1="144" x2="648" y2="144" stroke="#5c5c5c" stroke-width="1" marker-end="url(#arrow)" />
+          <line x1="568" y1="288" x2="648" y2="288" stroke="#7a5a00" stroke-width="1.2" marker-end="url(#arrow-accent)" />
+          <line x1="568" y1="432" x2="648" y2="432" stroke="#5c5c5c" stroke-width="1" marker-end="url(#arrow)" />
+
+          <!-- ENTRY band -->
+          <rect x="48" y="96" width="200" height="384" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="1" />
+          <text class="name" x="64" y="136">app.tsx</text>
+          <text class="sub" x="64" y="154">router + global shell</text>
+          <line x1="64" y1="174" x2="232" y2="174" stroke="rgba(26,26,26,0.12)" stroke-width="0.8" />
+
+          <text class="micro" x="64" y="198">ROUTES</text>
+          <text class="sub" x="64" y="222">/</text>
+          <text class="sub" x="64" y="244">/blog</text>
+          <text class="sub" x="64" y="266">/blog/:slug</text>
+          <text class="sub" x="64" y="288">* → not-found</text>
+          <line x1="64" y1="308" x2="232" y2="308" stroke="rgba(26,26,26,0.12)" stroke-width="0.8" />
+
+          <text class="micro" x="64" y="332">ALWAYS MOUNTED</text>
+          <text class="sub-soft" x="64" y="356">HeaderControls</text>
+          <text class="sub-soft" x="64" y="378">ScrollToTop</text>
+          <line x1="64" y1="398" x2="232" y2="398" stroke="rgba(26,26,26,0.12)" stroke-width="0.8" />
+
+          <text class="note" x="64" y="422">lazy-loaded</text>
+          <text class="note" x="64" y="440">per route</text>
+
+          <!-- MODULE: home -->
+          <rect x="328" y="96" width="240" height="96" rx="6" fill="#ffffff" />
+          <rect x="328" y="96" width="240" height="96" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1" />
+          <text class="name" x="448" y="136" text-anchor="middle">home</text>
+          <text class="sub" x="448" y="156" text-anchor="middle">hero · about</text>
+          <text class="sub" x="448" y="172" text-anchor="middle">experience · skills · contact</text>
+
+          <!-- MODULE: blog (focal) -->
+          <rect x="328" y="240" width="240" height="96" rx="6" fill="#f8f7f2" />
+          <rect x="328" y="240" width="240" height="96" rx="6" fill="rgba(122,90,0,0.08)" stroke="#7a5a00" stroke-width="1.2" />
+          <text class="name" x="448" y="280" text-anchor="middle">blog</text>
+          <text class="sub" x="448" y="300" text-anchor="middle">index · post · tags</text>
+          <text class="sub" x="448" y="316" text-anchor="middle">markdown · getPosts()</text>
+
+          <!-- MODULE: not-found -->
+          <rect x="328" y="384" width="240" height="96" rx="6" fill="#ffffff" />
+          <rect x="328" y="384" width="240" height="96" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1" />
+          <text class="name" x="448" y="424" text-anchor="middle">not-found</text>
+          <text class="sub" x="448" y="444" text-anchor="middle">route *</text>
+          <text class="sub" x="448" y="460" text-anchor="middle">404 fallback</text>
+
+          <!-- SHARED band -->
+          <rect x="648" y="96" width="272" height="384" rx="8" fill="rgba(26,26,26,0.05)" stroke="#5c5c5c" stroke-width="1" />
+          <text class="name" x="664" y="136">shared/</text>
+          <text class="sub" x="664" y="154">cross-module only</text>
+          <line x1="664" y1="174" x2="904" y2="174" stroke="rgba(26,26,26,0.12)" stroke-width="0.8" />
+
+          <text class="micro" x="664" y="198">FOLDERS</text>
+          <text class="sub" x="664" y="222">layout/</text>
+          <text class="sub" x="664" y="244">components/</text>
+          <text class="sub" x="664" y="266">hooks/</text>
+          <text class="sub" x="664" y="288">i18n/</text>
+          <text class="sub" x="664" y="310">utils/</text>
+          <line x1="664" y1="330" x2="904" y2="330" stroke="rgba(26,26,26,0.12)" stroke-width="0.8" />
+
+          <text class="micro" x="664" y="354">IMPORT PATH</text>
+          <text class="sub-soft" x="664" y="378">@ → src/</text>
+          <text class="sub-soft" x="664" y="396">via vite.config.ts</text>
+          <line x1="664" y1="416" x2="904" y2="416" stroke="rgba(26,26,26,0.12)" stroke-width="0.8" />
+
+          <text class="note" x="664" y="440">no feature logic</text>
+          <text class="note" x="664" y="458">lives here</text>
+
+          <!-- legend -->
+          <line x1="48" y1="540" x2="912" y2="540" stroke="rgba(26,26,26,0.12)" stroke-width="0.8" />
+          <text class="micro" x="48" y="570">LEGEND</text>
+          <rect x="128" y="558" width="12" height="12" rx="2" fill="#ffffff" stroke="#1a1a1a" stroke-width="1" />
+          <text class="legend" x="148" y="568">MODULE</text>
+          <rect x="248" y="558" width="12" height="12" rx="2" fill="rgba(26,26,26,0.05)" stroke="#5c5c5c" stroke-width="1" />
+          <text class="legend" x="268" y="568">SHARED LAYER</text>
+          <rect x="416" y="558" width="12" height="12" rx="2" fill="rgba(122,90,0,0.08)" stroke="#7a5a00" stroke-width="1.2" />
+          <text class="legend" x="436" y="568">FOCAL MODULE</text>
+          <line x1="700" y1="564" x2="732" y2="564" stroke="#5c5c5c" stroke-width="1" marker-end="url(#arrow)" />
+          <text class="legend" x="742" y="568">ROUTES / IMPORTS</text>
+        </svg>
+      </div>
+    </div>
+  </body>
+</html>

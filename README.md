@@ -53,6 +53,13 @@ src/
 
 Each module owns its page(s) and anything only it uses. Code used by more than one module goes in `shared/`. Import with the `@/` alias (e.g. `@/modules/blog/lib/posts`).
 
+## Diagrams
+
+Two self-contained reference diagrams live in `docs/diagrams/` and open directly in a browser (no dev server, not part of the build):
+
+- `repo-structure.html` — how `src/` is layered: router, page modules, shared layer.
+- `publish-flow.html` — how a markdown post becomes a live URL: author → GitHub Actions → Vite → Cloudflare Pages.
+
 ## Blog
 
 Posts are markdown files in `src/modules/blog/content/posts/`, bundled at build time. To publish, add a file and push:
