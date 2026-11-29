@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Publishing a post — avasconcelos.com</title>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      :root {
+        --color-paper:  #f8f7f2;
+        --color-ink:    #1a1a1a;
+        --color-muted:  #5c5c5c;
+        --color-soft:   #6b6b6b;
+        --color-accent: #7a5a00;
+        --font-sans:    'Space Grotesk', system-ui, sans-serif;
+        --font-serif:   'Instrument Serif', serif;
+        --font-mono:    'Geist Mono', ui-monospace, monospace;
+      }
+
+      body {
+        font-family: var(--font-sans);
+        background: var(--color-paper);
+        color: var(--color-ink);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 3rem 2rem;
+      }
+
+      .frame { max-width: 1200px; width: 100%; }
+      .diagram-container { width: 100%; overflow-x: auto; }
+
+      .eyebrow {
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--color-muted);
+        margin-bottom: 0.5rem;
+      }
+
+      h1 {
+        font-family: var(--font-serif);
+        font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+        font-weight: 400;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+        color: var(--color-ink);
+        margin-bottom: 0.25rem;
+      }
+
+      .deck {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        line-height: 1.7;
+        color: var(--color-soft);
+        margin-bottom: 1.75rem;
+        max-width: 60ch;
+      }
+
+      svg { width: 100%; min-width: 840px; display: block; }
+
+      .lane       { font-family: var(--font-mono); font-size: 8px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--color-muted); }
+      .step-label { font-family: var(--font-mono); font-size: 6px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; fill: var(--color-muted); }
+      .step-num   { font-family: var(--font-mono); font-size: 6px; font-weight: 600; fill: var(--color-ink); }
+      .chip       { font-family: var(--font-mono); font-size: 6px; font-weight: 600; }
+      .title      { font-family: var(--font-sans); font-size: 9px; font-weight: 600; }
+      .flow       { font-family: var(--font-mono); font-size: 6.5px; font-weight: 400; fill: var(--color-muted); }
+      .tool       { font-family: var(--font-mono); font-size: 6.5px; font-weight: 400; fill: var(--color-soft); }
+      .payload    { font-family: var(--font-mono); font-size: 5px; font-weight: 700; fill: #ffffff; }
+      .legend-key { font-family: var(--font-mono); font-size: 7px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; fill: var(--color-soft); }
+      .legend-it  { font-family: var(--font-mono); font-size: 7px; font-weight: 400; letter-spacing: 0.04em; fill: var(--color-muted); }
+
+      @media print {
+        .diagram-container { overflow-x: visible; }
+        svg { min-width: 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <p class="eyebrow">Process · Markdown to live URL</p>
+      <h1>How a post gets published</h1>
+      <p class="deck">
+        A file named YYYY-MM-DD-slug.md with title, date, summary and tags; the date prefix drops out of the URL. Invalid frontmatter throws at PARSE with the offending path, so nothing broken reaches
+        production. draft: true keeps a post out of the production build, the feed and the sitemap.
+      </p>
+
+      <div class="diagram-container">
+        <svg viewBox="0 0 840 456" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="publish-flow-title publish-flow-desc">
+          <title id="publish-flow-title">How a blog post gets published</title>
+          <desc id="publish-flow-desc">
+            Four actors — the author, GitHub Actions, the Vite build and Cloudflare Pages — carry a markdown file through six stages from writing to a live URL, with parsing as the pivotal step.
+          </desc>
+          <defs>
+            <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+              <circle cx="11" cy="11" r="0.8" fill="rgba(26,26,26,0.10)" />
+            </pattern>
+            <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5c5c5c" /></marker>
+            <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#7a5a00" /></marker>
+            <marker id="arrow-sm" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#5c5c5c" /></marker>
+          </defs>
+
+          <rect width="100%" height="100%" fill="#f8f7f2" />
+          <rect width="100%" height="100%" fill="url(#dots)" opacity="0.55" />
+
+          <!-- lane tints -->
+          <rect x="140" y="36" width="672" height="80" fill="rgba(26,26,26,0.018)" />
+          <rect x="140" y="196" width="672" height="80" fill="rgba(26,26,26,0.018)" />
+
+          <!-- lane dividers -->
+          <line x1="0" y1="36" x2="840" y2="36" stroke="rgba(26,26,26,0.12)" stroke-width="0.8" />
+          <line x1="0" y1="116" x2="840" y2="116" stroke="rgba(26,26,26,0.12)" stroke-width="0.8" />
+          <line x1="0" y1="196" x2="840" y2="196" stroke="rgba(26,26,26,0.12)" stroke-width="0.8" />
+          <line x1="0" y1="276" x2="840" y2="276" stroke="rgba(26,26,26,0.12)" stroke-width="0.8" />
+          <line x1="0" y1="356" x2="840" y2="356" stroke="rgba(26,26,26,0.12)" stroke-width="0.8" />
+          <line x1="140" y1="36" x2="140" y2="356" stroke="rgba(26,26,26,0.20)" stroke-width="1" />
+
+          <!-- lane labels -->
+          <text class="lane" x="70" y="72" text-anchor="middle">YOU</text>
+          <text class="lane" x="70" y="84" text-anchor="middle">THE AUTHOR</text>
+          <text class="lane" x="70" y="152" text-anchor="middle">GITHUB</text>
+          <text class="lane" x="70" y="164" text-anchor="middle">ACTIONS</text>
+          <text class="lane" x="70" y="232" text-anchor="middle">VITE</text>
+          <text class="lane" x="70" y="244" text-anchor="middle">BUILD</text>
+          <text class="lane" x="70" y="312" text-anchor="middle">CLOUDFLARE</text>
+          <text class="lane" x="70" y="324" text-anchor="middle">PAGES</text>
+
+          <!-- step header chips -->
+          <rect x="188" y="8" width="20" height="16" rx="8" fill="rgba(26,26,26,0.12)" />
+          <text class="step-num" x="198" y="19" text-anchor="middle">01</text>
+          <text class="step-label" x="198" y="32" text-anchor="middle">WRITE</text>
+
+          <rect x="300" y="8" width="20" height="16" rx="8" fill="rgba(26,26,26,0.12)" />
+          <text class="step-num" x="310" y="19" text-anchor="middle">02</text>
+          <text class="step-label" x="310" y="32" text-anchor="middle">PUSH</text>
+
+          <rect x="412" y="8" width="20" height="16" rx="8" fill="rgba(26,26,26,0.12)" />
+          <text class="step-num" x="422" y="19" text-anchor="middle">03</text>
+          <text class="step-label" x="422" y="32" text-anchor="middle">CHECK</text>
+
+          <rect x="524" y="8" width="20" height="16" rx="8" fill="rgba(122,90,0,0.20)" />
+          <text class="step-num" x="534" y="19" text-anchor="middle" fill="#7a5a00">04</text>
+          <text class="step-label" x="534" y="32" text-anchor="middle" fill="#7a5a00">PARSE</text>
+
+          <rect x="636" y="8" width="20" height="16" rx="8" fill="rgba(26,26,26,0.12)" />
+          <text class="step-num" x="646" y="19" text-anchor="middle">05</text>
+          <text class="step-label" x="646" y="32" text-anchor="middle">BUILD</text>
+
+          <rect x="748" y="8" width="20" height="16" rx="8" fill="rgba(26,26,26,0.12)" />
+          <text class="step-num" x="758" y="19" text-anchor="middle">06</text>
+          <text class="step-label" x="758" y="32" text-anchor="middle">SERVE</text>
+
+          <!-- connectors, drawn before the nodes -->
+          <line x1="248" y1="76" x2="260" y2="76" stroke="#5c5c5c" stroke-width="1" marker-end="url(#arrow)" />
+          <path d="M 360,76 H 414 Q 422,76 422,84 V 124" fill="none" stroke="#5c5c5c" stroke-width="1" marker-end="url(#arrow)" />
+          <path d="M 472,156 H 526 Q 534,156 534,164 V 204" fill="none" stroke="#7a5a00" stroke-width="1.2" marker-end="url(#arrow-accent)" />
+          <line x1="584" y1="236" x2="596" y2="236" stroke="#7a5a00" stroke-width="1.2" marker-end="url(#arrow-accent)" />
+          <path d="M 696,236 H 750 Q 758,236 758,244 V 284" fill="none" stroke="#5c5c5c" stroke-width="1" marker-end="url(#arrow)" />
+
+          <!-- node 01 · write -->
+          <rect x="148" y="44" width="100" height="64" rx="6" fill="#f8f7f2" />
+          <rect x="148" y="44" width="100" height="64" rx="6" fill="#ffffff" stroke="rgba(26,26,26,0.25)" stroke-width="1" />
+          <rect x="152" y="48" width="14" height="10" rx="2" fill="rgba(26,26,26,0.10)" />
+          <text class="chip" x="159" y="56" text-anchor="middle" fill="#1a1a1a">YOU</text>
+          <text class="title" x="198" y="70" text-anchor="middle" fill="#1a1a1a">Write post</text>
+          <text class="flow" x="198" y="84" text-anchor="middle">idea → .md</text>
+          <text class="tool" x="198" y="96" text-anchor="middle">editor · git</text>
+          <rect x="228" y="98" width="16" height="8" rx="2" fill="#9c6b50" />
+          <text class="payload" x="236" y="104" text-anchor="middle">FL</text>
+
+          <!-- node 02 · push -->
+          <rect x="260" y="44" width="100" height="64" rx="6" fill="#f8f7f2" />
+          <rect x="260" y="44" width="100" height="64" rx="6" fill="#ffffff" stroke="rgba(26,26,26,0.25)" stroke-width="1" />
+          <rect x="264" y="48" width="14" height="10" rx="2" fill="rgba(26,26,26,0.10)" />
+          <text class="chip" x="271" y="56" text-anchor="middle" fill="#1a1a1a">YOU</text>
+          <text class="title" x="310" y="70" text-anchor="middle" fill="#1a1a1a">Commit + push</text>
+          <text class="flow" x="310" y="84" text-anchor="middle">working → main</text>
+          <text class="tool" x="310" y="96" text-anchor="middle">git</text>
+          <rect x="264" y="98" width="16" height="8" rx="2" fill="#9c6b50" />
+          <text class="payload" x="272" y="104" text-anchor="middle">FL</text>
+          <rect x="340" y="98" width="16" height="8" rx="2" fill="#9c6b50" />
+          <text class="payload" x="348" y="104" text-anchor="middle">FL</text>
+
+          <!-- node 03 · check (quality gate) -->
+          <rect x="372" y="124" width="100" height="64" rx="6" fill="#f8f7f2" />
+          <rect x="372" y="124" width="100" height="64" rx="6" fill="rgba(66,94,121,0.06)" stroke="rgba(66,94,121,0.35)" stroke-width="1" />
+          <rect x="376" y="128" width="14" height="10" rx="2" fill="rgba(66,94,121,0.18)" />
+          <text class="chip" x="383" y="136" text-anchor="middle" fill="#425e79">GH</text>
+          <text class="title" x="422" y="150" text-anchor="middle" fill="#425e79">CI gate</text>
+          <text class="flow" x="422" y="164" text-anchor="middle">lint · fmt · build</text>
+          <text class="tool" x="422" y="176" text-anchor="middle">GitHub Actions</text>
+
+          <!-- node 04 · parse (focal) -->
+          <rect x="484" y="204" width="100" height="64" rx="6" fill="#f8f7f2" />
+          <rect x="484" y="204" width="100" height="64" rx="6" fill="rgba(122,90,0,0.08)" stroke="#7a5a00" stroke-width="1.2" />
+          <rect x="488" y="208" width="14" height="10" rx="2" fill="rgba(122,90,0,0.18)" />
+          <text class="chip" x="495" y="216" text-anchor="middle" fill="#7a5a00">VIT</text>
+          <text class="title" x="534" y="230" text-anchor="middle" fill="#1a1a1a">Parse</text>
+          <text class="flow" x="534" y="244" text-anchor="middle">md → Post</text>
+          <text class="tool" x="534" y="256" text-anchor="middle">posts.ts · zod</text>
+
+          <!-- node 05 · build -->
+          <rect x="596" y="204" width="100" height="64" rx="6" fill="#f8f7f2" />
+          <rect x="596" y="204" width="100" height="64" rx="6" fill="#ffffff" stroke="rgba(26,26,26,0.25)" stroke-width="1" />
+          <rect x="600" y="208" width="14" height="10" rx="2" fill="rgba(26,26,26,0.10)" />
+          <text class="chip" x="607" y="216" text-anchor="middle" fill="#1a1a1a">VIT</text>
+          <text class="title" x="646" y="230" text-anchor="middle" fill="#1a1a1a">Build</text>
+          <text class="flow" x="646" y="244" text-anchor="middle">Post[] → html</text>
+          <text class="tool" x="646" y="256" text-anchor="middle">vite · blog-feed</text>
+          <rect x="676" y="258" width="16" height="8" rx="2" fill="#6e6479" />
+          <text class="payload" x="684" y="264" text-anchor="middle">WB</text>
+
+          <!-- node 06 · serve (publication) -->
+          <rect x="708" y="284" width="100" height="64" rx="6" fill="#f8f7f2" />
+          <rect x="708" y="284" width="100" height="64" rx="6" fill="rgba(92,107,47,0.06)" stroke="rgba(92,107,47,0.35)" stroke-width="1" />
+          <rect x="712" y="288" width="14" height="10" rx="2" fill="rgba(92,107,47,0.18)" />
+          <text class="chip" x="719" y="296" text-anchor="middle" fill="#5c6b2f">CF</text>
+          <text class="title" x="758" y="310" text-anchor="middle" fill="#5c6b2f">Serve</text>
+          <text class="flow" x="758" y="324" text-anchor="middle">dist/ → /blog</text>
+          <text class="tool" x="758" y="336" text-anchor="middle">Cloudflare Pages</text>
+          <rect x="712" y="338" width="16" height="8" rx="2" fill="#6e6479" />
+          <text class="payload" x="720" y="344" text-anchor="middle">WB</text>
+
+          <!-- legend -->
+          <text class="legend-key" x="144" y="372">STEPS</text>
+          <rect x="220" y="364" width="14" height="14" rx="7" fill="rgba(26,26,26,0.12)" />
+          <text class="step-num" x="227" y="373" text-anchor="middle">01</text>
+          <text class="legend-it" x="240" y="374">WRITE</text>
+          <rect x="316" y="364" width="14" height="14" rx="7" fill="rgba(26,26,26,0.12)" />
+          <text class="step-num" x="323" y="373" text-anchor="middle">02</text>
+          <text class="legend-it" x="336" y="374">PUSH</text>
+          <rect x="412" y="364" width="14" height="14" rx="7" fill="rgba(26,26,26,0.12)" />
+          <text class="step-num" x="419" y="373" text-anchor="middle">03</text>
+          <text class="legend-it" x="432" y="374">CHECK</text>
+          <rect x="508" y="364" width="14" height="14" rx="7" fill="rgba(122,90,0,0.20)" />
+          <text class="step-num" x="515" y="373" text-anchor="middle" fill="#7a5a00">04</text>
+          <text class="legend-it" x="528" y="374" fill="#7a5a00">PARSE</text>
+          <rect x="604" y="364" width="14" height="14" rx="7" fill="rgba(26,26,26,0.12)" />
+          <text class="step-num" x="611" y="373" text-anchor="middle">05</text>
+          <text class="legend-it" x="624" y="374">BUILD</text>
+          <rect x="700" y="364" width="14" height="14" rx="7" fill="rgba(26,26,26,0.12)" />
+          <text class="step-num" x="707" y="373" text-anchor="middle">06</text>
+          <text class="legend-it" x="720" y="374">SERVE</text>
+
+          <text class="legend-key" x="144" y="395">PAYLOAD</text>
+          <rect x="220" y="387" width="16" height="8" rx="2" fill="#9c6b50" />
+          <text class="payload" x="228" y="393" text-anchor="middle">FL</text>
+          <text class="legend-it" x="242" y="395">FILE · POST</text>
+          <rect x="356" y="387" width="16" height="8" rx="2" fill="#6e6479" />
+          <text class="payload" x="364" y="393" text-anchor="middle">WB</text>
+          <text class="legend-it" x="378" y="395">PUBLIC PAGE</text>
+          <text class="legend-it" x="508" y="395" fill="#6b6b6b">left chip = in · right chip = out</text>
+
+          <text class="legend-key" x="144" y="416">CONCERN</text>
+          <rect x="220" y="407" width="10" height="10" rx="2" fill="rgba(66,94,121,0.18)" stroke="rgba(66,94,121,0.50)" stroke-width="0.8" />
+          <text class="legend-it" x="238" y="416">QUALITY GATE</text>
+          <rect x="400" y="407" width="10" height="10" rx="2" fill="rgba(92,107,47,0.18)" stroke="rgba(92,107,47,0.50)" stroke-width="0.8" />
+          <text class="legend-it" x="418" y="416">PUBLICATION</text>
+
+          <text class="legend-key" x="144" y="437">FLOW</text>
+          <line x1="220" y1="433" x2="242" y2="433" stroke="#5c5c5c" stroke-width="1" marker-end="url(#arrow)" />
+          <text class="legend-it" x="252" y="437">HAND-OFF</text>
+          <line x1="400" y1="433" x2="422" y2="433" stroke="#7a5a00" stroke-width="1.2" marker-end="url(#arrow-accent)" />
+          <text class="legend-it" x="432" y="437">FOCAL PATH</text>
+        </svg>
+      </div>
+    </div>
+  </body>
+</html>
