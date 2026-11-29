@@ -2,17 +2,16 @@ import type { Translation } from '@/shared/i18n/types';
 
 export const en: Translation = {
   meta: {
-    description: 'Felipe Vasconcelos — Senior Software Engineer & Frontend Chapter Lead at adidas. Building micro-frontend platforms, AI-powered developer tools, and cloud-native systems.',
+    description: 'Senior Software Engineer and Frontend Chapter Lead at adidas. I build micro-frontend platforms, AI tooling and cloud-native systems.',
     ogTitle: 'Felipe Vasconcelos — Senior Software Engineer',
-    ogDescription: 'Frontend Chapter Lead at adidas. Building micro-frontend platforms, AI-powered developer tools, and cloud-native systems.',
+    ogDescription: 'Frontend Chapter Lead at adidas. I build micro-frontend platforms, AI tooling and cloud-native systems.',
     twitterTitle: 'Felipe Vasconcelos — Senior Software Engineer',
-    twitterDescription: 'Frontend Chapter Lead at adidas. Building micro-frontend platforms, AI-powered developer tools, and cloud-native systems.',
+    twitterDescription: 'Frontend Chapter Lead at adidas. I build micro-frontend platforms, AI tooling and cloud-native systems.',
   },
   skipToContent: 'Skip to content',
   hero: {
     role: 'Senior Software Engineer',
-    tagline: 'Frontend Chapter Lead at adidas. Building micro-frontend platforms, AI-powered developer tools, and cloud-native systems.',
-    quote: 'From the drums of Recife to the DOM — same rhythm, different stage.',
+    tagline: 'Frontend Chapter Lead at adidas. I build micro-frontend platforms, AI tooling and cloud-native systems.',
     location: 'Zaragoza, Spain',
     origin: 'Originally from Recife, Brazil',
   },
@@ -20,7 +19,6 @@ export const en: Translation = {
     title: 'About',
     paragraphs: [
       'Senior Software Engineer with 15+ years building full-stack products across mobile, web, and cloud. I lead a team of 3 engineers, co-lead the Frontend Chapter, and own the architecture of a micro-frontend platform used across multiple product teams. I build custom AI integrations using MCP tooling that connects engineering systems and accelerates delivery.',
-      'Born in Recife, Brazil, I bring that same energy to engineering: consistent, persistent, and always aligned with the team.',
     ],
   },
   experience: {
@@ -53,7 +51,7 @@ export const en: Translation = {
               'Led legacy system rewrite delivered in 2 months against a 1-year estimate, integrating AI tooling across all engineering disciplines',
               'Designed AWS real-time notification system (CDK, Lambda, DynamoDB, API Gateway) serving ~3,000 concurrent users',
               'Migrated micro-frontend shell from Webpack to Vite; rewrote Jenkins shared library pipelines in Groovy for cross-team reuse',
-              'Led Jest → Vitest migration — achieved 40%+ faster CI execution, benchmarked with Hyperfine across multiple environments',
+              'Led the Jest → Vitest migration. CI time dropped 40%+, benchmarked with Hyperfine across multiple environments',
             ],
           },
         ],
@@ -72,7 +70,7 @@ export const en: Translation = {
         location: 'Recife, Brazil',
         highlights: [
           'Built 20+ Android apps published on the Samsung App Store over five years',
-          'Shipped Kids Mode — a sandboxed launcher adopted as a Samsung product',
+          'Shipped Kids Mode, a sandboxed launcher adopted as a Samsung product',
           'Built scalable AWS infrastructure (CDK, Lambda, SQS, CloudFormation) and real-time web scrapers',
           'Developed React/Java/MySQL dashboards for leadership teams on-site in Chicago',
         ],
@@ -116,7 +114,7 @@ export const en: Translation = {
     navBlog: 'Blog',
     navHome: 'Home',
     title: 'Blog',
-    description: 'Work in progress, weekly findings, packages and ideas worth sharing.',
+    description: 'Notes on micro-frontends, build tooling, cloud infrastructure and AI-assisted engineering.',
     languageNote: 'Posts are written in English.',
     empty: 'No posts yet.',
     filteredBy: 'Filtered by',
