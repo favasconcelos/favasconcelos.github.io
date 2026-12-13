@@ -31,8 +31,8 @@ export function BlogPostBodyLoading({ label, className }: BlogPostBodyLoadingPro
         </div>
         <div className="mt-10 space-y-4">
           {SKELETON_WIDTHS.map((width, index) => (
-            <div key={width} className="loader-line" style={{ animationDelay: `${260 + index * 100}ms` }}>
-              <div className={cn('bg-text-muted/20 h-3 rounded-full', width)} />
+            <div key={width} className="loader-line" style={{ animationDelay: `${160 + index * 70}ms` }}>
+              <div className={cn('bg-text-muted/25 h-3 rounded-full', width)} />
             </div>
           ))}
         </div>
