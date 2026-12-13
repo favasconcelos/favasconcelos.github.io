@@ -17,8 +17,8 @@ describe('Experience', () => {
     const articles = container.querySelectorAll('article');
 
     expect(articles).toHaveLength(3);
-    expect(articles[0]).toHaveClass('reveal-left');
-    expect(articles[1]).toHaveClass('reveal-right');
-    expect(articles[2]).toHaveClass('reveal-left');
+    expect(articles[0]).toHaveClass('reveal');
+    expect(articles[1]).toHaveClass('reveal');
+    expect(articles[2]).toHaveClass('reveal');
   });
 });

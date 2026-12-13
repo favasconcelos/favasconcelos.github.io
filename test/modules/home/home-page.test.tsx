@@ -14,6 +14,6 @@ describe('HomePage', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Skills' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: 'Get in Touch' })).toBeInTheDocument();
     expect(screen.getByRole('main')).toHaveClass('w-full', 'overflow-x-hidden');
-    expect(container.querySelectorAll('.border-accent\\/20.border-t')).toHaveLength(3);
+    expect(container.querySelectorAll('.section-divider')).toHaveLength(3);
   });
 });

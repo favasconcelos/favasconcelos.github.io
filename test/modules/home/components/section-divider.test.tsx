@@ -4,11 +4,13 @@ import { describe, expect, it } from 'vitest';
 import { SectionDivider } from '@/modules/home/components/section-divider';
 
 describe('SectionDivider', () => {
-  it('renders a decorative rule with no content', () => {
+  it('renders a decorative ribbon rule with no content', () => {
     const { container } = render(<SectionDivider />);
-    const divider = container.firstElementChild as HTMLElement;
+    const wrapper = container.firstElementChild as HTMLElement;
+    const divider = wrapper.firstElementChild as HTMLElement;
 
-    expect(divider).toHaveClass('border-t', 'border-accent/20');
+    expect(wrapper).toHaveAttribute('aria-hidden', 'true');
+    expect(divider).toHaveClass('section-divider');
     expect(divider).toBeEmptyDOMElement();
   });
 });
