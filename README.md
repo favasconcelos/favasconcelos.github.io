@@ -12,6 +12,7 @@ Personal website for Felipe Vasconcelos — built with React, TypeScript, Vite, 
 - **Vite** — build tool
 - **Tailwind CSS 4** — styling
 - **react-markdown** — blog rendering (GFM + syntax highlighting)
+- **Vitest** — unit tests
 - **oxlint / oxfmt** — linting and formatting
 
 ## Getting Started
@@ -23,14 +24,16 @@ npm run dev
 
 ## Scripts
 
-| Command             | Description                      |
-| ------------------- | -------------------------------- |
-| `npm run dev`       | Start dev server                 |
-| `npm run build`     | Type-check + production build    |
-| `npm run preview`   | Preview production build locally |
-| `npm run lint`      | Lint with oxlint                 |
-| `npm run fmt:check` | Check formatting with oxfmt      |
-| `npm run check`     | Format check + lint              |
+| Command              | Description                      |
+| -------------------- | -------------------------------- |
+| `npm run dev`        | Start dev server                 |
+| `npm run build`      | Type-check + production build    |
+| `npm run preview`    | Preview production build locally |
+| `npm test`           | Run unit tests with Vitest       |
+| `npm run test:watch` | Run Vitest in watch mode         |
+| `npm run lint`       | Lint with oxlint                 |
+| `npm run fmt:check`  | Check formatting with oxfmt      |
+| `npm run check`      | Format check + lint              |
 
 ## Project Structure
 
@@ -51,7 +54,7 @@ src/
     utils/
 ```
 
-Each module owns its page(s) and anything only it uses. Code used by more than one module goes in `shared/`. Import with the `@/` alias (e.g. `@/modules/blog/lib/posts`).
+Each module owns its page(s) and anything only it uses. Code used by more than one module goes in `shared/`. Import with the `@/` alias (e.g. `@/modules/blog/lib/posts`). Unit tests sit next to their source files with a `.test.ts` suffix.
 
 ## Diagrams
 
@@ -86,4 +89,4 @@ Markdown body (GFM tables, task lists and fenced code with syntax highlighting a
 
 Deployed on Cloudflare Pages (`wrangler.jsonc`, output `dist/`). Unknown paths fall back to `index.html`, so `/blog/...` deep links work without extra config.
 
-CI (`.github/workflows/ci.yml`) runs lint, format check, type-check and build on every push and PR to `main`.
+CI (`.github/workflows/ci.yml`) runs lint, format check, tests, type-check and build on every push and PR to `main`.
