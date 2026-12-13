@@ -41,7 +41,7 @@ export function App(): JSX.Element {
           <Route
             path="/blog/:slug"
             element={
-              <Suspense fallback={<BlogPostLoading label={messages.blog.loadingBody} />}>
+              <Suspense fallback={<BlogPostLoading label={messages.blog.loadingBody} showHeader />}>
                 <BlogPostPage />
               </Suspense>
             }
