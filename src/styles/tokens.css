@@ -22,40 +22,53 @@
 
 /* ── Design tokens ───────────────────────────────────────── */
 :root {
-  --bg: #f8f7f2;
-  --surface: #ffffff;
+  /* Cordel paper: warm stock, ink, ochre */
+  --bg: #f6f0e2;
+  --surface: #fffaf0;
   --accent: #7a5a00;
   --accent-dim: #5e4500;
-  --vermillion: #c23b22;
-  --text: #1a1a1a;
-  --text-muted: #6b6b6b;
-  --border: #e0dcd0;
+  --vermillion: #b3371f;
+  --text: #1d1913;
+  --text-muted: #675d4e;
+  --border: #ddd2bc;
   --code-string: #0f766e;
   --code-title: #2b5fa8;
   --code-number: #b4361d;
+  /* Frevo + maracatu accents, decorative only (ribbons, marks, stamps) */
+  --culture-yellow: #d9a52b;
+  --culture-blue: #2b5fa8;
+  --culture-red: #b3371f;
+  --culture-green: #2e6b4a;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --control-height-sm: 2.25rem;
   --control-height-md: 2.75rem;
   --control-height-lg: 3.25rem;
   --control-radius: 9999px;
   --panel-radius: 0.5rem;
+  --arch-radius: 10rem;
+  --panel-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.35);
   --focus-width: 2px;
   --focus-offset: 2px;
   color-scheme: light;
 }
 
 [data-theme='dark'] {
-  --bg: #0f1117;
-  --surface: #1a1d26;
+  /* Maracatu night: indigo, gold, candlelight paper */
+  --bg: #12101d;
+  --surface: #1c1830;
   --accent: #c9a84c;
   --accent-dim: #a68a3a;
-  --vermillion: #c23b22;
-  --text: #e2e8f0;
-  --text-muted: #94a3b8;
-  --border: #2d3348;
+  --vermillion: #e0563c;
+  --text: #efe8d8;
+  --text-muted: #b3a78f;
+  --border: #342d4a;
   --code-string: #7dd3a8;
   --code-title: #8ab4f8;
   --code-number: #f0937d;
+  --culture-yellow: #e9c25c;
+  --culture-blue: #7ba7e8;
+  --culture-red: #e0563c;
+  --culture-green: #7fc79a;
   color-scheme: dark;
 }
 
@@ -69,10 +82,16 @@
   --color-text: var(--text);
   --color-text-muted: var(--text-muted);
   --color-border: var(--border);
+  --color-culture-yellow: var(--culture-yellow);
+  --color-culture-blue: var(--culture-blue);
+  --color-culture-red: var(--culture-red);
+  --color-culture-green: var(--culture-green);
   --spacing-control-sm: 2.25rem;
   --spacing-control-md: 2.75rem;
   --spacing-control-lg: 3.25rem;
   --radius-control: 9999px;
   --radius-panel: 0.5rem;
+  --radius-arch: 10rem;
+  --shadow-panel: var(--panel-shadow);
   --shadow-control: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 }

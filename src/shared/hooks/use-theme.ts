@@ -9,7 +9,7 @@ type UseThemeResult = {
 };
 
 /** Matches the theme colors in `index.html`'s pre-paint script. */
-const THEME_COLORS: Record<Theme, string> = { light: '#f8f7f2', dark: '#0f1117' };
+const THEME_COLORS: Record<Theme, string> = { light: '#f6f0e2', dark: '#12101d' };
 
 function getSystemTheme(): Theme {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';

@@ -44,7 +44,7 @@ describe('useTheme', () => {
 
     expect(screen.getByText('dark')).toBeInTheDocument();
     expect(document.documentElement.dataset.theme).toBe('dark');
-    expect(meta).toHaveAttribute('content', '#0f1117');
+    expect(meta).toHaveAttribute('content', '#12101d');
   });
 
   it('falls back to the OS theme and follows changes until the user chooses', () => {
