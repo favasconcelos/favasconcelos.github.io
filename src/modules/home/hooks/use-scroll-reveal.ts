@@ -24,7 +24,7 @@ export function useScrollReveal(selector = '.reveal, .reveal-left, .reveal-right
           }
         }
       },
-      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' },
+      { threshold: 0, rootMargin: '0px 0px -10% 0px' },
     );
 
     // Observe all existing matching elements
