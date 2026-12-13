@@ -45,6 +45,31 @@ function setMeta({ selector, create }: MetaTarget, content: string): () => void 
   };
 }
 
+/** Sets or removes the canonical URL and restores the previous value on cleanup. */
+function setCanonical(href: string | null): () => void {
+  const existing = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  const previous = existing?.getAttribute('href') ?? null;
+
+  if (href === null) {
+    existing?.remove();
+    return () => {
+      if (existing && previous !== null) {
+        existing.setAttribute('href', previous);
+        document.head.append(existing);
+      }
+    };
+  }
+
+  const el = existing ?? Object.assign(document.createElement('link'), { rel: 'canonical' });
+  el.setAttribute('href', href);
+  if (!existing) document.head.append(el);
+
+  return () => {
+    if (existing && previous !== null) existing.setAttribute('href', previous);
+    else el.remove();
+  };
+}
+
 /**
  * Updates the document title and SEO/social meta tags for the current route,
  * restoring the `index.html` defaults on unmount.
@@ -66,6 +91,7 @@ export function usePageMeta({ title, description, path, type = 'website', noinde
     ];
 
     if (noindex) restores.push(setMeta(metaByName('robots'), 'noindex'));
+    restores.push(setCanonical(noindex ? null : url));
 
     return () => {
       document.title = previousTitle;
