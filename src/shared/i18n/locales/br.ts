@@ -120,7 +120,7 @@ export const br: Translation = {
     description: 'Notas sobre micro-frontends, ferramentas de build, infraestrutura cloud e engenharia assistida por IA.',
     languageNote: 'Os posts são escritos em inglês.',
     empty: 'Nenhum post ainda.',
-    filteredBy: 'Filtrado por',
+    tagsLabel: 'Tags',
     clearFilter: 'Limpar filtro',
     readingTime: '{minutes} min de leitura',
     backToPosts: 'Voltar para todos os posts',

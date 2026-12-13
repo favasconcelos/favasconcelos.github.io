@@ -13,7 +13,7 @@ export function ThemeToggle() {
       onClick={toggleTheme}
       aria-label={label}
       title={label}
-      className="border-border bg-surface/90 text-text hover:border-accent hover:text-accent flex h-9 w-9 items-center justify-center rounded-full border shadow-sm backdrop-blur-sm transition-colors duration-200"
+      className="border-border bg-surface/90 text-text hover:border-accent hover:text-accent flex h-11 w-11 items-center justify-center rounded-full border shadow-sm backdrop-blur-sm transition duration-200 active:scale-[0.97] active:duration-100 motion-reduce:active:scale-100"
     >
       {isDark ? <SunIcon /> : <MoonIcon />}
     </button>
