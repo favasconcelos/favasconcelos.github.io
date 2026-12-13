@@ -50,3 +50,89 @@
     transform: none;
   }
 }
+
+/* ── Cipher loader ────────────────────────────────────────── */
+/* The glyph grid is driven in JS; CSS only owns the entrance delay
+   (which hides the loader on fast lazy-route loads), the indeterminate
+   sweep/scan and the caret blink. Decorative only — no focus targets. */
+@keyframes cipher-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cipher-sweep {
+  from {
+    transform: translateX(-120%);
+  }
+
+  to {
+    transform: translateX(420%);
+  }
+}
+
+@keyframes cipher-scan {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  88% {
+    opacity: 1;
+  }
+
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes cipher-caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.cipher-panel {
+  animation: cipher-in 240ms var(--ease-out) 120ms both;
+}
+
+.cipher-sweep {
+  animation: cipher-sweep 2.4s var(--ease-out) infinite;
+}
+
+.cipher-scan {
+  animation: cipher-scan 2.5s linear infinite;
+}
+
+.cipher-caret {
+  animation: cipher-caret 1.1s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cipher-panel {
+    animation: none;
+    opacity: 1;
+  }
+
+  .cipher-sweep,
+  .cipher-scan,
+  .cipher-caret {
+    display: none;
+    animation: none;
+  }
+}

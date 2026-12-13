@@ -134,5 +134,7 @@ export const br: Translation = {
     notFoundTitle: 'Página não encontrada',
     notFoundText: 'A página que você procura não existe.',
     backHome: 'Voltar para o início',
+    loadingPosts: 'Carregando posts…',
+    loadingBody: 'Preparando o post…',
   },
 };

@@ -88,6 +88,8 @@ export type Translation = {
     notFoundTitle: string;
     notFoundText: string;
     backHome: string;
+    loadingPosts: string;
+    loadingBody: string;
   };
 };
 

@@ -131,5 +131,7 @@ export const en: Translation = {
     notFoundTitle: 'Page not found',
     notFoundText: 'The page you are looking for does not exist.',
     backHome: 'Back to home',
+    loadingPosts: 'Loading posts…',
+    loadingBody: 'Preparing the post…',
   },
 };
