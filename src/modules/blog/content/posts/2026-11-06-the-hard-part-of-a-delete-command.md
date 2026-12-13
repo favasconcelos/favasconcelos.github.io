@@ -165,4 +165,4 @@ A delete command is mostly a list of refusals. The more of them you can state be
 
 ---
 
-_This is part of a series about small tools I built for repetitive tasks. The others: [Git doesn't record that you pushed](/blog/git-doesnt-record-that-you-pushed) and [One login at a time](/blog/one-login-at-a-time)._
+_This is part of a series about small tools I built for repetitive tasks. The others: [Every write goes through the same lock file](/blog/every-write-goes-through-the-same-lock-file), [Git doesn't record that you pushed](/blog/git-doesnt-record-that-you-pushed) and [One login at a time](/blog/one-login-at-a-time)._

@@ -164,4 +164,4 @@ Auto-refreshing SSO is a single-flight concurrency problem with a login command 
 
 ---
 
-_This is part of a series about small tools I built for repetitive tasks. The others: [Git doesn't record that you pushed](/blog/git-doesnt-record-that-you-pushed) and [The hard part of a delete command is saying no](/blog/the-hard-part-of-a-delete-command)._
+_This is part of a series about small tools I built for repetitive tasks. The others: [Every write goes through the same lock file](/blog/every-write-goes-through-the-same-lock-file), [Git doesn't record that you pushed](/blog/git-doesnt-record-that-you-pushed) and [The hard part of a delete command is saying no](/blog/the-hard-part-of-a-delete-command)._
