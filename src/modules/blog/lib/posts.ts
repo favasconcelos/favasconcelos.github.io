@@ -14,7 +14,6 @@ const bodyLoaders = import.meta.glob<string>('/src/modules/blog/content/posts/*.
 });
 
 const loadersByFilename = new Map(Object.entries(bodyLoaders).map(([path, load]) => [path.split('/').pop() ?? path, load]));
-const bodyCache = new Map<string, Promise<string>>();
 
 const allPosts = Object.values(metaFiles);
 assertUniqueSlugs(allPosts);
@@ -33,15 +32,9 @@ export function getPost(slug: string): PostMeta | undefined {
 
 /** Loads and parses only the markdown body for a post. */
 export function loadPostBody(slug: string): Promise<string> {
-  const cached = bodyCache.get(slug);
-  if (cached) return cached;
-
   const post = getPost(slug);
   const load = post ? loadersByFilename.get(post.filename) : undefined;
-  const promise = post && load ? load().then((raw) => splitFrontmatter(raw)?.body ?? '') : Promise.resolve('');
-
-  bodyCache.set(slug, promise);
-  return promise;
+  return post && load ? load().then((raw) => splitFrontmatter(raw)?.body ?? '') : Promise.resolve('');
 }
 
 /** Unique tags across the visible posts, alphabetically sorted. */
