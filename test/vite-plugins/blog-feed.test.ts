@@ -33,6 +33,10 @@ function createPostsRoot() {
   return root;
 }
 
+function postFile(title: string, date: string) {
+  return ['---', `title: ${title}`, `date: ${date}`, 'summary: A summary.', '---', '', 'Body.'].join('\n');
+}
+
 function runGenerateBundle(plugin: ReturnType<typeof blogFeedPlugin>, root: string) {
   const configResolved = plugin.configResolved as unknown as (config: { root: string }) => void;
   const emitFile = vi.fn();
@@ -47,6 +51,21 @@ function runGenerateBundle(plugin: ReturnType<typeof blogFeedPlugin>, root: stri
 describe('loadPublishedPosts', () => {
   it('returns no posts when the directory does not exist', () => {
     expect(loadPublishedPosts(join(tmpdir(), 'blog-feed-missing'))).toEqual([]);
+  });
+
+  it('sorts published posts newest first', () => {
+    const root = mkdtempSync(join(tmpdir(), 'blog-feed-sort-'));
+    const postsDir = join(root, 'posts');
+
+    mkdirSync(postsDir, { recursive: true });
+    writeFileSync(join(postsDir, '2026-01-01-old.md'), postFile('Old', '2026-01-01'));
+    writeFileSync(join(postsDir, '2026-03-01-new.md'), postFile('New', '2026-03-01'));
+
+    try {
+      expect(loadPublishedPosts(postsDir).map((post) => post.slug)).toEqual(['new', 'old']);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 });
 

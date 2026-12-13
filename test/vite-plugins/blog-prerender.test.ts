@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -60,6 +60,14 @@ describe('injectMeta', () => {
     expect(html).toContain('<meta property="og:type" content="website" />');
     expect(html).not.toContain('article:published_time');
   });
+
+  it('omits article extras when optional metadata is absent', () => {
+    const html = injectMeta(TEMPLATE, { title: 'Post', description: 'Post.', path: '/blog/post', type: 'article' });
+
+    expect(html).toContain('<meta property="og:type" content="article" />');
+    expect(html).not.toContain('article:published_time');
+    expect(html).not.toContain('article:tag');
+  });
 });
 
 describe('blogPrerenderPlugin', () => {
@@ -90,6 +98,26 @@ describe('blogPrerenderPlugin', () => {
       expect(post).toContain('<meta property="og:type" content="article" />');
       expect(post).toContain('<meta property="article:published_time" content="2026-11-04T00:00:00Z" />');
       expect(post).toContain('<meta property="article:tag" content="meta" />');
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('does nothing when the built index is missing', () => {
+    const root = mkdtempSync(join(tmpdir(), 'blog-prerender-missing-'));
+    const outDir = join(root, 'dist');
+
+    mkdirSync(outDir, { recursive: true });
+
+    try {
+      const plugin = blogPrerenderPlugin();
+      const configResolved = plugin.configResolved as unknown as (config: { root: string; build: { outDir: string } }) => void;
+      const writeBundle = plugin.writeBundle as unknown as () => void;
+
+      configResolved.call(plugin, { root, build: { outDir: 'dist' } });
+      writeBundle.call(plugin);
+
+      expect(existsSync(join(outDir, 'blog.html'))).toBe(false);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
