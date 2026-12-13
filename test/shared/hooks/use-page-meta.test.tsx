@@ -59,4 +59,19 @@ describe('usePageMeta', () => {
     expect(metaContent('meta[name="description"]')).toBe('Previous description');
     expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://avasconcelos.com/previous');
   });
+
+  it('updates and restores an existing canonical URL', () => {
+    const canonical = document.createElement('link');
+    canonical.rel = 'canonical';
+    canonical.setAttribute('href', 'https://avasconcelos.com/old');
+    document.head.append(canonical);
+
+    const { unmount } = render(<MetaProbe meta={{ title: 'New page', description: 'New page', path: '/new' }} />);
+
+    expect(canonical.getAttribute('href')).toBe('https://avasconcelos.com/new');
+
+    unmount();
+
+    expect(canonical.getAttribute('href')).toBe('https://avasconcelos.com/old');
+  });
 });

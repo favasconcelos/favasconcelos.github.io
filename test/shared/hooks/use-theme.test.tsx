@@ -30,6 +30,7 @@ function createMediaQueryList(matches: boolean) {
 
 beforeEach(() => {
   document.head.querySelector('meta[name="theme-color"]')?.remove();
+  vi.mocked(window.matchMedia).mockImplementation(() => createMediaQueryList(false));
 });
 
 describe('useTheme', () => {
@@ -48,7 +49,7 @@ describe('useTheme', () => {
 
   it('falls back to the OS theme and follows changes until the user chooses', () => {
     const media = createMediaQueryList(false);
-    vi.spyOn(window, 'matchMedia').mockReturnValue(media);
+    vi.mocked(window.matchMedia).mockReturnValue(media);
 
     const { unmount } = render(<ThemeProbe />);
 
@@ -63,6 +64,25 @@ describe('useTheme', () => {
     expect(localStorage.getItem('theme')).toBe('light');
 
     act(() => listener({ matches: true } as MediaQueryListEvent));
+    expect(screen.getByText('light')).toBeInTheDocument();
+
+    unmount();
+
+    expect(media.removeEventListener).toHaveBeenCalledWith('change', listener);
+  });
+
+  it('starts dark when the OS prefers dark and follows it back to light', () => {
+    const media = createMediaQueryList(true);
+    vi.mocked(window.matchMedia).mockReturnValue(media);
+
+    const { unmount } = render(<ThemeProbe />);
+
+    expect(screen.getByText('dark')).toBeInTheDocument();
+    expect(document.documentElement.dataset.theme).toBe('dark');
+
+    const listener = vi.mocked(media.addEventListener).mock.calls[0]?.[1] as (event: MediaQueryListEvent) => void;
+    act(() => listener({ matches: false } as MediaQueryListEvent));
+
     expect(screen.getByText('light')).toBeInTheDocument();
 
     unmount();

@@ -1,5 +1,5 @@
 import { renderWithProviders } from '@test/render';
-import { fireEvent, screen } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { HeaderControls } from '@/shared/layout/header-controls';
@@ -21,7 +21,7 @@ describe('HeaderControls', () => {
 
     fireEvent.click(await screen.findByRole('button', { name: 'Portuguese (Brazil)' }));
 
-    expect(document.documentElement.lang).toBe('pt-BR');
+    await waitFor(() => expect(document.documentElement.lang).toBe('pt-BR'));
   });
 
   it('slides the language indicator to the selected segment', async () => {

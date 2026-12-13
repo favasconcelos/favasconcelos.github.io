@@ -29,7 +29,7 @@ describe('I18nProvider', () => {
 
     expect(screen.getByRole('status')).toBeInTheDocument();
     expect(await screen.findByText('es')).toBeInTheDocument();
-    expect(document.documentElement.lang).toBe('es');
+    await waitFor(() => expect(document.documentElement.lang).toBe('es'));
   });
 
   it('falls back to the detected locale when the stored one is unsupported', async () => {
@@ -55,6 +55,6 @@ describe('I18nProvider', () => {
 
     await waitFor(() => expect(localStorage.getItem('preferred-language')).toBe('br'));
     expect(await screen.findByText('br')).toBeInTheDocument();
-    expect(document.documentElement.lang).toBe('pt-BR');
+    await waitFor(() => expect(document.documentElement.lang).toBe('pt-BR'));
   });
 });

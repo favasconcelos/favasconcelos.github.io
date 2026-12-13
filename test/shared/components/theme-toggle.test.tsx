@@ -15,5 +15,10 @@ describe('ThemeToggle', () => {
 
     expect(document.documentElement.dataset.theme).toBe('dark');
     expect(button).toHaveAccessibleName('Switch to light theme');
+
+    fireEvent.click(button);
+
+    expect(document.documentElement.dataset.theme).toBe('light');
+    expect(button).toHaveAccessibleName('Switch to dark theme');
   });
 });

@@ -20,6 +20,12 @@ describe('trackThemeChange', () => {
     expect(metrics.gauge).toHaveBeenCalledWith('theme_dark', 1);
     expect(logger.info).toHaveBeenCalledWith('Theme changed', { theme: 'dark' });
   });
+
+  it('records light as a zero dark-theme gauge', () => {
+    trackThemeChange('light');
+
+    expect(metrics.gauge).toHaveBeenCalledWith('theme_dark', 0);
+  });
 });
 
 describe('trackLocaleChange', () => {

@@ -44,7 +44,7 @@ function createObservers() {
     disconnect,
     mutationObserve,
     mutationDisconnect,
-    intersect: (target: Element) => intersectionCallback([{ isIntersecting: true, target } as IntersectionObserverEntry], {} as IntersectionObserver),
+    intersect: (target: Element, isIntersecting = true) => intersectionCallback([{ isIntersecting, target } as IntersectionObserverEntry], {} as IntersectionObserver),
     mutate: (addedNodes: Node[]) => mutationCallback([{ addedNodes } as unknown as MutationRecord], {} as MutationObserver),
   };
 }
@@ -57,6 +57,12 @@ function RevealProbe(): JSX.Element {
       <p className="reveal">Visible on scroll</p>
     </main>
   );
+}
+
+function DetachedProbe(): JSX.Element {
+  useScrollReveal();
+
+  return <p>No container</p>;
 }
 
 describe('useScrollReveal', () => {
@@ -95,5 +101,31 @@ describe('useScrollReveal', () => {
 
     expect(observers.observe).toHaveBeenCalledWith(direct);
     expect(observers.observe).toHaveBeenCalledWith(nested);
+
+    const callsBeforeTextNode = observers.observe.mock.calls.length;
+    act(() => observers.mutate([document.createTextNode('plain text')]));
+
+    expect(observers.observe).toHaveBeenCalledTimes(callsBeforeTextNode);
+  });
+
+  it('leaves elements outside the viewport hidden', () => {
+    const observers = createObservers();
+
+    render(<RevealProbe />);
+    const target = observers.observe.mock.calls[0]?.[0] as Element;
+
+    act(() => observers.intersect(target, false));
+
+    expect(target).not.toHaveClass('visible');
+    expect(observers.unobserve).not.toHaveBeenCalled();
+  });
+
+  it('does nothing when the container ref is not attached', () => {
+    const observers = createObservers();
+
+    render(<DetachedProbe />);
+
+    expect(observers.observe).not.toHaveBeenCalled();
+    expect(observers.mutationObserve).not.toHaveBeenCalled();
   });
 });
