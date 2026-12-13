@@ -17,5 +17,5 @@
       "@test/*": ["./test/*"]
     }
   },
-  "include": ["src", "test", "vite.config.ts", "vitest.config.ts", "vite-plugins"]
+  "include": ["src", "test", "e2e", "vite.config.ts", "vitest.config.ts", "playwright.config.ts", "vite-plugins"]
 }
