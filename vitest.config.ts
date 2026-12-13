@@ -12,7 +12,9 @@ export default defineConfig({
     },
   },
   test: {
-    environment: 'node',
-    include: ['src/**/*.test.ts', 'vite-plugins/**/*.test.ts'],
+    environment: 'jsdom',
+    pool: 'vmThreads',
+    setupFiles: ['src/test/setup.ts'],
+    include: ['src/**/*.test.ts', 'src/**/*.test.tsx', 'vite-plugins/**/*.test.ts'],
   },
 });
