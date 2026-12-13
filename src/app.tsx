@@ -2,6 +2,7 @@ import { wrapReactRouterRouting } from '@sentry/react/react-router';
 import { lazy, Suspense, type JSX } from 'react';
 import { Route, Routes } from 'react-router';
 
+import { BlogIndexLoading } from '@/modules/blog/components/blog-index-loading';
 import { HomePage } from '@/modules/home/home-page';
 import { AppErrorBoundary } from '@/shared/components/app-error-boundary';
 import { Loader } from '@/shared/components/loader';
@@ -25,8 +26,22 @@ export function App(): JSX.Element {
       <Suspense fallback={<Loader />}>
         <SentryRoutes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/blog" element={<BlogIndexPage />} />
-          <Route path="/blog/:slug" element={<BlogPostPage />} />
+          <Route
+            path="/blog"
+            element={
+              <Suspense fallback={<BlogIndexLoading />}>
+                <BlogIndexPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/blog/:slug"
+            element={
+              <Suspense fallback={<BlogIndexLoading />}>
+                <BlogPostPage />
+              </Suspense>
+            }
+          />
           <Route path="*" element={<NotFoundPage />} />
         </SentryRoutes>
       </Suspense>

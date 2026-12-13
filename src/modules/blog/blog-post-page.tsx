@@ -1,6 +1,7 @@
 import { useEffect, type JSX } from 'react';
 import { Link, useParams } from 'react-router';
 
+import { BlogPostBodyLoading } from '@/modules/blog/components/blog-post-body-loading';
 import { Markdown } from '@/modules/blog/components/markdown';
 import { TagLink } from '@/modules/blog/components/tag-link';
 import { usePostBody } from '@/modules/blog/hooks/use-post-body';
@@ -8,7 +9,6 @@ import { formatPostDate } from '@/modules/blog/lib/format-post-date';
 import type { PostMeta } from '@/modules/blog/lib/parse-post';
 import { getPost } from '@/modules/blog/lib/posts';
 import { NotFoundPage } from '@/modules/not-found/not-found-page';
-import { Loader } from '@/shared/components/loader';
 import { useLocale } from '@/shared/hooks/use-locale';
 import { PageShell } from '@/shared/layout/page-shell';
 import { trackPostView } from '@/shared/lib/telemetry';
@@ -56,7 +56,7 @@ function PostView({ post, body }: { post: PostMeta; body: string | null }) {
             </div>
           )}
         </header>
-        <div className="mt-6">{body === null ? <Loader /> : <Markdown>{body}</Markdown>}</div>
+        <div className="mt-6">{body === null ? <BlogPostBodyLoading label={blog.loadingBody} /> : <Markdown>{body}</Markdown>}</div>
       </article>
     </PageShell>
   );

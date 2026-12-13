@@ -126,6 +126,8 @@ export const es: Translation = {
     description: 'Apuntes sobre micro-frontends, herramientas de build, infraestructura cloud e ingeniería asistida por IA.',
     languageNote: 'Los posts están escritos en inglés.',
     empty: 'Aún no hay posts.',
+    loadingPosts: 'Cargando posts…',
+    loadingBody: 'Preparando el post…',
     tagsLabel: 'Etiquetas',
     clearFilter: 'Quitar filtro',
     readingTime: '{minutes} min de lectura',
