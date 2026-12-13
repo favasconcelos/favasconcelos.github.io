@@ -2,6 +2,7 @@ import { lazy, Suspense, type JSX } from 'react';
 import { Route, Routes } from 'react-router';
 
 import { HomePage } from '@/modules/home/home-page';
+import { AppErrorBoundary } from '@/shared/components/app-error-boundary';
 import { SkipLink } from '@/shared/components/skip-link';
 import { HeaderControls } from '@/shared/layout/header-controls';
 import { ScrollToTop } from '@/shared/layout/scroll-to-top';
@@ -13,7 +14,7 @@ const NotFoundPage = lazy(() => import('@/modules/not-found/not-found-page').the
 /** Root component that wires global chrome and lazy routes. */
 export function App(): JSX.Element {
   return (
-    <>
+    <AppErrorBoundary>
       <SkipLink />
       <ScrollToTop />
       <HeaderControls />
@@ -25,6 +26,6 @@ export function App(): JSX.Element {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>
-    </>
+    </AppErrorBoundary>
   );
 }

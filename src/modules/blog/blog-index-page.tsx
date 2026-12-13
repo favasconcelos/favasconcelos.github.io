@@ -5,7 +5,6 @@ import { TagLink } from '@/modules/blog/components/tag-link';
 import { formatPostDate } from '@/modules/blog/lib/format-post-date';
 import { getPosts, getTags } from '@/modules/blog/lib/posts';
 import { useLocale } from '@/shared/hooks/use-locale';
-import { usePageMeta } from '@/shared/hooks/use-page-meta';
 import { PageShell } from '@/shared/layout/page-shell';
 
 /** Lists published posts, optionally filtered by the `tag` query parameter. */
@@ -15,13 +14,11 @@ export function BlogIndexPage(): JSX.Element {
   const [searchParams] = useSearchParams();
   const activeTag = searchParams.get('tag');
 
-  usePageMeta({ title: `${blog.title} — Felipe Vasconcelos`, description: blog.description, path: '/blog' });
-
   const posts = getPosts().filter((post) => !activeTag || post.tags.includes(activeTag));
   const tags = getTags();
 
   return (
-    <PageShell>
+    <PageShell meta={{ title: `${blog.title} — Felipe Vasconcelos`, description: blog.description, path: '/blog' }}>
       <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">{blog.title}</h1>
       <div className="from-accent via-vermillion mt-6 h-0.5 w-24 bg-linear-to-r to-transparent" />
       <p className="text-text-muted mt-6 text-base sm:text-lg">{blog.description}</p>

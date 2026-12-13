@@ -42,3 +42,6 @@ tsconfig.tsbuildinfo
 
 # Session files
 .tmp/
+
+# Playwright CLI artifacts
+.playwright-cli/

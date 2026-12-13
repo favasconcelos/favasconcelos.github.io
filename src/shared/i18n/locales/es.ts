@@ -113,6 +113,11 @@ export const es: Translation = {
     light: 'Cambiar a tema claro',
     dark: 'Cambiar a tema oscuro',
   },
+  errors: {
+    title: 'Algo salió mal',
+    description: 'La página no se pudo cargar. Inténtalo de nuevo.',
+    retry: 'Reintentar',
+  },
   blog: {
     navBlog: 'Blog',
     navHome: 'Inicio',

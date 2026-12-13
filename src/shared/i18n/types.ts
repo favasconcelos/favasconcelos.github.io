@@ -67,6 +67,11 @@ export type Translation = {
     light: string;
     dark: string;
   };
+  errors: {
+    title: string;
+    description: string;
+    retry: string;
+  };
   blog: {
     navBlog: string;
     navHome: string;

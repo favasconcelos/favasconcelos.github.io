@@ -2,7 +2,8 @@ import { useEffect } from 'react';
 
 const SITE_URL = 'https://avasconcelos.com';
 
-type PageMeta = {
+/** Route metadata consumed by `usePageMeta` and the prerender plugin. */
+export type PageMeta = {
   title: string;
   description: string;
   path: string;

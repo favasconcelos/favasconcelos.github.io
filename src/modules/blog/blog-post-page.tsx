@@ -9,7 +9,6 @@ import type { PostMeta } from '@/modules/blog/lib/parse-post';
 import { getPost } from '@/modules/blog/lib/posts';
 import { NotFoundPage } from '@/modules/not-found/not-found-page';
 import { useLocale } from '@/shared/hooks/use-locale';
-import { usePageMeta } from '@/shared/hooks/use-page-meta';
 import { PageShell } from '@/shared/layout/page-shell';
 
 /** Renders a single post, or the not-found page when the slug is unknown. */
@@ -27,10 +26,8 @@ function PostView({ post, body }: { post: PostMeta; body: string | null }) {
   const { messages } = useLocale();
   const { blog } = messages;
 
-  usePageMeta({ title: `${post.title} — Felipe Vasconcelos`, description: post.summary, path: `/blog/${post.slug}`, type: 'article' });
-
   return (
-    <PageShell>
+    <PageShell meta={{ title: `${post.title} — Felipe Vasconcelos`, description: post.summary, path: `/blog/${post.slug}`, type: 'article' }}>
       <Link to="/blog" className="text-text-muted hover:text-accent text-sm transition-colors duration-200">
         {blog.backToPosts}
       </Link>
