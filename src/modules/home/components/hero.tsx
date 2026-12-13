@@ -69,8 +69,8 @@ export function Hero(): JSX.Element {
 
       <div className="mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         <div>
-          <p className="hero-enter text-text-muted flex items-center gap-3 text-xs font-medium tracking-[0.22em] uppercase" style={enter(0)}>
-            <span aria-hidden="true" className="flex items-center gap-1">
+          <p className="hero-enter text-text-muted flex items-start gap-3 text-xs font-medium tracking-[0.22em] uppercase" style={enter(0)}>
+            <span aria-hidden="true" className="mt-1 flex items-center gap-1">
               <span className="bg-culture-yellow size-1.5 rounded-full" />
               <span className="bg-culture-blue size-1.5 rounded-full" />
               <span className="bg-culture-red size-1.5 rounded-full" />
