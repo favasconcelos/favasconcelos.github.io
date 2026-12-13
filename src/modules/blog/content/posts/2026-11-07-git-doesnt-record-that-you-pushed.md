@@ -172,4 +172,4 @@ The next time a tool tells you a commit was pushed, ask which ref it looked at. 
 
 ---
 
-_This is part of a series about small tools I built for repetitive tasks. The others: [The hard part of a delete command is saying no](/blog/the-hard-part-of-a-delete-command) and [One login at a time](/blog/one-login-at-a-time)._
+_This is part of a series about small tools I built for repetitive tasks. The others: [Every write goes through the same lock file](/blog/every-write-goes-through-the-same-lock-file), [The hard part of a delete command is saying no](/blog/the-hard-part-of-a-delete-command) and [One login at a time](/blog/one-login-at-a-time)._
