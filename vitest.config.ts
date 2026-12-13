@@ -2,7 +2,10 @@ import { resolve } from 'node:path';
 
 import { defineConfig } from 'vitest/config';
 
+import { blogMetaPlugin } from './vite-plugins/blog-meta';
+
 export default defineConfig({
+  plugins: [blogMetaPlugin()],
   resolve: {
     alias: {
       '@': resolve(import.meta.dirname, 'src'),

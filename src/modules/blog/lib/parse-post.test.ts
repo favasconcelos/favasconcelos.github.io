@@ -22,6 +22,7 @@ describe('parsePost', () => {
     const post = parsePost('2026-11-04-hello-world.md', raw);
 
     expect(post.slug).toBe('hello-world');
+    expect(post.filename).toBe('2026-11-04-hello-world.md');
     expect(post.title).toBe('Hello: world');
     expect(post.date).toBe('2026-11-04');
     expect(post.summary).toBe('A short summary.');
