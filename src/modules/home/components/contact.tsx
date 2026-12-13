@@ -25,7 +25,7 @@ export function Contact(): JSX.Element {
           <FrevoRule className="absolute inset-x-0 top-0 h-0.5" />
           <a
             href="mailto:f@avasconcelos.com"
-            className="text-text hover:text-accent group inline-flex items-center gap-3 text-2xl font-semibold tracking-tight transition-colors duration-200 sm:text-3xl"
+            className="text-text hover:text-accent group inline-flex items-center gap-2 text-xl font-semibold tracking-tight transition-colors duration-200 sm:gap-3 sm:text-2xl md:text-3xl"
           >
             f@avasconcelos.com
             <span aria-hidden="true" className="text-accent transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transform-none">
