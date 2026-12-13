@@ -1,10 +1,13 @@
+import type { JSX } from 'react';
+
+import { useLocale } from '@/shared/hooks/use-locale';
 import { SUPPORTED_LOCALES, type Locale } from '@/shared/i18n/types';
-import { useLocale } from '@/shared/i18n/use-locale';
 import { cn } from '@/shared/utils/cn';
 
 const LOCALE_LABELS: Record<Locale, string> = { en: 'EN', br: 'PT', es: 'ES' };
 
-export function LanguageSwitcher() {
+/** Segmented control for switching the site language. */
+export function LanguageSwitcher(): JSX.Element {
   const { locale, setLocale, messages } = useLocale();
   const { languages } = messages.languageSwitcher;
 

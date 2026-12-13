@@ -1,6 +1,7 @@
 import { splitFrontmatter } from '@/modules/blog/lib/frontmatter';
 import type { PostMeta } from '@/modules/blog/lib/parse-post';
 import { assertUniqueSlugs, collectTags, sortPosts, visiblePosts } from '@/modules/blog/lib/post-collection';
+import { isDev } from '@/shared/config/env';
 
 const metaFiles = import.meta.glob<PostMeta>('/src/modules/blog/content/posts/*.md', {
   query: '?meta',
@@ -18,7 +19,7 @@ const loadersByFilename = new Map(Object.entries(bodyLoaders).map(([path, load])
 const allPosts = Object.values(metaFiles);
 assertUniqueSlugs(allPosts);
 
-const posts: PostMeta[] = sortPosts(visiblePosts(allPosts, import.meta.env.DEV));
+const posts: PostMeta[] = sortPosts(visiblePosts(allPosts, isDev()));
 
 /** Published posts, newest first. Drafts are included only in dev. */
 export function getPosts(): PostMeta[] {

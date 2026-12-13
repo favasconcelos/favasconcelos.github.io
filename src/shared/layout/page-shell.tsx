@@ -1,8 +1,9 @@
-import { type ReactNode } from 'react';
+import { type JSX, type ReactNode } from 'react';
 
-import { useLocale } from '@/shared/i18n/use-locale';
+import { useLocale } from '@/shared/hooks/use-locale';
 
-export function PageShell({ children }: { children: ReactNode }) {
+/** Constrained content column and footer shared by non-home routes. */
+export function PageShell({ children }: { children: ReactNode }): JSX.Element {
   const { messages } = useLocale();
   const year = new Date().getFullYear();
 

@@ -1,6 +1,8 @@
+import type { JSX } from 'react';
+
 import { Section } from '@/modules/home/components/section';
 import { Icon, IconType } from '@/shared/components/icon';
-import { useLocale } from '@/shared/i18n/use-locale';
+import { useLocale } from '@/shared/hooks/use-locale';
 
 const LINK_CONFIG = [
   { href: 'https://www.linkedin.com/in/felipevasconcelos', type: IconType.LINKEDIN, key: 'linkedIn' as const, external: true },
@@ -9,7 +11,8 @@ const LINK_CONFIG = [
   { href: 'https://drive.google.com/file/d/1u4MOtXESS_GmHKQyBbY5wTmtfn_D4Moh/view?usp=sharing', type: IconType.RESUME, key: 'resume' as const, external: true },
 ];
 
-export function Contact() {
+/** Contact section and page footer. */
+export function Contact(): JSX.Element {
   const { messages } = useLocale();
   const { contact } = messages;
   const year = new Date().getFullYear();

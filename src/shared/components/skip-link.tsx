@@ -1,7 +1,9 @@
-import { useLocale } from '@/shared/i18n/use-locale';
+import type { JSX } from 'react';
+
+import { useLocale } from '@/shared/hooks/use-locale';
 
 /** First focusable element on every page; jumps keyboard users to the main landmark. */
-export function SkipLink() {
+export function SkipLink(): JSX.Element {
   const { messages } = useLocale();
 
   return (

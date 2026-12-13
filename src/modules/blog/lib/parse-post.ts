@@ -1,7 +1,7 @@
 import { parse } from 'yaml';
 import { z } from 'zod';
 
-import { splitFrontmatter } from './frontmatter';
+import { splitFrontmatter } from './frontmatter.ts';
 
 const WORDS_PER_MINUTE = 200;
 const DATE_PREFIX = /^\d{4}-\d{2}-\d{2}-/;

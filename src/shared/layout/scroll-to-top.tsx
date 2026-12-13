@@ -1,7 +1,8 @@
-import { useEffect } from 'react';
+import { useEffect, type JSX } from 'react';
 import { useLocation } from 'react-router';
 
-export function ScrollToTop() {
+/** Resets the scroll position whenever the route changes. */
+export function ScrollToTop(): JSX.Element | null {
   const { pathname } = useLocation();
 
   useEffect(() => {

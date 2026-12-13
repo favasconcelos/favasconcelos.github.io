@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import { Link, useParams } from 'react-router';
 
 import { Markdown } from '@/modules/blog/components/markdown';
@@ -7,11 +8,12 @@ import { formatPostDate } from '@/modules/blog/lib/format-post-date';
 import type { PostMeta } from '@/modules/blog/lib/parse-post';
 import { getPost } from '@/modules/blog/lib/posts';
 import { NotFoundPage } from '@/modules/not-found/not-found-page';
+import { useLocale } from '@/shared/hooks/use-locale';
 import { usePageMeta } from '@/shared/hooks/use-page-meta';
-import { useLocale } from '@/shared/i18n/use-locale';
 import { PageShell } from '@/shared/layout/page-shell';
 
-export function BlogPostPage() {
+/** Renders a single post, or the not-found page when the slug is unknown. */
+export function BlogPostPage(): JSX.Element {
   const { slug = '' } = useParams();
   const post = getPost(slug);
   const { data: body } = usePostBody(post?.slug);

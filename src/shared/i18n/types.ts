@@ -85,16 +85,19 @@ export type Translation = {
   };
 };
 
+/** Narrows an unknown value to a supported locale id. */
 export function isLocale(value: unknown): value is Locale {
   return typeof value === 'string' && SUPPORTED_LOCALES.includes(value as Locale);
 }
 
+/** Maps a BCP-47 language tag to a supported locale id. */
 export function normalizeLocale(value: string): Locale {
   const normalized = value.split('-')[0].toLowerCase();
   const locale = normalized === 'pt' ? 'br' : normalized;
   return isLocale(locale) ? locale : 'en';
 }
 
+/** Picks the first supported locale from the browser's language list. */
 export function detectLocale(): Locale {
   const languages = navigator.languages?.length ? navigator.languages : [navigator.language];
   for (const language of languages) {

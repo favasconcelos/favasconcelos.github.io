@@ -1,7 +1,10 @@
-import { useTheme } from '@/shared/hooks/use-theme';
-import { useLocale } from '@/shared/i18n/use-locale';
+import type { JSX } from 'react';
 
-export function ThemeToggle() {
+import { useLocale } from '@/shared/hooks/use-locale';
+import { useTheme } from '@/shared/hooks/use-theme';
+
+/** Button that switches between light and dark themes. */
+export function ThemeToggle(): JSX.Element {
   const { theme, toggleTheme } = useTheme();
   const { messages } = useLocale();
   const isDark = theme === 'dark';

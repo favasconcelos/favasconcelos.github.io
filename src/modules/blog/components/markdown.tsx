@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import rehypeHighlight from 'rehype-highlight';
 import remarkGfm from 'remark-gfm';
@@ -47,7 +48,8 @@ const components: Components = {
   td: ({ className, ...props }) => <td className={cn('border-border text-text-muted border-b px-3 py-2', className)} {...props} />,
 };
 
-export function Markdown({ children }: { children: string }) {
+/** Renders a post body with GFM tables, task lists and highlighted code. */
+export function Markdown({ children }: { children: string }): JSX.Element {
   return (
     <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeHighlight]} components={components}>
       {children}

@@ -39,7 +39,6 @@ Thumbs.db
 *.sln
 *.sw?
 tsconfig.tsbuildinfo
-dist/
 
 # Session files
 .tmp/

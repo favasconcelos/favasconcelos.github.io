@@ -1,9 +1,9 @@
 import type { JSX } from 'react';
 
-import { Email } from './icons/email';
-import { Github } from './icons/github';
-import { LinkedIn } from './icons/linked-in';
-import { Resume } from './icons/resume';
+import { Email } from '@/shared/components/icons/email';
+import { Github } from '@/shared/components/icons/github';
+import { LinkedIn } from '@/shared/components/icons/linked-in';
+import { Resume } from '@/shared/components/icons/resume';
 
 export enum IconType {
   RESUME = 'Resume',
@@ -16,6 +16,7 @@ type IconProps = {
   type: IconType;
 };
 
+/** Maps an icon type to its SVG component. */
 export function Icon({ type }: IconProps): JSX.Element | null {
   switch (type) {
     case IconType.EMAIL:

@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, type JSX } from 'react';
 import { Route, Routes } from 'react-router';
 
 import { HomePage } from '@/modules/home/home-page';
@@ -10,7 +10,8 @@ const BlogIndexPage = lazy(() => import('@/modules/blog/blog-index-page').then((
 const BlogPostPage = lazy(() => import('@/modules/blog/blog-post-page').then((m) => ({ default: m.BlogPostPage })));
 const NotFoundPage = lazy(() => import('@/modules/not-found/not-found-page').then((m) => ({ default: m.NotFoundPage })));
 
-export function App() {
+/** Root component that wires global chrome and lazy routes. */
+export function App(): JSX.Element {
   return (
     <>
       <SkipLink />

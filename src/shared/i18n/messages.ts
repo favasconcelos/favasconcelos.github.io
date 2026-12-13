@@ -8,6 +8,7 @@ const loaders: Record<Locale, () => Promise<Translation>> = {
 
 const cache = new Map<Locale, Translation>();
 
+/** Loads and caches the messages for a locale. */
 export async function preloadLocale(locale: Locale): Promise<Translation> {
   const cached = cache.get(locale);
   if (cached) return cached;

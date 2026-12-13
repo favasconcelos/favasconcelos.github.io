@@ -3,7 +3,7 @@ import { join, resolve } from 'node:path';
 
 import type { Plugin } from 'vite';
 
-import { parsePost, type Post } from '../src/modules/blog/lib/parse-post';
+import { parsePost, type Post } from '../src/modules/blog/lib/parse-post.ts';
 
 const SITE_URL = 'https://avasconcelos.com';
 const SITE_TITLE = 'Felipe Vasconcelos — Blog';

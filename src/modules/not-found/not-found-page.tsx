@@ -1,10 +1,12 @@
+import type { JSX } from 'react';
 import { Link } from 'react-router';
 
+import { useLocale } from '@/shared/hooks/use-locale';
 import { usePageMeta } from '@/shared/hooks/use-page-meta';
-import { useLocale } from '@/shared/i18n/use-locale';
 import { PageShell } from '@/shared/layout/page-shell';
 
-export function NotFoundPage() {
+/** Fallback page for unknown routes. */
+export function NotFoundPage(): JSX.Element {
   const { messages } = useLocale();
   const { blog } = messages;
 

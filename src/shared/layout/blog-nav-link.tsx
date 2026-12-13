@@ -1,8 +1,10 @@
+import type { JSX } from 'react';
 import { Link, useLocation } from 'react-router';
 
-import { useLocale } from '@/shared/i18n/use-locale';
+import { useLocale } from '@/shared/hooks/use-locale';
 
-export function BlogNavLink() {
+/** Toggles between the home and blog routes. */
+export function BlogNavLink(): JSX.Element {
   const { pathname } = useLocation();
   const { messages } = useLocale();
   const onHome = pathname === '/';

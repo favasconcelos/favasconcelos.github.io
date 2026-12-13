@@ -1,8 +1,11 @@
+import type { JSX } from 'react';
+
 import { Section } from '@/modules/home/components/section';
-import { useLocale } from '@/shared/i18n/use-locale';
+import { useLocale } from '@/shared/hooks/use-locale';
 import { cn } from '@/shared/utils/cn';
 
-export function About() {
+/** About section: the short professional bio. */
+export function About(): JSX.Element {
   const { messages } = useLocale();
   const { about } = messages;
 

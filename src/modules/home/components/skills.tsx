@@ -1,7 +1,10 @@
-import { Section } from '@/modules/home/components/section';
-import { useLocale } from '@/shared/i18n/use-locale';
+import type { JSX } from 'react';
 
-export function Skills() {
+import { Section } from '@/modules/home/components/section';
+import { useLocale } from '@/shared/hooks/use-locale';
+
+/** Skills section: grouped skill labels. */
+export function Skills(): JSX.Element {
   const { messages } = useLocale();
   const { skills } = messages;
 

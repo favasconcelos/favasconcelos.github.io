@@ -25,16 +25,17 @@ npm run dev
 
 ## Scripts
 
-| Command              | Description                      |
-| -------------------- | -------------------------------- |
-| `npm run dev`        | Start dev server                 |
-| `npm run build`      | Type-check + production build    |
-| `npm run preview`    | Preview production build locally |
-| `npm test`           | Run unit tests with Vitest       |
-| `npm run test:watch` | Run Vitest in watch mode         |
-| `npm run lint`       | Lint with oxlint                 |
-| `npm run fmt:check`  | Check formatting with oxfmt      |
-| `npm run check`      | Format check + lint              |
+| Command              | Description                       |
+| -------------------- | --------------------------------- |
+| `npm run dev`        | Start dev server                  |
+| `npm run build`      | Type-check + production build     |
+| `npm run preview`    | Preview production build locally  |
+| `npm test`           | Run unit tests with Vitest        |
+| `npm run test:watch` | Run Vitest in watch mode          |
+| `npm run typecheck`  | Type-check without emitting       |
+| `npm run lint`       | Lint with oxlint (warnings fail)  |
+| `npm run fmt:check`  | Check formatting with oxfmt       |
+| `npm run check`      | Format, lint, type-check and test |
 
 ## Project Structure
 

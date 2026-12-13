@@ -1,6 +1,6 @@
-import { useMemo } from 'react';
+import { useMemo, type JSX } from 'react';
 
-import { useLocale } from '@/shared/i18n/use-locale';
+import { useLocale } from '@/shared/hooks/use-locale';
 
 const HERO_IMAGES = [
   {
@@ -22,7 +22,8 @@ function heroImageFor(now = Date.now()) {
   return HERO_IMAGES[Math.floor(now / DAY_MS) % HERO_IMAGES.length];
 }
 
-export function Hero() {
+/** Hero section with a daily-rotating background and headline. */
+export function Hero(): JSX.Element {
   const image = useMemo(() => heroImageFor(), []);
   const { messages } = useLocale();
   const { hero } = messages;

@@ -1,13 +1,15 @@
+import type { JSX } from 'react';
 import { Link, useSearchParams } from 'react-router';
 
 import { TagLink } from '@/modules/blog/components/tag-link';
 import { formatPostDate } from '@/modules/blog/lib/format-post-date';
 import { getPosts, getTags } from '@/modules/blog/lib/posts';
+import { useLocale } from '@/shared/hooks/use-locale';
 import { usePageMeta } from '@/shared/hooks/use-page-meta';
-import { useLocale } from '@/shared/i18n/use-locale';
 import { PageShell } from '@/shared/layout/page-shell';
 
-export function BlogIndexPage() {
+/** Lists published posts, optionally filtered by the `tag` query parameter. */
+export function BlogIndexPage(): JSX.Element {
   const { messages } = useLocale();
   const { blog } = messages;
   const [searchParams] = useSearchParams();

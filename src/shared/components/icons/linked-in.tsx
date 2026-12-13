@@ -1,4 +1,7 @@
-export function LinkedIn() {
+import type { JSX } from 'react';
+
+/** LinkedIn icon. */
+export function LinkedIn(): JSX.Element {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true" focusable="false">
       <g>

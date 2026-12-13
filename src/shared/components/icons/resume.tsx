@@ -1,4 +1,7 @@
-export function Resume() {
+import type { JSX } from 'react';
+
+/** Résumé icon. */
+export function Resume(): JSX.Element {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" fill="currentColor" aria-hidden="true" focusable="false">
       <g>

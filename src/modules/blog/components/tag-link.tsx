@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import { Link } from 'react-router';
 
 import { cn } from '@/shared/utils/cn';
@@ -7,7 +8,8 @@ type TagLinkProps = {
   active?: boolean;
 };
 
-export function TagLink({ tag, active = false }: TagLinkProps) {
+/** Link that filters the blog index by tag. */
+export function TagLink({ tag, active = false }: TagLinkProps): JSX.Element {
   return (
     <Link
       to={`/blog?tag=${encodeURIComponent(tag)}`}

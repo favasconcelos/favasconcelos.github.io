@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 
 import type { Plugin } from 'vite';
 
-import { parsePost, type PostMeta } from '../src/modules/blog/lib/parse-post';
+import { parsePost, type PostMeta } from '../src/modules/blog/lib/parse-post.ts';
 
 const META_QUERY = '?meta';
 
