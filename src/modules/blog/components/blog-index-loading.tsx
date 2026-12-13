@@ -17,7 +17,7 @@ export function BlogIndexLoading(): JSX.Element {
   const { messages } = useLocale();
 
   return (
-    <main id="main" className="mx-auto max-w-3xl px-6 pt-24 pb-16">
+    <main id="main" tabIndex={-1} className="mx-auto max-w-3xl px-6 pt-24 pb-16">
       <div role="status">
         <span className="sr-only">{messages.blog.loadingPosts}</span>
         <div aria-hidden="true" className="loader-shell rounded-panel border-border bg-surface relative min-h-64 overflow-hidden border font-mono text-sm">
