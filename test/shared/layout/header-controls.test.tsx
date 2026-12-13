@@ -23,4 +23,19 @@ describe('HeaderControls', () => {
 
     expect(document.documentElement.lang).toBe('pt-BR');
   });
+
+  it('slides the language indicator to the selected segment', async () => {
+    renderWithProviders(<HeaderControls />, { route: '/' });
+
+    const group = await screen.findByRole('group', { name: 'Select language' });
+    const indicator = group.querySelector<HTMLElement>('[aria-hidden="true"]');
+
+    expect(indicator?.style.transform).toBe('translateX(0%)');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Portuguese (Brazil)' }));
+    expect(indicator?.style.transform).toBe('translateX(100%)');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Spanish' }));
+    expect(indicator?.style.transform).toBe('translateX(200%)');
+  });
 });
