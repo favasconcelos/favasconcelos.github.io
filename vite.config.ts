@@ -16,6 +16,13 @@ export default defineConfig({
     // Emit hidden maps only when they can be uploaded and removed again.
     sourcemap: sentryAuthToken ? 'hidden' : false,
   },
+  // Browser profiling needs this response header; production gets it from public/_headers.
+  server: {
+    headers: { 'Document-Policy': 'js-profiling' },
+  },
+  preview: {
+    headers: { 'Document-Policy': 'js-profiling' },
+  },
   plugins: [
     react(),
     tailwindcss(),

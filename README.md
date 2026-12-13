@@ -101,9 +101,11 @@ CI (`.github/workflows/ci.yml`) runs lint, format check, tests, type-check and b
 
 ## Monitoring
 
-Errors and performance traces are sent to Sentry (project `avasconcelos-web`, org `poco-da-panela`).
+Errors, performance traces, logs, metrics and browser profiles are sent to Sentry (project `avasconcelos-web`, org `poco-da-panela`).
 
 - Client initialization lives in `src/shared/lib/sentry.ts`; production samples 10% of traces, development samples all of them.
+- `src/shared/lib/telemetry.ts` is the single place for custom logs and metrics: theme changes, language changes, blog post views and 404s. Keep metric attributes low-cardinality; put high-cardinality details in logs.
+- Browser profiling is Chromium-only and attaches profiles to sampled traces. `public/_headers` serves the required `Document-Policy: js-profiling` header in production; the Vite dev and preview servers set the same header locally.
 - The React error boundary reports render errors with their component stack.
 - Source maps are generated and uploaded during `npm run build` only when `SENTRY_AUTH_TOKEN` is set, then deleted from `dist/`. Set it as a Cloudflare Pages build environment variable for the production build; builds without it skip map generation entirely.
 - `VITE_SENTRY_DSN` overrides the baked-in public DSN (see `.env.example`).

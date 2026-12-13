@@ -2,6 +2,7 @@ import type { JSX } from 'react';
 
 import { useLocale } from '@/shared/hooks/use-locale';
 import { SUPPORTED_LOCALES, type Locale } from '@/shared/i18n/types';
+import { trackLocaleChange } from '@/shared/lib/telemetry';
 import { cn } from '@/shared/utils/cn';
 
 const LOCALE_LABELS: Record<Locale, string> = { en: 'EN', br: 'PT', es: 'ES' };
@@ -23,7 +24,11 @@ export function LanguageSwitcher(): JSX.Element {
           <button
             key={code}
             type="button"
-            onClick={() => setLocale(code)}
+            onClick={() => {
+              if (active) return;
+              trackLocaleChange(code);
+              setLocale(code);
+            }}
             aria-pressed={active}
             aria-label={languages[code]}
             title={languages[code]}
