@@ -17,13 +17,14 @@ describe('Hero', () => {
     const sources = Array.from(container.querySelectorAll('picture source'));
 
     expect(image).toHaveAttribute('alt', '');
+    expect(screen.getByText(/Frevo · Recife, PE|Maracatu · Recife, PE/)).toBeInTheDocument();
     expect(image?.getAttribute('src')).toMatch(/\/(frevo|maracatu)\.webp$/);
     expect(sources.map((source) => source.getAttribute('type'))).toEqual(['image/avif', 'image/webp']);
     expect(sources[0]).toHaveAttribute('srcset', expect.stringContaining('-640w.avif 640w'));
     expect(sources[0]).toHaveAttribute('srcset', expect.stringContaining('.avif 1600w'));
-    expect(sources[0]).toHaveAttribute('sizes', '100vw');
+    expect(sources[0]).toHaveAttribute('sizes', '(min-width: 1024px) 45vw, 100vw');
     expect(sources[1]).toHaveAttribute('srcset', expect.stringContaining('.webp 1600w'));
-    expect(sources[1]).toHaveAttribute('sizes', '100vw');
+    expect(sources[1]).toHaveAttribute('sizes', '(min-width: 1024px) 45vw, 100vw');
   });
 
   it('rotates the background to the other image on the next day', async () => {

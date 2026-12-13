@@ -36,6 +36,81 @@
   transform: translateX(0);
 }
 
+/* ── Hero entrance, drift and frevo ribbon ────────────────── */
+/* Staggered via a `--i` index set by the hero component. All properties are
+   transform/opacity only, so the entrance stays on the compositor. */
+.hero-enter {
+  transform: translateY(16px);
+  animation: hero-enter 0.7s var(--ease-out) both;
+  animation-delay: calc(80ms + var(--i, 0) * 90ms);
+}
+
+.hero-frame-enter {
+  transform: translateY(18px) scale(0.985);
+  animation: hero-frame-enter 0.9s var(--ease-out) both;
+  animation-delay: 220ms;
+}
+
+.hero-drift {
+  animation: hero-drift 26s ease-in-out infinite alternate;
+  transform-origin: 50% 45%;
+}
+
+.hero-ribbon-strand {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: hero-ribbon-draw 1.8s var(--ease-out) forwards;
+  animation-delay: calc(300ms + var(--i, 0) * 140ms);
+}
+
+.hero-scroll-dot {
+  animation: hero-scroll-dot 2.4s var(--ease-out) infinite;
+}
+
+@keyframes hero-enter {
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-frame-enter {
+  to {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes hero-drift {
+  from {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: scale(1.09) translate3d(-1.2%, -1.5%, 0);
+  }
+}
+
+@keyframes hero-ribbon-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hero-scroll-dot {
+  0% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(300%);
+  }
+}
+
 /* ── Blog loading states (terminal) ───────────────────────── */
 /* Decorative sequence: each node lives inside an aria-hidden wrapper, so the
    motion never competes with the status region's screen-reader text. */
@@ -128,6 +203,16 @@
     transition: none;
     opacity: 1;
     transform: none;
+  }
+
+  .hero-enter,
+  .hero-frame-enter,
+  .hero-ribbon-strand,
+  .hero-scroll-dot,
+  .hero-drift {
+    animation: none;
+    transform: none;
+    stroke-dashoffset: 0;
   }
 
   .loader-shell,
