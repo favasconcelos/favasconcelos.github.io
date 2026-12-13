@@ -1,8 +1,8 @@
+import { renderWithProviders } from '@test/render';
 import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { TagLink } from '@/modules/blog/components/tag-link';
-import { renderWithProviders } from '@/test/render';
 
 describe('TagLink', () => {
   it('encodes the tag filter and exposes the active variant', async () => {

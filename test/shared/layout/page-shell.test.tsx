@@ -1,8 +1,8 @@
+import { renderWithProviders } from '@test/render';
 import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { PageShell } from '@/shared/layout/page-shell';
-import { renderWithProviders } from '@/test/render';
 
 describe('PageShell', () => {
   it('owns the main landmark, footer and route metadata', async () => {
