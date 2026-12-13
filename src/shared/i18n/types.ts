@@ -80,6 +80,8 @@ export type Translation = {
     description: string;
     languageNote: string;
     empty: string;
+    loadingPosts: string;
+    loadingBody: string;
     tagsLabel: string;
     clearFilter: string;
     readingTime: string;
