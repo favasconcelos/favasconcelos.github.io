@@ -1,13 +1,19 @@
-import type { JSX } from 'react';
-import { Link } from 'react-router';
+import { useEffect, type JSX } from 'react';
+import { Link, useLocation } from 'react-router';
 
 import { useLocale } from '@/shared/hooks/use-locale';
 import { PageShell } from '@/shared/layout/page-shell';
+import { trackNotFound } from '@/shared/lib/telemetry';
 
 /** Fallback page for unknown routes. */
 export function NotFoundPage(): JSX.Element {
   const { messages } = useLocale();
+  const { pathname } = useLocation();
   const { blog } = messages;
+
+  useEffect(() => {
+    trackNotFound(pathname);
+  }, [pathname]);
 
   return (
     <PageShell meta={{ title: `${blog.notFoundTitle} — Felipe Vasconcelos`, description: blog.notFoundText, path: '/404', noindex: true }}>

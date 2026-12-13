@@ -1,4 +1,4 @@
-import type { JSX } from 'react';
+import { useEffect, type JSX } from 'react';
 import { Link, useParams } from 'react-router';
 
 import { Markdown } from '@/modules/blog/components/markdown';
@@ -11,6 +11,7 @@ import { NotFoundPage } from '@/modules/not-found/not-found-page';
 import { Loader } from '@/shared/components/loader';
 import { useLocale } from '@/shared/hooks/use-locale';
 import { PageShell } from '@/shared/layout/page-shell';
+import { trackPostView } from '@/shared/lib/telemetry';
 
 /** Renders a single post, or the not-found page when the slug is unknown. */
 export function BlogPostPage(): JSX.Element {
@@ -26,6 +27,10 @@ export function BlogPostPage(): JSX.Element {
 function PostView({ post, body }: { post: PostMeta; body: string | null }) {
   const { messages } = useLocale();
   const { blog } = messages;
+
+  useEffect(() => {
+    trackPostView(post.slug, post.readingTimeMinutes);
+  }, [post.slug, post.readingTimeMinutes]);
 
   return (
     <PageShell meta={{ title: `${post.title} — Felipe Vasconcelos`, description: post.summary, path: `/blog/${post.slug}`, type: 'article' }}>
