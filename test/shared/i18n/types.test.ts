@@ -1,6 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
-import { HTML_LANG, isLocale, normalizeLocale } from '@/shared/i18n/types';
+import { detectLocale, HTML_LANG, isLocale, normalizeLocale } from '@/shared/i18n/types';
+
+function setBrowserLanguages(languages: string[], language = languages[0] ?? 'en-US') {
+  vi.spyOn(navigator, 'languages', 'get').mockReturnValue(languages);
+  vi.spyOn(navigator, 'language', 'get').mockReturnValue(language);
+}
 
 describe('isLocale', () => {
   it('accepts supported locale ids', () => {
@@ -30,6 +35,32 @@ describe('normalizeLocale', () => {
   it('falls back to English', () => {
     expect(normalizeLocale('de-DE')).toBe('en');
     expect(normalizeLocale('')).toBe('en');
+  });
+});
+
+describe('detectLocale', () => {
+  it('returns the first supported language, skipping unsupported entries', () => {
+    setBrowserLanguages(['de-DE', 'es-ES', 'en-US']);
+
+    expect(detectLocale()).toBe('es');
+  });
+
+  it('maps Portuguese to the internal br id', () => {
+    setBrowserLanguages(['pt-BR', 'en-US']);
+
+    expect(detectLocale()).toBe('br');
+  });
+
+  it('falls back to English when no browser language is supported', () => {
+    setBrowserLanguages(['de-DE', 'fr-FR']);
+
+    expect(detectLocale()).toBe('en');
+  });
+
+  it('uses the primary language when the language list is empty', () => {
+    setBrowserLanguages([], 'pt-BR');
+
+    expect(detectLocale()).toBe('br');
   });
 });
 
