@@ -4,6 +4,7 @@ import { Link, useSearchParams } from 'react-router';
 import { TagLink } from '@/modules/blog/components/tag-link';
 import { formatPostDate } from '@/modules/blog/lib/format-post-date';
 import { getPosts, getTags } from '@/modules/blog/lib/posts';
+import { FrevoRule } from '@/shared/components/frevo-rule';
 import { useLocale } from '@/shared/hooks/use-locale';
 import { PageShell } from '@/shared/layout/page-shell';
 
@@ -20,7 +21,7 @@ export function BlogIndexPage(): JSX.Element {
   return (
     <PageShell meta={{ title: `${blog.title} — Felipe Vasconcelos`, description: blog.description, path: '/blog' }}>
       <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">{blog.title}</h1>
-      <div className="from-accent via-vermillion mt-6 h-0.5 w-24 bg-linear-to-r to-transparent" />
+      <FrevoRule className="mt-6 h-0.5 w-24" />
       <p className="text-text-muted mt-6 text-base sm:text-lg">{blog.description}</p>
       <p className="text-text-muted mt-1 text-sm italic">{blog.languageNote}</p>
 

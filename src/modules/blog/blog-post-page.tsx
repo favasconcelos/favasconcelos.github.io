@@ -9,6 +9,7 @@ import { formatPostDate } from '@/modules/blog/lib/format-post-date';
 import type { PostMeta } from '@/modules/blog/lib/parse-post';
 import { getPost } from '@/modules/blog/lib/posts';
 import { NotFoundPage } from '@/modules/not-found/not-found-page';
+import { FrevoRule } from '@/shared/components/frevo-rule';
 import { useLocale } from '@/shared/hooks/use-locale';
 import { PageShell } from '@/shared/layout/page-shell';
 import { trackPostView } from '@/shared/lib/telemetry';
@@ -47,7 +48,7 @@ function PostView({ post, body }: { post: PostMeta; body: string | null }) {
             {post.draft && <span className="border-vermillion text-vermillion rounded-control border px-2 py-0.5 text-xs">{blog.draft}</span>}
           </div>
           <h1 className="mt-2 text-3xl leading-[1.15] font-bold tracking-tight sm:text-4xl md:text-5xl">{post.title}</h1>
-          <div className="from-accent via-vermillion mt-6 h-0.5 w-24 bg-linear-to-r to-transparent" />
+          <FrevoRule className="mt-6 h-0.5 w-24" />
           {post.tags.length > 0 && (
             <div className="mt-6 flex flex-wrap gap-2">
               {post.tags.map((tag) => (
