@@ -28,8 +28,8 @@ function LanguageOption({ code, label, active, onSelect }: LanguageOptionProps):
       aria-label={label}
       title={label}
       className={cn(
-        'rounded-control flex h-full items-center px-3 text-xs font-medium transition duration-200 active:scale-[0.97] active:duration-100 motion-reduce:active:scale-100',
-        active ? 'bg-accent/15 text-accent ring-accent/50 ring-1' : 'text-text-muted hover:bg-text/5 hover:text-text',
+        'rounded-control relative flex h-full min-w-0 flex-1 items-center justify-center px-3 text-xs font-medium transition-[color,transform] duration-200 active:scale-[0.97] active:duration-100 motion-reduce:active:scale-100',
+        active ? 'text-accent' : 'text-text-muted hover:text-text',
       )}
     >
       {LOCALE_LABELS[code]}
@@ -41,6 +41,7 @@ function LanguageOption({ code, label, active, onSelect }: LanguageOptionProps):
 export function LanguageSwitcher(): JSX.Element {
   const { locale, setLocale, messages } = useLocale();
   const { languages } = messages.languageSwitcher;
+  const indicatorOffset = `${SUPPORTED_LOCALES.indexOf(locale) * 100}%`;
 
   const handleSelect = (code: Locale) => {
     trackLocaleChange(code);
@@ -49,10 +50,15 @@ export function LanguageSwitcher(): JSX.Element {
 
   return (
     <div
-      className="bg-surface/90 border-border hover:border-accent h-control-md rounded-control shadow-control flex items-center border p-px backdrop-blur-sm transition-colors duration-200"
+      className="bg-surface/90 border-border hover:border-accent rounded-control shadow-control h-control-md relative flex items-center border p-px backdrop-blur-sm transition-colors duration-200"
       role="group"
       aria-label={messages.languageSwitcher.label}
     >
+      <span
+        aria-hidden="true"
+        className="bg-accent/15 ring-accent/50 rounded-control pointer-events-none absolute inset-y-px left-px w-[calc((100%_-_2px)/3)] ring-1 transition-transform duration-200 ease-[var(--ease-out)] motion-reduce:transition-none"
+        style={{ transform: `translateX(${indicatorOffset})` }}
+      />
       {SUPPORTED_LOCALES.map((code) => (
         <LanguageOption key={code} code={code} label={languages[code]} active={code === locale} onSelect={handleSelect} />
       ))}
