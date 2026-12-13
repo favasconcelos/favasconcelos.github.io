@@ -76,6 +76,8 @@ export type Translation = {
   blog: {
     navBlog: string;
     navHome: string;
+    loadingPosts: string;
+    loadingBody: string;
     title: string;
     description: string;
     languageNote: string;

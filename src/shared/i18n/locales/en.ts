@@ -119,6 +119,8 @@ export const en: Translation = {
   blog: {
     navBlog: 'Blog',
     navHome: 'Home',
+    loadingPosts: 'Loading posts…',
+    loadingBody: 'Preparing the post…',
     title: 'Blog',
     description: 'Notes on micro-frontends, build tooling, cloud infrastructure and AI-assisted engineering.',
     languageNote: 'Posts are written in English.',

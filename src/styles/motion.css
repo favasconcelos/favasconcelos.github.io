@@ -36,6 +36,68 @@
   transform: translateX(0);
 }
 
+/* ── Blog loader: orbit & monogram ───────────────────────── */
+/* Decorative rings, comet and trace inside the blog loading surfaces. Only
+   transform/opacity animate, so the compositor can keep them off the main
+   thread. `transform-box: view-box` pins rotation to the SVG centre. */
+@keyframes loader-orbit-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loader-orbit-turn-reverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes loader-orbit-sweep {
+  from {
+    transform: translateX(-160%);
+  }
+  to {
+    transform: translateX(460%);
+  }
+}
+
+@keyframes loader-orbit-appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.loader-orbit-ring,
+.loader-orbit-ring-reverse,
+.loader-orbit-comet {
+  transform-box: view-box;
+  transform-origin: 120px 120px;
+}
+
+.loader-orbit-ring {
+  animation: loader-orbit-turn 24s linear infinite;
+}
+
+.loader-orbit-ring-reverse {
+  animation: loader-orbit-turn-reverse 45s linear infinite;
+}
+
+.loader-orbit-comet {
+  animation: loader-orbit-turn 7s linear infinite;
+}
+
+.loader-orbit-trace {
+  animation: loader-orbit-sweep 2.2s var(--ease-out) infinite;
+}
+
+/* Delayed fade keeps very fast loads from flashing the loader. */
+.loader-orbit-appear {
+  animation: loader-orbit-appear 600ms var(--ease-out) 120ms both;
+}
+
 /* ── Reduced motion ───────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -48,5 +110,22 @@
     transition: none;
     opacity: 1;
     transform: none;
+  }
+
+  .loader-orbit-ring,
+  .loader-orbit-ring-reverse,
+  .loader-orbit-comet,
+  .loader-orbit-appear,
+  .loader-orbit-trace {
+    animation: none;
+  }
+
+  .loader-orbit-appear {
+    opacity: 1;
+  }
+
+  /* Freeze the scene: hide the sweep rather than parking it mid-line. */
+  .loader-orbit-trace {
+    opacity: 0;
   }
 }
