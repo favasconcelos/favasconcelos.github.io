@@ -99,7 +99,7 @@ export function Hero(): JSX.Element {
           <span>{hero.origin}</span>
         </div>
 
-        <div className="text-text-muted border-border/60 mt-12 flex items-center justify-between gap-4 border-t pt-4 font-mono text-[0.625rem] tracking-[0.22em] uppercase">
+        <div className="text-text-muted border-border/60 mt-12 flex flex-col gap-y-1 border-t pt-4 font-mono text-[0.625rem] tracking-[0.22em] uppercase sm:flex-row sm:items-center sm:justify-between sm:gap-x-4">
           <span className="flex items-center gap-2">
             <span aria-hidden="true" className="bg-culture-yellow size-1.5 rounded-full" />
             {image.name} · Recife, PE
