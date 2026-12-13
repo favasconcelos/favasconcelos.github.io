@@ -14,6 +14,8 @@ Repo-specific values and conventions that extend `CODE_STANDARDS.md`.
 
 - Shared hooks live in `src/shared/hooks/`. Feature-only hooks stay in
   `src/modules/<module>/hooks/` next to the feature that owns them.
+- Tests live in `test/`, mirroring the source tree. The `@test` alias points at
+  `test/`; `@` still points at `src/`.
 - Design tokens live in `src/styles/tokens.css`. Controls use
   `h-control-*` + `rounded-control`; panels use `rounded-panel`. The two radii
   are intentional: pill controls, rounded cards.

@@ -1,9 +1,9 @@
+import { renderWithProviders } from '@test/render';
 import { screen } from '@testing-library/react';
 import type { JSX } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { AppErrorBoundary } from '@/shared/components/app-error-boundary';
-import { renderWithProviders } from '@/test/render';
 
 function Boom(): JSX.Element {
   throw new Error('boom');

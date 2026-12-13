@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { type Post } from '@/modules/blog/lib/parse-post';
 
-import { buildRss, buildSitemap } from './blog-feed.ts';
+import { buildRss, buildSitemap } from '../../vite-plugins/blog-feed.ts';
 
 function makePost(overrides: Partial<Post> = {}): Post {
   return {

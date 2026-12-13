@@ -1,8 +1,8 @@
+import { renderWithProviders } from '@test/render';
 import { fireEvent, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { HeaderControls } from '@/shared/layout/header-controls';
-import { renderWithProviders } from '@/test/render';
 
 describe('HeaderControls', () => {
   it('renders one tokenized control per action', async () => {

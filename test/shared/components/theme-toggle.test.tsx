@@ -1,8 +1,8 @@
+import { renderWithProviders } from '@test/render';
 import { fireEvent, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { ThemeToggle } from '@/shared/components/theme-toggle';
-import { renderWithProviders } from '@/test/render';
 
 describe('ThemeToggle', () => {
   it('renders the control variant and toggles the document theme', async () => {

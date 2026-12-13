@@ -57,10 +57,11 @@ src/
     i18n/                        # locales + provider
     lib/                         # query client
     utils/
-  test/                          # render helpers + Vitest setup
+
+test/                            # unit tests mirroring src/, plus setup + render helpers
 ```
 
-Each module owns its page(s) and anything only it uses. Code used by more than one module goes in `shared/`. Import with the `@/` alias (e.g. `@/modules/blog/lib/posts`). Unit and component tests sit next to their source files with a `.test.ts` or `.test.tsx` suffix.
+Each module owns its page(s) and anything only it uses. Code used by more than one module goes in `shared/`. Import with the `@/` alias (e.g. `@/modules/blog/lib/posts`). Unit tests live in `test/`, mirroring the source tree with a `.test.ts` or `.test.tsx` suffix.
 
 ## Diagrams
 
