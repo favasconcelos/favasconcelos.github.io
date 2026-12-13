@@ -117,7 +117,7 @@ export const en: Translation = {
     description: 'Notes on micro-frontends, build tooling, cloud infrastructure and AI-assisted engineering.',
     languageNote: 'Posts are written in English.',
     empty: 'No posts yet.',
-    filteredBy: 'Filtered by',
+    tagsLabel: 'Tags',
     clearFilter: 'Clear filter',
     readingTime: '{minutes} min read',
     backToPosts: 'Back to all posts',

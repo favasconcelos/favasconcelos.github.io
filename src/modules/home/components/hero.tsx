@@ -15,14 +15,21 @@ const HERO_IMAGES = [
   },
 ] as const;
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Rotates the two hero backgrounds by UTC day so repeat visits stay stable. */
+function heroImageFor(now = Date.now()) {
+  return HERO_IMAGES[Math.floor(now / DAY_MS) % HERO_IMAGES.length];
+}
+
 export function Hero() {
-  const image = useMemo(() => HERO_IMAGES[Math.floor(Math.random() * HERO_IMAGES.length)], []);
+  const image = useMemo(() => heroImageFor(), []);
   const { messages } = useLocale();
   const { hero } = messages;
 
   return (
     <section className="relative flex min-h-[80vh] flex-col items-center justify-center overflow-hidden px-6 py-20 text-center">
-      {/* Frevo background — faded, atmospheric, randomly selected */}
+      {/* Hero background — faded, atmospheric, rotates daily */}
       <picture className="absolute inset-0" aria-hidden="true">
         <source srcSet={image.avif} type="image/avif" />
         <source srcSet={image.webpSrcset} type="image/webp" sizes="100vw" />

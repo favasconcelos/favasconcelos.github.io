@@ -74,7 +74,7 @@ export type Translation = {
     description: string;
     languageNote: string;
     empty: string;
-    filteredBy: string;
+    tagsLabel: string;
     clearFilter: string;
     readingTime: string;
     backToPosts: string;

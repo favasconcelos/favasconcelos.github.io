@@ -3,10 +3,10 @@ import { Icon, IconType } from '@/shared/components/icon';
 import { useLocale } from '@/shared/i18n/use-locale';
 
 const LINK_CONFIG = [
-  { href: 'https://www.linkedin.com/in/felipevasconcelos', type: IconType.LINKEDIN, key: 'linkedIn' as const },
-  { href: 'https://github.com/favasconcelos', type: IconType.GITHUB, key: 'gitHub' as const },
-  { href: 'mailto:f@avasconcelos.com', type: IconType.EMAIL, key: 'email' as const },
-  { href: 'https://drive.google.com/file/d/1u4MOtXESS_GmHKQyBbY5wTmtfn_D4Moh/view?usp=sharing', type: IconType.RESUME, key: 'resume' as const },
+  { href: 'https://www.linkedin.com/in/felipevasconcelos', type: IconType.LINKEDIN, key: 'linkedIn' as const, external: true },
+  { href: 'https://github.com/favasconcelos', type: IconType.GITHUB, key: 'gitHub' as const, external: true },
+  { href: 'mailto:f@avasconcelos.com', type: IconType.EMAIL, key: 'email' as const, external: false },
+  { href: 'https://drive.google.com/file/d/1u4MOtXESS_GmHKQyBbY5wTmtfn_D4Moh/view?usp=sharing', type: IconType.RESUME, key: 'resume' as const, external: true },
 ];
 
 export function Contact() {
@@ -29,8 +29,7 @@ export function Contact() {
               <a
                 key={link.key}
                 href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 aria-label={label}
                 className="text-text-muted hover:text-accent flex items-center gap-2 text-sm transition-colors duration-200 [&>svg]:h-5 [&>svg]:w-5"
               >

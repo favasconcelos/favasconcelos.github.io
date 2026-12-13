@@ -10,7 +10,7 @@ export function HomePage() {
   const containerRef = useScrollReveal();
 
   return (
-    <main ref={containerRef} className="w-full overflow-x-hidden" id="main">
+    <main ref={containerRef} className="w-full overflow-x-hidden focus:outline-none" id="main" tabIndex={-1}>
       <Hero />
       <SectionDivider />
       <About />

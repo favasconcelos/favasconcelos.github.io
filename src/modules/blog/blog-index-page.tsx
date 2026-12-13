@@ -26,7 +26,7 @@ export function BlogIndexPage() {
       <p className="text-text-muted mt-1 text-sm italic">{blog.languageNote}</p>
 
       {tags.length > 0 && (
-        <nav aria-label="Tags" className="mt-8 flex flex-wrap items-center gap-2">
+        <nav aria-label={blog.tagsLabel} className="mt-8 flex flex-wrap items-center gap-2">
           {tags.map((tag) => (
             <TagLink key={tag} tag={tag} active={tag === activeTag} />
           ))}

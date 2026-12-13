@@ -11,7 +11,7 @@ export function BlogNavLink() {
   return (
     <Link
       to={onHome ? '/blog' : '/'}
-      className="border-border bg-surface/90 text-text hover:border-accent hover:text-accent flex h-9 items-center rounded-full border px-4 text-xs font-medium shadow-sm backdrop-blur-sm transition-colors duration-200"
+      className="border-border bg-surface/90 text-text hover:border-accent hover:text-accent flex h-11 items-center rounded-full border px-4 text-xs font-medium shadow-sm backdrop-blur-sm transition duration-200 active:scale-[0.97] active:duration-100 motion-reduce:active:scale-100"
     >
       {label}
     </Link>
