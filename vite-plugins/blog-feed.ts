@@ -21,7 +21,8 @@ function loadPublishedPosts(postsDir: string): Post[] {
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
-function buildRss(posts: Post[]): string {
+/** Builds the RSS 2.0 feed for the published posts. */
+export function buildRss(posts: Post[]): string {
   const items = posts
     .map((post) => {
       const url = `${SITE_URL}/blog/${post.slug}`;
@@ -52,7 +53,8 @@ ${items}
 `;
 }
 
-function buildSitemap(posts: Post[]): string {
+/** Builds the sitemap for the home page, blog index and published posts. */
+export function buildSitemap(posts: Post[]): string {
   const latest = posts[0]?.date;
   const entries = [{ loc: `${SITE_URL}/`, lastmod: undefined }, { loc: `${SITE_URL}/blog`, lastmod: latest }, ...posts.map((post) => ({ loc: `${SITE_URL}/blog/${post.slug}`, lastmod: post.date }))];
 
