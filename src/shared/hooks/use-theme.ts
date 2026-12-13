@@ -3,6 +3,9 @@ import { useCallback, useEffect, useState } from 'react';
 const STORAGE_KEY = 'theme';
 type Theme = 'light' | 'dark';
 
+/** Matches the theme colors in `index.html`'s pre-paint script. */
+const THEME_COLORS: Record<Theme, string> = { light: '#f8f7f2', dark: '#0f1117' };
+
 function getSystemTheme(): Theme {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
@@ -18,6 +21,7 @@ function getStoredTheme(): Theme | null {
 
 function applyTheme(theme: Theme): void {
   document.documentElement.setAttribute('data-theme', theme);
+  document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[theme]);
   try {
     localStorage.setItem(STORAGE_KEY, theme);
   } catch {
