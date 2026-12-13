@@ -57,6 +57,7 @@ export type Translation = {
       email: string;
       resume: string;
     };
+    externalHint: string;
     copyright: string;
   };
   languageSwitcher: {

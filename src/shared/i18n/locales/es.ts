@@ -99,6 +99,7 @@ export const es: Translation = {
       email: 'Correo',
       resume: 'Currículum',
     },
+    externalHint: '(se abre en una pestaña nueva)',
     copyright: '© {year} Felipe Vasconcelos',
   },
   languageSwitcher: {
