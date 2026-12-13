@@ -79,8 +79,8 @@ export function Hero(): JSX.Element {
             {hero.role}
           </p>
 
-          <h1 className="hero-enter mt-5 text-[clamp(3rem,7.2vw,5.75rem)] leading-[0.93] font-bold tracking-[-0.045em]" style={enter(1)}>
-            <span className="block">Felipe</span> <span className="block">Vasconcelos</span>
+          <h1 className="hero-enter font-display mt-5 text-[clamp(3.5rem,8.4vw,7rem)] leading-[0.88] font-normal tracking-[-0.02em]" style={enter(1)}>
+            <span className="block">Felipe</span> <span className="block italic">Vasconcelos</span>
           </h1>
 
           <p className="hero-enter text-text-muted mt-7 max-w-lg text-base leading-relaxed sm:text-lg" style={enter(2)}>
