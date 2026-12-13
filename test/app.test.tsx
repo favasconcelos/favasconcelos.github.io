@@ -13,4 +13,14 @@ describe('App', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Felipe Vasconcelos' })).toBeInTheDocument();
     expect(screen.getByRole('main')).toHaveAttribute('id', 'main');
   });
+
+  it.each([
+    ['/blog', 'Blog'],
+    ['/blog/hello-world', 'Hello, world ;)'],
+    ['/missing', 'Page not found'],
+  ])('resolves %s to its page', async (route, heading) => {
+    renderWithProviders(<App />, { route });
+
+    expect(await screen.findByRole('heading', { level: 1, name: heading })).toBeInTheDocument();
+  });
 });

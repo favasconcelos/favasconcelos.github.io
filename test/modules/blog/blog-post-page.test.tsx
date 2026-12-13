@@ -22,6 +22,7 @@ describe('BlogPostPage', () => {
     expect(screen.getByRole('link', { name: 'Back to all posts' })).toHaveAttribute('href', '/blog');
     expect(screen.getByText('November 4, 2026')).toBeInTheDocument();
     expect(screen.getByText('1 min read')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'meta' })).toHaveAttribute('href', '/blog?tag=meta');
     expect(await screen.findByRole('heading', { level: 2, name: 'Why a blog' })).toBeInTheDocument();
     expect(container.querySelector('article')).toHaveAttribute('lang', 'en');
   });

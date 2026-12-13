@@ -50,7 +50,7 @@ describe('useTheme', () => {
     const media = createMediaQueryList(false);
     vi.spyOn(window, 'matchMedia').mockReturnValue(media);
 
-    render(<ThemeProbe />);
+    const { unmount } = render(<ThemeProbe />);
 
     expect(screen.getByText('light')).toBeInTheDocument();
     const listener = vi.mocked(media.addEventListener).mock.calls[0]?.[1] as (event: MediaQueryListEvent) => void;
@@ -64,5 +64,32 @@ describe('useTheme', () => {
 
     act(() => listener({ matches: true } as MediaQueryListEvent));
     expect(screen.getByText('light')).toBeInTheDocument();
+
+    unmount();
+
+    expect(media.removeEventListener).toHaveBeenCalledWith('change', listener);
+  });
+
+  it('falls back to the OS theme when storage cannot be read', () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('blocked');
+    });
+
+    render(<ThemeProbe />);
+
+    expect(screen.getByText('light')).toBeInTheDocument();
+    expect(document.documentElement.dataset.theme).toBe('light');
+  });
+
+  it('keeps the theme change when storage cannot be written', () => {
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('blocked');
+    });
+
+    render(<ThemeProbe />);
+    fireEvent.click(screen.getByRole('button', { name: 'Toggle theme' }));
+
+    expect(screen.getByText('dark')).toBeInTheDocument();
+    expect(document.documentElement.dataset.theme).toBe('dark');
   });
 });

@@ -1,8 +1,12 @@
-import { describe, expect, it } from 'vitest';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+import { describe, expect, it, vi } from 'vitest';
 
 import { type Post } from '@/modules/blog/lib/parse-post';
 
-import { buildRss, buildSitemap } from '../../vite-plugins/blog-feed.ts';
+import { buildRss, buildSitemap, blogFeedPlugin, loadPublishedPosts } from '../../vite-plugins/blog-feed.ts';
 
 function makePost(overrides: Partial<Post> = {}): Post {
   return {
@@ -18,6 +22,33 @@ function makePost(overrides: Partial<Post> = {}): Post {
     ...overrides,
   };
 }
+
+const POST_FILE = ['---', 'title: Hello', 'date: 2026-11-04', 'summary: A summary.', 'tags: [meta]', 'draft: false', '---', '', 'Body.'].join('\n');
+
+function createPostsRoot() {
+  const root = mkdtempSync(join(tmpdir(), 'blog-feed-'));
+  const postsDir = join(root, 'src/modules/blog/content/posts');
+  mkdirSync(postsDir, { recursive: true });
+  writeFileSync(join(postsDir, '2026-11-04-hello.md'), POST_FILE);
+  return root;
+}
+
+function runGenerateBundle(plugin: ReturnType<typeof blogFeedPlugin>, root: string) {
+  const configResolved = plugin.configResolved as unknown as (config: { root: string }) => void;
+  const emitFile = vi.fn();
+  const generateBundle = plugin.generateBundle as unknown as (this: { emitFile: typeof emitFile }) => void;
+
+  configResolved.call(plugin, { root });
+  generateBundle.call({ emitFile });
+
+  return emitFile;
+}
+
+describe('loadPublishedPosts', () => {
+  it('returns no posts when the directory does not exist', () => {
+    expect(loadPublishedPosts(join(tmpdir(), 'blog-feed-missing'))).toEqual([]);
+  });
+});
 
 describe('buildRss', () => {
   it('writes absolute links, tags and escaped text', () => {
@@ -56,5 +87,36 @@ describe('buildSitemap', () => {
 
     expect(sitemap).toContain('<loc>https://avasconcelos.com/blog</loc>');
     expect(sitemap).not.toContain('<lastmod>');
+  });
+});
+
+describe('blogFeedPlugin', () => {
+  it('emits the RSS feed and sitemap from the configured posts directory', () => {
+    const root = createPostsRoot();
+
+    try {
+      const emitFile = runGenerateBundle(blogFeedPlugin(), root);
+
+      expect(emitFile).toHaveBeenCalledTimes(2);
+      expect(emitFile).toHaveBeenNthCalledWith(1, expect.objectContaining({ type: 'asset', fileName: 'rss.xml', source: expect.stringContaining('<title>Hello</title>') }));
+      expect(emitFile).toHaveBeenNthCalledWith(
+        2,
+        expect.objectContaining({ type: 'asset', fileName: 'sitemap.xml', source: expect.stringContaining('<loc>https://avasconcelos.com/blog/hello</loc>') }),
+      );
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('emits an empty feed when the posts directory is missing', () => {
+    const root = mkdtempSync(join(tmpdir(), 'blog-feed-empty-'));
+
+    try {
+      const emitFile = runGenerateBundle(blogFeedPlugin(), root);
+
+      expect(emitFile).toHaveBeenCalledWith(expect.objectContaining({ fileName: 'rss.xml', source: expect.not.stringContaining('<item>') }));
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 });
