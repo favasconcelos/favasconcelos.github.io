@@ -11,7 +11,8 @@ const SITE_DESCRIPTION = 'Work in progress, weekly findings, packages and ideas 
 
 const escapeXml = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');
 
-function loadPublishedPosts(postsDir: string): Post[] {
+/** Reads and parses every published markdown post, newest first. */
+export function loadPublishedPosts(postsDir: string): Post[] {
   if (!existsSync(postsDir)) return [];
 
   return readdirSync(postsDir)

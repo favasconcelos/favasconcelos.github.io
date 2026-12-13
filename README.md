@@ -83,6 +83,7 @@ Markdown body (GFM tables, task lists and fenced code with syntax highlighting a
 - Quote titles that contain `: `.
 - `draft: true` posts show up in `npm run dev` only. They are excluded from production builds, the RSS feed and the sitemap.
 - `rss.xml` and `sitemap.xml` are generated at build time (`vite-plugins/blog-feed.ts`).
+- `blog.html` and `blog/<slug>.html` are prerendered at build time (`vite-plugins/blog-prerender.ts`) with per-page title, description, canonical and Open Graph tags, so link previews work without JavaScript.
 - Posts are English-only; the surrounding blog UI follows the site language switcher.
 
 ## Deployment
