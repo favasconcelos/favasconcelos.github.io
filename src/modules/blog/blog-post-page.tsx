@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 
 import { Markdown } from '@/modules/blog/components/markdown';
 import { TagLink } from '@/modules/blog/components/tag-link';
+import { usePostBody } from '@/modules/blog/hooks/use-post-body';
 import { formatPostDate } from '@/modules/blog/lib/format-post-date';
 import type { PostMeta } from '@/modules/blog/lib/parse-post';
-import { getPost, loadPostBody } from '@/modules/blog/lib/posts';
+import { getPost } from '@/modules/blog/lib/posts';
 import { NotFoundPage } from '@/modules/not-found/not-found-page';
 import { usePageMeta } from '@/shared/hooks/use-page-meta';
 import { useLocale } from '@/shared/i18n/use-locale';
@@ -14,26 +14,11 @@ import { PageShell } from '@/shared/layout/page-shell';
 export function BlogPostPage() {
   const { slug = '' } = useParams();
   const post = getPost(slug);
-  const [body, setBody] = useState<string | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    setBody(null);
-
-    if (!post) return;
-
-    loadPostBody(post.slug).then((text) => {
-      if (!cancelled) setBody(text);
-    });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [post]);
+  const { data: body } = usePostBody(post?.slug);
 
   if (!post) return <NotFoundPage />;
 
-  return <PostView post={post} body={body} />;
+  return <PostView post={post} body={body ?? null} />;
 }
 
 function PostView({ post, body }: { post: PostMeta; body: string | null }) {

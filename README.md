@@ -11,6 +11,7 @@ Personal website for Felipe Vasconcelos — built with React, TypeScript, Vite, 
 - **TypeScript** — type safety
 - **Vite** — build tool
 - **Tailwind CSS 4** — styling
+- **TanStack Query** — async post body cache
 - **react-markdown** — blog rendering (GFM + syntax highlighting)
 - **Vitest** — unit tests
 - **oxlint / oxfmt** — linting and formatting
@@ -44,7 +45,7 @@ src/
   main.tsx, app.tsx, index.css   # entry, providers + routes, global styles
   modules/
     home/                        # home-page.tsx + components/ (hero, about, ...) + hooks/
-    blog/                        # pages, components/, lib/ (parsing, loading), content/posts/
+    blog/                        # pages, components/, hooks/, lib/ (parsing, loading), content/posts/
     not-found/
   shared/
     layout/                      # header controls, page shell, floating control, scroll-to-top
