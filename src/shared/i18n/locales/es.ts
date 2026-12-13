@@ -131,6 +131,8 @@ export const es: Translation = {
     readingTime: '{minutes} min de lectura',
     backToPosts: 'Volver a todos los posts',
     draft: 'Borrador',
+    loadingPosts: 'Cargando posts…',
+    loadingBody: 'Preparando el post…',
     notFoundTitle: 'Página no encontrada',
     notFoundText: 'La página que buscas no existe.',
     backHome: 'Volver al inicio',

@@ -85,6 +85,8 @@ export type Translation = {
     readingTime: string;
     backToPosts: string;
     draft: string;
+    loadingPosts: string;
+    loadingBody: string;
     notFoundTitle: string;
     notFoundText: string;
     backHome: string;

@@ -36,6 +36,77 @@
   transform: translateX(0);
 }
 
+/* ── Blog loading: paper & ink ────────────────────────────── */
+/* The fallbacks fade in after a short delay, so fast loads never flash a
+   skeleton, then breathe slowly. The ink line sweeps the title rule and the
+   caret blinks. Keyframes live here because the delay and fill mode cannot be
+   expressed as utilities. */
+.blog-loader-enter {
+  animation: blog-loader-fade 320ms var(--ease-out) 120ms both;
+}
+
+.blog-loader-pulse {
+  animation: blog-loader-breathe 2.1s ease-in-out infinite;
+}
+
+.blog-loader-ink {
+  animation: blog-loader-sweep 2.4s var(--ease-out) infinite;
+}
+
+.blog-loader-caret {
+  animation: blog-loader-blink 1.1s steps(1) infinite;
+}
+
+@keyframes blog-loader-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes blog-loader-breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.65;
+  }
+}
+
+@keyframes blog-loader-sweep {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+
+  35%,
+  65% {
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: translateX(300%);
+    opacity: 0;
+  }
+}
+
+@keyframes blog-loader-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
 /* ── Reduced motion ───────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -48,5 +119,20 @@
     transition: none;
     opacity: 1;
     transform: none;
+  }
+
+  .blog-loader-enter {
+    animation: none;
+    opacity: 1;
+  }
+
+  .blog-loader-pulse,
+  .blog-loader-ink,
+  .blog-loader-caret {
+    animation: none;
+  }
+
+  .blog-loader-ink {
+    opacity: 0;
   }
 }

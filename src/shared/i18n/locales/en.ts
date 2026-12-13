@@ -128,6 +128,8 @@ export const en: Translation = {
     readingTime: '{minutes} min read',
     backToPosts: 'Back to all posts',
     draft: 'Draft',
+    loadingPosts: 'Loading posts…',
+    loadingBody: 'Preparing the post…',
     notFoundTitle: 'Page not found',
     notFoundText: 'The page you are looking for does not exist.',
     backHome: 'Back to home',
