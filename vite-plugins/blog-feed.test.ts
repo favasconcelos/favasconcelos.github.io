@@ -14,6 +14,7 @@ function makePost(overrides: Partial<Post> = {}): Post {
     draft: false,
     body: 'Body.',
     readingTimeMinutes: 1,
+    filename: 'a-post.md',
     ...overrides,
   };
 }

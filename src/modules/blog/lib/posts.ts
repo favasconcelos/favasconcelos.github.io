@@ -1,51 +1,47 @@
-import { parsePost, type Post } from '@/modules/blog/lib/parse-post';
+import { splitFrontmatter } from '@/modules/blog/lib/frontmatter';
+import type { PostMeta } from '@/modules/blog/lib/parse-post';
+import { assertUniqueSlugs, collectTags, sortPosts, visiblePosts } from '@/modules/blog/lib/post-collection';
 
-const files = import.meta.glob<string>('/src/modules/blog/content/posts/*.md', {
-  query: '?raw',
+const metaFiles = import.meta.glob<PostMeta>('/src/modules/blog/content/posts/*.md', {
+  query: '?meta',
   import: 'default',
   eager: true,
 });
 
-/**
- * Parses every markdown file and rejects duplicate slugs.
- * Throws with the offending path when parsing or the duplicate check fails.
- */
-export function collectPosts(files: Record<string, string>): Post[] {
-  const slugs = new Set<string>();
+const bodyLoaders = import.meta.glob<string>('/src/modules/blog/content/posts/*.md', {
+  query: '?raw',
+  import: 'default',
+});
 
-  return Object.entries(files).map(([path, raw]) => {
-    const post = parsePost(path, raw);
-    if (slugs.has(post.slug)) throw new Error(`Duplicate post slug "${post.slug}" (${path})`);
-    slugs.add(post.slug);
-    return post;
-  });
-}
+const loadersByFilename = new Map(Object.entries(bodyLoaders).map(([path, load]) => [path.split('/').pop() ?? path, load]));
+const bodyCache = new Map<string, Promise<string>>();
 
-/** Returns a new array sorted newest first by ISO date. */
-export function sortPosts(posts: Post[]): Post[] {
-  return [...posts].sort((a, b) => b.date.localeCompare(a.date));
-}
+const allPosts = Object.values(metaFiles);
+assertUniqueSlugs(allPosts);
 
-/** Drops drafts unless `includeDrafts` is true. */
-export function visiblePosts(posts: Post[], includeDrafts: boolean): Post[] {
-  return includeDrafts ? posts : posts.filter((post) => !post.draft);
-}
-
-/** Unique tags across the given posts, alphabetically sorted. */
-export function collectTags(posts: Post[]): string[] {
-  return [...new Set(posts.flatMap((post) => post.tags))].sort();
-}
-
-const allPosts = collectPosts(files);
-const posts: Post[] = sortPosts(visiblePosts(allPosts, import.meta.env.DEV));
+const posts: PostMeta[] = sortPosts(visiblePosts(allPosts, import.meta.env.DEV));
 
 /** Published posts, newest first. Drafts are included only in dev. */
-export function getPosts(): Post[] {
+export function getPosts(): PostMeta[] {
   return posts;
 }
 
-export function getPost(slug: string): Post | undefined {
+/** Metadata for a visible post, without its body. */
+export function getPost(slug: string): PostMeta | undefined {
   return posts.find((post) => post.slug === slug);
+}
+
+/** Loads and parses only the markdown body for a post. */
+export function loadPostBody(slug: string): Promise<string> {
+  const cached = bodyCache.get(slug);
+  if (cached) return cached;
+
+  const post = getPost(slug);
+  const load = post ? loadersByFilename.get(post.filename) : undefined;
+  const promise = post && load ? load().then((raw) => splitFrontmatter(raw)?.body ?? '') : Promise.resolve('');
+
+  bodyCache.set(slug, promise);
+  return promise;
 }
 
 /** Unique tags across the visible posts, alphabetically sorted. */

@@ -1,9 +1,10 @@
 import { parse } from 'yaml';
 import { z } from 'zod';
 
+import { splitFrontmatter } from './frontmatter';
+
 const WORDS_PER_MINUTE = 200;
 const DATE_PREFIX = /^\d{4}-\d{2}-\d{2}-/;
-const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)([\s\S]*)$/;
 
 const frontmatterSchema = z.object({
   title: z.string().min(1),
@@ -13,7 +14,7 @@ const frontmatterSchema = z.object({
   draft: z.boolean().default(false),
 });
 
-export type Post = {
+export type PostMeta = {
   slug: string;
   title: string;
   /** ISO calendar date, `YYYY-MM-DD`. */
@@ -21,8 +22,13 @@ export type Post = {
   summary: string;
   tags: string[];
   draft: boolean;
-  body: string;
   readingTimeMinutes: number;
+  /** Markdown file name, used to resolve the lazily loaded body. */
+  filename: string;
+};
+
+export type Post = PostMeta & {
+  body: string;
 };
 
 /**
@@ -39,18 +45,19 @@ export function slugFromPath(path: string): string {
  * Throws with the offending path when the frontmatter is invalid.
  */
 export function parsePost(path: string, raw: string): Post {
-  const match = FRONTMATTER.exec(raw);
-  if (!match) throw new Error(`Missing frontmatter in ${path}`);
+  const parts = splitFrontmatter(raw);
+  if (!parts) throw new Error(`Missing frontmatter in ${path}`);
 
-  const [, yaml, body] = match;
-  const parsed = frontmatterSchema.safeParse(parse(yaml));
+  const parsed = frontmatterSchema.safeParse(parse(parts.frontmatter));
 
   if (!parsed.success) {
     throw new Error(`Invalid frontmatter in ${path}: ${z.prettifyError(parsed.error)}`);
   }
 
   const { title, date, summary, tags, draft } = parsed.data;
+  const body = parts.body;
   const words = body.trim().split(/\s+/).length;
+  const filename = path.split('/').pop() ?? path;
 
   return {
     slug: slugFromPath(path),
@@ -61,5 +68,6 @@ export function parsePost(path: string, raw: string): Post {
     draft,
     body,
     readingTimeMinutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)),
+    filename,
   };
 }
