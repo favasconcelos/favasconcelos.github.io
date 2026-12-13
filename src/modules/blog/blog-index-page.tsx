@@ -48,7 +48,7 @@ export function BlogIndexPage(): JSX.Element {
                   <time dateTime={post.date}>{formatPostDate(post.date)}</time>
                   <span aria-hidden="true" className="bg-accent/50 h-1 w-1 rounded-full" />
                   <span>{blog.readingTime.replace('{minutes}', String(post.readingTimeMinutes))}</span>
-                  {post.draft && <span className="border-vermillion text-vermillion rounded-full border px-2 py-0.5 text-xs">{blog.draft}</span>}
+                  {post.draft && <span className="border-vermillion text-vermillion rounded-control border px-2 py-0.5 text-xs">{blog.draft}</span>}
                 </div>
                 <h2 className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl">
                   <Link to={`/blog/${post.slug}`} className="hover:text-accent transition-colors duration-200">

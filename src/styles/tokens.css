@@ -1,0 +1,78 @@
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ── Self-hosted fonts ─────────────────────────────────────── */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/space-grotesk-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/space-grotesk-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ── Design tokens ───────────────────────────────────────── */
+:root {
+  --bg: #f8f7f2;
+  --surface: #ffffff;
+  --accent: #7a5a00;
+  --accent-dim: #5e4500;
+  --vermillion: #c23b22;
+  --text: #1a1a1a;
+  --text-muted: #6b6b6b;
+  --border: #e0dcd0;
+  --code-string: #0f766e;
+  --code-title: #2b5fa8;
+  --code-number: #b4361d;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --control-height-sm: 2.25rem;
+  --control-height-md: 2.75rem;
+  --control-height-lg: 3.25rem;
+  --control-radius: 9999px;
+  --panel-radius: 0.5rem;
+  --focus-width: 2px;
+  --focus-offset: 2px;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: #0f1117;
+  --surface: #1a1d26;
+  --accent: #c9a84c;
+  --accent-dim: #a68a3a;
+  --vermillion: #c23b22;
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --border: #2d3348;
+  --code-string: #7dd3a8;
+  --code-title: #8ab4f8;
+  --code-number: #f0937d;
+  color-scheme: dark;
+}
+
+/* ── Tailwind theme mapping ───────────────────────────────── */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-accent: var(--accent);
+  --color-accent-dim: var(--accent-dim);
+  --color-vermillion: var(--vermillion);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --spacing-control-sm: 2.25rem;
+  --spacing-control-md: 2.75rem;
+  --spacing-control-lg: 3.25rem;
+  --radius-control: 9999px;
+  --radius-panel: 0.5rem;
+  --shadow-control: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}

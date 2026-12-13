@@ -1,7 +1,8 @@
 import type { JSX } from 'react';
 
 import { Section } from '@/modules/home/components/section';
-import { Icon, IconType } from '@/shared/components/icon';
+import { Icon } from '@/shared/components/icon';
+import { IconType } from '@/shared/components/icons/icon-type';
 import { useLocale } from '@/shared/hooks/use-locale';
 
 const LINK_CONFIG = [
@@ -33,9 +34,9 @@ export function Contact(): JSX.Element {
                 href={link.href}
                 {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 aria-label={label}
-                className="text-text-muted hover:text-accent flex items-center gap-2 text-sm transition-colors duration-200 [&>svg]:h-5 [&>svg]:w-5"
+                className="text-text-muted hover:text-accent flex items-center gap-2 text-sm transition-colors duration-200"
               >
-                <Icon type={link.type} />
+                <Icon type={link.type} size={20} />
                 <span>{label}</span>
               </a>
             );

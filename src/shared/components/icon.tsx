@@ -2,31 +2,27 @@ import type { JSX } from 'react';
 
 import { Email } from '@/shared/components/icons/email';
 import { Github } from '@/shared/components/icons/github';
+import { IconType } from '@/shared/components/icons/icon-type';
 import { LinkedIn } from '@/shared/components/icons/linked-in';
 import { Resume } from '@/shared/components/icons/resume';
 
-export enum IconType {
-  RESUME = 'Resume',
-  GITHUB = 'Github',
-  LINKEDIN = 'LinkedIn',
-  EMAIL = 'E-mail',
-}
-
 type IconProps = {
   type: IconType;
+  size?: number;
+  className?: string;
 };
 
-/** Maps an icon type to its SVG component. */
-export function Icon({ type }: IconProps): JSX.Element | null {
+/** Maps an icon type to its SVG component, forwarding size and class overrides. */
+export function Icon({ type, size, className }: IconProps): JSX.Element | null {
   switch (type) {
     case IconType.EMAIL:
-      return <Email />;
+      return <Email size={size} className={className} />;
     case IconType.GITHUB:
-      return <Github />;
+      return <Github size={size} className={className} />;
     case IconType.RESUME:
-      return <Resume />;
+      return <Resume size={size} className={className} />;
     case IconType.LINKEDIN:
-      return <LinkedIn />;
+      return <LinkedIn size={size} className={className} />;
     default:
       return null;
   }

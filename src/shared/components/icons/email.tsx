@@ -1,9 +1,12 @@
 import type { JSX } from 'react';
 
+import type { SvgIconProps } from '@/shared/components/icons/svg-icon-props';
+import { cn } from '@/shared/utils/cn';
+
 /** Email icon. */
-export function Email(): JSX.Element {
+export function Email({ size = 20, className }: SvgIconProps): JSX.Element {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31.012 31.012" fill="currentColor" aria-hidden="true" focusable="false">
+    <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 31.012 31.012" fill="currentColor" className={cn('shrink-0', className)} aria-hidden="true" focusable="false">
       <g>
         <g>
           <path

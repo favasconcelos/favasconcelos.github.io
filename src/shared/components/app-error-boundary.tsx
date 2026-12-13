@@ -1,5 +1,6 @@
 import { Component, type ErrorInfo, type JSX, type ReactNode } from 'react';
 
+import { Button } from '@/shared/components/button';
 import { SkipLink } from '@/shared/components/skip-link';
 import { useLocale } from '@/shared/hooks/use-locale';
 import { PageShell } from '@/shared/layout/page-shell';
@@ -21,13 +22,9 @@ function ErrorFallback(): JSX.Element {
       <PageShell meta={{ title: messages.errors.title, description: messages.errors.description, path: '/error', noindex: true }}>
         <h1 className="text-3xl font-bold tracking-tight">{messages.errors.title}</h1>
         <p className="text-text-muted mt-4">{messages.errors.description}</p>
-        <button
-          type="button"
-          onClick={() => window.location.reload()}
-          className="border-border bg-surface text-text hover:border-accent hover:text-accent mt-8 rounded-full border px-4 py-2 text-sm transition-colors duration-200"
-        >
+        <Button onClick={() => window.location.reload()} className="mt-8">
           {messages.errors.retry}
-        </button>
+        </Button>
       </PageShell>
     </>
   );

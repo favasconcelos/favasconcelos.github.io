@@ -25,7 +25,7 @@ export function PageShell({ children, meta, mainRef, wide = false, className }: 
 
   return (
     <>
-      <main ref={mainRef} id="main" tabIndex={-1} className={cn('w-full focus:outline-none', wide ? 'overflow-x-hidden' : 'mx-auto max-w-3xl px-6 pt-24 pb-16', className)}>
+      <main ref={mainRef} id="main" tabIndex={-1} className={cn('w-full', wide ? 'overflow-x-hidden' : 'mx-auto max-w-3xl px-6 pt-24 pb-16', className)}>
         {children}
       </main>
       <footer className="border-border text-text-muted border-t py-6 text-center text-xs">{messages.contact.copyright.replace('{year}', String(year))}</footer>

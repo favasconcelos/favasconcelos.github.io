@@ -27,13 +27,13 @@ const components: Components = {
   input: ({ className, ...props }) => <input className={cn('accent-accent mr-2 align-middle', className)} {...props} />,
   blockquote: ({ className, ...props }) => <blockquote className={cn('border-accent/50 text-text-muted my-6 border-l-2 pl-5 italic', className)} {...props} />,
   hr: ({ className, ...props }) => <hr className={cn('border-accent/20 my-10 border-t', className)} {...props} />,
-  img: ({ className, alt, ...props }) => <img alt={alt ?? ''} loading="lazy" decoding="async" className={cn('border-border my-6 h-auto max-w-full rounded-lg border', className)} {...props} />,
+  img: ({ className, alt, ...props }) => <img alt={alt ?? ''} loading="lazy" decoding="async" className={cn('border-border my-6 h-auto max-w-full rounded-panel border', className)} {...props} />,
   strong: ({ className, ...props }) => <strong className={cn('text-text font-semibold', className)} {...props} />,
   code: ({ className, ...props }) => <code className={cn('bg-surface border-border rounded border px-1.5 py-0.5 font-mono text-[0.875em]', className)} {...props} />,
   pre: ({ className, ...props }) => (
     <pre
       className={cn(
-        'bg-surface border-border my-6 overflow-x-auto rounded-lg border p-4 text-sm leading-relaxed [&>code]:rounded-none [&>code]:border-0 [&>code]:bg-transparent [&>code]:p-0 [&>code]:text-[1em]',
+        'bg-surface border-border my-6 overflow-x-auto rounded-panel border p-4 text-sm leading-relaxed [&>code]:rounded-none [&>code]:border-0 [&>code]:bg-transparent [&>code]:p-0 [&>code]:text-[1em]',
         className,
       )}
       {...props}
@@ -51,8 +51,10 @@ const components: Components = {
 /** Renders a post body with GFM tables, task lists and highlighted code. */
 export function Markdown({ children }: { children: string }): JSX.Element {
   return (
-    <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeHighlight]} components={components}>
-      {children}
-    </ReactMarkdown>
+    <div className="markdown">
+      <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeHighlight]} components={components}>
+        {children}
+      </ReactMarkdown>
+    </div>
   );
 }

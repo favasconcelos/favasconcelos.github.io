@@ -1,5 +1,6 @@
 import { createContext, useCallback, useEffect, useState, type JSX, type ReactNode } from 'react';
 
+import { Loader } from '@/shared/components/loader';
 import { preloadLocale } from '@/shared/i18n/messages';
 import { detectLocale, HTML_LANG, isLocale, type Locale, type Translation } from '@/shared/i18n/types';
 
@@ -49,7 +50,7 @@ export function I18nProvider({ children }: { children: ReactNode }): JSX.Element
   }, [locale]);
 
   // Wait until messages are loaded before rendering children
-  if (!messages) return null;
+  if (!messages) return <Loader className="min-h-screen" />;
 
   const value: I18nContextValue = { locale, setLocale, messages };
 

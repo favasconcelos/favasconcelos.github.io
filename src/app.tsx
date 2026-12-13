@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router';
 
 import { HomePage } from '@/modules/home/home-page';
 import { AppErrorBoundary } from '@/shared/components/app-error-boundary';
+import { Loader } from '@/shared/components/loader';
 import { SkipLink } from '@/shared/components/skip-link';
 import { HeaderControls } from '@/shared/layout/header-controls';
 import { ScrollToTop } from '@/shared/layout/scroll-to-top';
@@ -18,7 +19,7 @@ export function App(): JSX.Element {
       <SkipLink />
       <ScrollToTop />
       <HeaderControls />
-      <Suspense fallback={null}>
+      <Suspense fallback={<Loader />}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/blog" element={<BlogIndexPage />} />
