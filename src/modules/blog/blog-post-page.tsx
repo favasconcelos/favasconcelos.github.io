@@ -41,13 +41,13 @@ function PostView({ post, body }: { post: PostMeta; body: string | null }) {
 
       <article className="mt-8" lang="en">
         <header>
-          <div className="text-text-muted flex flex-wrap items-center gap-x-2 text-sm">
+          <div className="text-text-muted flex flex-wrap items-center gap-x-2 font-mono text-xs tracking-wide">
             <time dateTime={post.date}>{formatPostDate(post.date)}</time>
             <span aria-hidden="true" className="bg-accent/50 h-1 w-1 rounded-full" />
             <span>{blog.readingTime.replace('{minutes}', String(post.readingTimeMinutes))}</span>
             {post.draft && <span className="border-vermillion text-vermillion rounded-control border px-2 py-0.5 text-xs">{blog.draft}</span>}
           </div>
-          <h1 className="mt-2 text-3xl leading-[1.15] font-bold tracking-tight sm:text-4xl md:text-5xl">{post.title}</h1>
+          <h1 className="font-display mt-3 text-4xl leading-[1.03] font-normal tracking-[-0.02em] sm:text-5xl md:text-6xl">{post.title}</h1>
           <FrevoRule className="mt-6 h-0.5 w-24" />
           {post.tags.length > 0 && (
             <div className="mt-6 flex flex-wrap gap-2">

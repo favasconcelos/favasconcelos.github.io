@@ -17,7 +17,7 @@ export function NotFoundPage(): JSX.Element {
 
   return (
     <PageShell meta={{ title: `${blog.notFoundTitle} — Felipe Vasconcelos`, description: blog.notFoundText, path: '/404', noindex: true }}>
-      <h1 className="text-3xl font-bold tracking-tight">{blog.notFoundTitle}</h1>
+      <h1 className="font-display text-4xl font-normal tracking-[-0.01em]">{blog.notFoundTitle}</h1>
       <p className="text-text-muted mt-4">{blog.notFoundText}</p>
       <Link to="/" className="text-accent decoration-accent/40 hover:decoration-accent mt-8 inline-block text-sm underline underline-offset-4">
         {blog.backHome}

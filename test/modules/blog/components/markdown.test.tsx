@@ -20,8 +20,8 @@ describe('Markdown', () => {
   it('maps headings, emphasis, inline code and tables to styled elements', () => {
     render(<Markdown>{RICH_MARKDOWN}</Markdown>);
 
-    expect(screen.getByRole('heading', { level: 2, name: 'Title' })).toHaveClass('text-3xl');
-    expect(screen.getByRole('heading', { level: 3, name: 'Subheading' })).toHaveClass('text-xl');
+    expect(screen.getByRole('heading', { level: 2, name: 'Title' })).toHaveClass('text-4xl', 'font-display');
+    expect(screen.getByRole('heading', { level: 3, name: 'Subheading' })).toHaveClass('text-2xl', 'font-display');
     expect(screen.getByRole('heading', { level: 4, name: 'Minor heading' })).toHaveClass('text-accent/80');
     expect(screen.getByText('bold').tagName).toBe('STRONG');
     expect(screen.getByText('bold')).toHaveClass('font-semibold');

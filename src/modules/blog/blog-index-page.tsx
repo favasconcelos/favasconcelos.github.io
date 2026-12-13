@@ -20,7 +20,7 @@ export function BlogIndexPage(): JSX.Element {
 
   return (
     <PageShell meta={{ title: `${blog.title} — Felipe Vasconcelos`, description: blog.description, path: '/blog' }}>
-      <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">{blog.title}</h1>
+      <h1 className="font-display text-5xl leading-[1.05] font-normal tracking-[-0.015em] sm:text-6xl">{blog.title}</h1>
       <FrevoRule className="mt-6 h-0.5 w-24" />
       <p className="text-text-muted mt-6 text-base sm:text-lg">{blog.description}</p>
       <p className="text-text-muted mt-1 text-sm italic">{blog.languageNote}</p>
@@ -45,13 +45,13 @@ export function BlogIndexPage(): JSX.Element {
           {posts.map((post) => (
             <li key={post.slug}>
               <article>
-                <div className="text-text-muted flex flex-wrap items-center gap-x-2 text-sm">
+                <div className="text-text-muted flex flex-wrap items-center gap-x-2 font-mono text-xs tracking-wide">
                   <time dateTime={post.date}>{formatPostDate(post.date)}</time>
                   <span aria-hidden="true" className="bg-accent/50 h-1 w-1 rounded-full" />
                   <span>{blog.readingTime.replace('{minutes}', String(post.readingTimeMinutes))}</span>
                   {post.draft && <span className="border-vermillion text-vermillion rounded-control border px-2 py-0.5 text-xs">{blog.draft}</span>}
                 </div>
-                <h2 className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl">
+                <h2 className="font-display mt-1 text-2xl leading-tight font-normal tracking-[-0.01em] sm:text-3xl">
                   <Link to={`/blog/${post.slug}`} className="hover:text-accent transition-colors duration-200">
                     {post.title}
                   </Link>
