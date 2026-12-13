@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router';
 
 import { HomePage } from '@/modules/home/home-page';
+import { SkipLink } from '@/shared/components/skip-link';
 import { HeaderControls } from '@/shared/layout/header-controls';
 import { ScrollToTop } from '@/shared/layout/scroll-to-top';
 
@@ -12,6 +13,7 @@ const NotFoundPage = lazy(() => import('@/modules/not-found/not-found-page').the
 export function App() {
   return (
     <>
+      <SkipLink />
       <ScrollToTop />
       <HeaderControls />
       <Suspense fallback={null}>
