@@ -23,12 +23,16 @@ function ErrorFallback(): JSX.Element {
       <PageShell meta={{ title: messages.errors.title, description: messages.errors.description, path: '/error', noindex: true }}>
         <h1 className="text-3xl font-bold tracking-tight">{messages.errors.title}</h1>
         <p className="text-text-muted mt-4">{messages.errors.description}</p>
-        <Button onClick={() => window.location.reload()} className="mt-8">
+        <Button onClick={reloadPage} className="mt-8">
           {messages.errors.retry}
         </Button>
       </PageShell>
     </>
   );
+}
+
+function reloadPage(): void {
+  window.location.reload();
 }
 
 /**
