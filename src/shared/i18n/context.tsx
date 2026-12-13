@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 
 import { preloadLocale } from '@/shared/i18n/messages';
-import { detectLocale, isLocale, type Locale, type Translation } from '@/shared/i18n/types';
+import { detectLocale, HTML_LANG, isLocale, type Locale, type Translation } from '@/shared/i18n/types';
 
 const STORAGE_KEY = 'preferred-language';
 
@@ -43,7 +43,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    document.documentElement.lang = locale;
+    document.documentElement.lang = HTML_LANG[locale];
   }, [locale]);
 
   // Wait until messages are loaded before rendering children

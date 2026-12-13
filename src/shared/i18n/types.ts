@@ -2,6 +2,9 @@ export const SUPPORTED_LOCALES = ['en', 'br', 'es'] as const;
 
 export type Locale = (typeof SUPPORTED_LOCALES)[number];
 
+/** BCP-47 tag for the document. `br` is an internal id; Brazilian Portuguese is `pt-BR`. */
+export const HTML_LANG: Record<Locale, string> = { en: 'en', br: 'pt-BR', es: 'es' };
+
 export type Role = {
   company: string;
   title: string;
