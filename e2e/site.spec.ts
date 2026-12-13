@@ -87,3 +87,18 @@ test.describe('accessibility', () => {
     });
   }
 });
+
+test.describe('accessibility in the dark theme', () => {
+  test.use({ colorScheme: 'dark' });
+
+  for (const path of ['/', '/blog', '/blog/hello-world']) {
+    test(`${path} has no WCAG A/AA violations`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+
+      const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+
+      expect(results.violations).toEqual([]);
+    });
+  }
+});
