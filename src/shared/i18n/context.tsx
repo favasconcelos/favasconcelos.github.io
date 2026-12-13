@@ -1,5 +1,6 @@
-import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useEffect, useState, type JSX, type ReactNode } from 'react';
 
+import { Loader } from '@/shared/components/loader';
 import { preloadLocale } from '@/shared/i18n/messages';
 import { detectLocale, HTML_LANG, isLocale, type Locale, type Translation } from '@/shared/i18n/types';
 
@@ -11,7 +12,8 @@ export type I18nContextValue = {
   messages: Translation;
 };
 
-const I18nContext = createContext<I18nContextValue | null>(null);
+/** Context object read by `useI18n`; exported so the hook can live in `shared/hooks`. */
+export const I18nContext = createContext<I18nContextValue | null>(null);
 
 function resolveInitialLocale(): Locale {
   if (typeof window === 'undefined') return 'en';
@@ -22,7 +24,8 @@ function resolveInitialLocale(): Locale {
   return detectLocale();
 }
 
-export function I18nProvider({ children }: { children: React.ReactNode }) {
+/** Provides the active locale, its setter, and the translated message tree. */
+export function I18nProvider({ children }: { children: ReactNode }): JSX.Element | null {
   const [locale, setLocaleState] = useState<Locale>(resolveInitialLocale);
   const [messages, setMessages] = useState<Translation | null>(null);
 
@@ -47,17 +50,9 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   }, [locale]);
 
   // Wait until messages are loaded before rendering children
-  if (!messages) return null;
+  if (!messages) return <Loader className="min-h-screen" />;
 
   const value: I18nContextValue = { locale, setLocale, messages };
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
-}
-
-export function useI18n(): I18nContextValue {
-  const context = useContext(I18nContext);
-  if (context === null) {
-    throw new Error('useI18n must be used within an I18nProvider');
-  }
-  return context;
 }

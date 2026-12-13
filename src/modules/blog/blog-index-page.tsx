@@ -1,25 +1,24 @@
+import type { JSX } from 'react';
 import { Link, useSearchParams } from 'react-router';
 
 import { TagLink } from '@/modules/blog/components/tag-link';
 import { formatPostDate } from '@/modules/blog/lib/format-post-date';
 import { getPosts, getTags } from '@/modules/blog/lib/posts';
-import { usePageMeta } from '@/shared/hooks/use-page-meta';
-import { useLocale } from '@/shared/i18n/use-locale';
+import { useLocale } from '@/shared/hooks/use-locale';
 import { PageShell } from '@/shared/layout/page-shell';
 
-export function BlogIndexPage() {
+/** Lists published posts, optionally filtered by the `tag` query parameter. */
+export function BlogIndexPage(): JSX.Element {
   const { messages } = useLocale();
   const { blog } = messages;
   const [searchParams] = useSearchParams();
   const activeTag = searchParams.get('tag');
 
-  usePageMeta({ title: `${blog.title} — Felipe Vasconcelos`, description: blog.description, path: '/blog' });
-
   const posts = getPosts().filter((post) => !activeTag || post.tags.includes(activeTag));
   const tags = getTags();
 
   return (
-    <PageShell>
+    <PageShell meta={{ title: `${blog.title} — Felipe Vasconcelos`, description: blog.description, path: '/blog' }}>
       <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">{blog.title}</h1>
       <div className="from-accent via-vermillion mt-6 h-0.5 w-24 bg-linear-to-r to-transparent" />
       <p className="text-text-muted mt-6 text-base sm:text-lg">{blog.description}</p>
@@ -49,7 +48,7 @@ export function BlogIndexPage() {
                   <time dateTime={post.date}>{formatPostDate(post.date)}</time>
                   <span aria-hidden="true" className="bg-accent/50 h-1 w-1 rounded-full" />
                   <span>{blog.readingTime.replace('{minutes}', String(post.readingTimeMinutes))}</span>
-                  {post.draft && <span className="border-vermillion text-vermillion rounded-full border px-2 py-0.5 text-xs">{blog.draft}</span>}
+                  {post.draft && <span className="border-vermillion text-vermillion rounded-control border px-2 py-0.5 text-xs">{blog.draft}</span>}
                 </div>
                 <h2 className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl">
                   <Link to={`/blog/${post.slug}`} className="hover:text-accent transition-colors duration-200">

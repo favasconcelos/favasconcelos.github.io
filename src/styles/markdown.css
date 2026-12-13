@@ -1,0 +1,58 @@
+/* ── Syntax highlighting (rehype-highlight / highlight.js) ───
+   Themes the generated `.hljs-*` classes inside the Markdown panel.
+   Sits on top of `rehype-highlight`'s default stylesheet; these
+   classes are emitted at runtime, so utilities cannot target them. */
+.markdown .hljs-comment,
+.markdown .hljs-quote {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.markdown .hljs-keyword,
+.markdown .hljs-selector-tag,
+.markdown .hljs-literal,
+.markdown .hljs-built_in,
+.markdown .hljs-doctag {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.markdown .hljs-string,
+.markdown .hljs-regexp,
+.markdown .hljs-addition,
+.markdown .hljs-attribute,
+.markdown .hljs-template-variable {
+  color: var(--code-string);
+}
+
+.markdown .hljs-title,
+.markdown .hljs-section,
+.markdown .hljs-name,
+.markdown .hljs-selector-id,
+.markdown .hljs-selector-class,
+.markdown .hljs-type,
+.markdown .hljs-class .hljs-title {
+  color: var(--code-title);
+}
+
+.markdown .hljs-number,
+.markdown .hljs-symbol,
+.markdown .hljs-bullet,
+.markdown .hljs-variable,
+.markdown .hljs-meta,
+.markdown .hljs-link {
+  color: var(--code-number);
+}
+
+.markdown .hljs-deletion {
+  color: var(--code-number);
+  text-decoration: line-through;
+}
+
+.markdown .hljs-emphasis {
+  font-style: italic;
+}
+
+.markdown .hljs-strong {
+  font-weight: 700;
+}

@@ -3,7 +3,7 @@ import { dirname, join, resolve } from 'node:path';
 
 import type { Plugin } from 'vite';
 
-import { loadPublishedPosts } from './blog-feed';
+import { loadPublishedPosts } from './blog-feed.ts';
 
 const SITE_URL = 'https://avasconcelos.com';
 const SITE_NAME = 'Felipe Vasconcelos';

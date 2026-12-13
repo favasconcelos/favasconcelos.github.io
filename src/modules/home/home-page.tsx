@@ -1,3 +1,5 @@
+import type { JSX } from 'react';
+
 import { About } from '@/modules/home/components/about';
 import { Contact } from '@/modules/home/components/contact';
 import { Experience } from '@/modules/home/components/experience';
@@ -5,17 +7,16 @@ import { Hero } from '@/modules/home/components/hero';
 import { SectionDivider } from '@/modules/home/components/section-divider';
 import { Skills } from '@/modules/home/components/skills';
 import { useScrollReveal } from '@/modules/home/hooks/use-scroll-reveal';
-import { usePageMeta } from '@/shared/hooks/use-page-meta';
-import { useLocale } from '@/shared/i18n/use-locale';
+import { useLocale } from '@/shared/hooks/use-locale';
+import { PageShell } from '@/shared/layout/page-shell';
 
-export function HomePage() {
+/** Landing page composed from the home sections. */
+export function HomePage(): JSX.Element {
   const containerRef = useScrollReveal();
   const { messages } = useLocale();
 
-  usePageMeta({ title: messages.meta.ogTitle, description: messages.meta.description, path: '/' });
-
   return (
-    <main ref={containerRef} className="w-full overflow-x-hidden focus:outline-none" id="main" tabIndex={-1}>
+    <PageShell meta={{ title: messages.meta.ogTitle, description: messages.meta.description, path: '/' }} mainRef={containerRef} wide>
       <Hero />
       <SectionDivider />
       <About />
@@ -24,6 +25,6 @@ export function HomePage() {
       <SectionDivider />
       <Skills />
       <Contact />
-    </main>
+    </PageShell>
   );
 }

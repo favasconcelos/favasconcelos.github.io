@@ -110,6 +110,11 @@ export const en: Translation = {
     light: 'Switch to light theme',
     dark: 'Switch to dark theme',
   },
+  errors: {
+    title: 'Something went wrong',
+    description: 'This page failed to load. Try again.',
+    retry: 'Try again',
+  },
   blog: {
     navBlog: 'Blog',
     navHome: 'Home',

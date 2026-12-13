@@ -3,6 +3,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 const STORAGE_KEY = 'theme';
 type Theme = 'light' | 'dark';
 
+type UseThemeResult = {
+  theme: Theme;
+  toggleTheme: () => void;
+};
+
 /** Matches the theme colors in `index.html`'s pre-paint script. */
 const THEME_COLORS: Record<Theme, string> = { light: '#f8f7f2', dark: '#0f1117' };
 
@@ -32,7 +37,8 @@ function applyTheme(theme: Theme): void {
   document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[theme]);
 }
 
-export function useTheme() {
+/** Reads and persists the active color theme, following the OS until the user chooses. */
+export function useTheme(): UseThemeResult {
   const [theme, setTheme] = useState<Theme>(() => getStoredTheme() ?? getSystemTheme());
   const hasStoredTheme = useRef(getStoredTheme() !== null);
 

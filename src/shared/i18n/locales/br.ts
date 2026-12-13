@@ -113,6 +113,11 @@ export const br: Translation = {
     light: 'Mudar para tema claro',
     dark: 'Mudar para tema escuro',
   },
+  errors: {
+    title: 'Algo deu errado',
+    description: 'A página não carregou. Tente novamente.',
+    retry: 'Tentar novamente',
+  },
   blog: {
     navBlog: 'Blog',
     navHome: 'Início',

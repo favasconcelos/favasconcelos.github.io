@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import { type JSX, type ReactNode } from 'react';
 
 import { cn } from '@/shared/utils/cn';
 
@@ -12,7 +12,8 @@ type SectionProps = {
   as?: SectionTag;
 };
 
-export function Section({ title, children, className, containIntrinsicSize, as = 'section' }: SectionProps) {
+/** Titled section wrapper with optional content-visibility hints. */
+export function Section({ title, children, className, containIntrinsicSize, as = 'section' }: SectionProps): JSX.Element {
   const Container = as;
 
   return (

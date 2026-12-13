@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import { Link, useParams } from 'react-router';
 
 import { Markdown } from '@/modules/blog/components/markdown';
@@ -7,11 +8,12 @@ import { formatPostDate } from '@/modules/blog/lib/format-post-date';
 import type { PostMeta } from '@/modules/blog/lib/parse-post';
 import { getPost } from '@/modules/blog/lib/posts';
 import { NotFoundPage } from '@/modules/not-found/not-found-page';
-import { usePageMeta } from '@/shared/hooks/use-page-meta';
-import { useLocale } from '@/shared/i18n/use-locale';
+import { Loader } from '@/shared/components/loader';
+import { useLocale } from '@/shared/hooks/use-locale';
 import { PageShell } from '@/shared/layout/page-shell';
 
-export function BlogPostPage() {
+/** Renders a single post, or the not-found page when the slug is unknown. */
+export function BlogPostPage(): JSX.Element {
   const { slug = '' } = useParams();
   const post = getPost(slug);
   const { data: body } = usePostBody(post?.slug);
@@ -25,10 +27,8 @@ function PostView({ post, body }: { post: PostMeta; body: string | null }) {
   const { messages } = useLocale();
   const { blog } = messages;
 
-  usePageMeta({ title: `${post.title} — Felipe Vasconcelos`, description: post.summary, path: `/blog/${post.slug}`, type: 'article' });
-
   return (
-    <PageShell>
+    <PageShell meta={{ title: `${post.title} — Felipe Vasconcelos`, description: post.summary, path: `/blog/${post.slug}`, type: 'article' }}>
       <Link to="/blog" className="text-text-muted hover:text-accent text-sm transition-colors duration-200">
         {blog.backToPosts}
       </Link>
@@ -39,7 +39,7 @@ function PostView({ post, body }: { post: PostMeta; body: string | null }) {
             <time dateTime={post.date}>{formatPostDate(post.date)}</time>
             <span aria-hidden="true" className="bg-accent/50 h-1 w-1 rounded-full" />
             <span>{blog.readingTime.replace('{minutes}', String(post.readingTimeMinutes))}</span>
-            {post.draft && <span className="border-vermillion text-vermillion rounded-full border px-2 py-0.5 text-xs">{blog.draft}</span>}
+            {post.draft && <span className="border-vermillion text-vermillion rounded-control border px-2 py-0.5 text-xs">{blog.draft}</span>}
           </div>
           <h1 className="mt-2 text-3xl leading-[1.15] font-bold tracking-tight sm:text-4xl md:text-5xl">{post.title}</h1>
           <div className="from-accent via-vermillion mt-6 h-0.5 w-24 bg-linear-to-r to-transparent" />
@@ -51,7 +51,7 @@ function PostView({ post, body }: { post: PostMeta; body: string | null }) {
             </div>
           )}
         </header>
-        <div className="mt-6">{body === null ? null : <Markdown>{body}</Markdown>}</div>
+        <div className="mt-6">{body === null ? <Loader /> : <Markdown>{body}</Markdown>}</div>
       </article>
     </PageShell>
   );

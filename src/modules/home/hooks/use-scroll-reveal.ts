@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type RefObject } from 'react';
 
 /**
  * Attaches IntersectionObserver to elements matching `selector`
@@ -8,8 +8,8 @@ import { useEffect, useRef } from 'react';
  *
  * Used for scroll-triggered reveal animations.
  */
-export function useScrollReveal(selector = '.reveal, .reveal-left, .reveal-right') {
-  const containerRef = useRef<HTMLDivElement>(null);
+export function useScrollReveal(selector = '.reveal, .reveal-left, .reveal-right'): RefObject<HTMLElement | null> {
+  const containerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const root = containerRef.current;

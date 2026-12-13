@@ -1,0 +1,26 @@
+import { fireEvent, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+
+import { HeaderControls } from '@/shared/layout/header-controls';
+import { renderWithProviders } from '@/test/render';
+
+describe('HeaderControls', () => {
+  it('renders one tokenized control per action', async () => {
+    renderWithProviders(<HeaderControls />, { route: '/' });
+
+    const blogLink = await screen.findByRole('link', { name: 'Blog' });
+    const themeToggle = await screen.findByRole('button', { name: 'Switch to dark theme' });
+
+    expect(blogLink).toHaveClass('h-control-md', 'rounded-control');
+    expect(themeToggle).toHaveClass('h-control-md', 'w-control-md');
+    expect(await screen.findByRole('group', { name: 'Select language' })).toBeInTheDocument();
+  });
+
+  it('switches the document language when a locale is chosen', async () => {
+    renderWithProviders(<HeaderControls />, { route: '/' });
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Portuguese (Brazil)' }));
+
+    expect(document.documentElement.lang).toBe('pt-BR');
+  });
+});

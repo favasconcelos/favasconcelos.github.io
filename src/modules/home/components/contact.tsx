@@ -1,6 +1,9 @@
+import type { JSX } from 'react';
+
 import { Section } from '@/modules/home/components/section';
-import { Icon, IconType } from '@/shared/components/icon';
-import { useLocale } from '@/shared/i18n/use-locale';
+import { Icon } from '@/shared/components/icon';
+import { IconType } from '@/shared/components/icons/icon-type';
+import { useLocale } from '@/shared/hooks/use-locale';
 
 const LINK_CONFIG = [
   { href: 'https://www.linkedin.com/in/felipevasconcelos', type: IconType.LINKEDIN, key: 'linkedIn' as const, external: true },
@@ -9,14 +12,14 @@ const LINK_CONFIG = [
   { href: 'https://drive.google.com/file/d/1u4MOtXESS_GmHKQyBbY5wTmtfn_D4Moh/view?usp=sharing', type: IconType.RESUME, key: 'resume' as const, external: true },
 ];
 
-export function Contact() {
+/** Contact section: email link and social profiles. */
+export function Contact(): JSX.Element {
   const { messages } = useLocale();
   const { contact } = messages;
-  const year = new Date().getFullYear();
 
   return (
-    <footer className="border-border border-t">
-      <Section as="div" title={contact.title} className="py-16">
+    <div className="border-border border-t">
+      <Section title={contact.title} className="py-16">
         <p className="reveal text-text-muted mt-4 text-sm">
           <a href="mailto:f@avasconcelos.com" className="text-text hover:text-accent decoration-border hover:decoration-accent underline underline-offset-4 transition-colors duration-200">
             f@avasconcelos.com
@@ -31,16 +34,15 @@ export function Contact() {
                 href={link.href}
                 {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 aria-label={label}
-                className="text-text-muted hover:text-accent flex items-center gap-2 text-sm transition-colors duration-200 [&>svg]:h-5 [&>svg]:w-5"
+                className="text-text-muted hover:text-accent flex items-center gap-2 text-sm transition-colors duration-200"
               >
-                <Icon type={link.type} />
+                <Icon type={link.type} size={20} />
                 <span>{label}</span>
               </a>
             );
           })}
         </div>
       </Section>
-      <div className="border-border text-text-muted border-t py-6 text-center text-xs">{contact.copyright.replace('{year}', String(year))}</div>
-    </footer>
+    </div>
   );
 }

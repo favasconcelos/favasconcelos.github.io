@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { injectMeta } from './blog-prerender';
+import { injectMeta } from './blog-prerender.ts';
 
 const TEMPLATE = `<!doctype html>
 <html lang="en">
