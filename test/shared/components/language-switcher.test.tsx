@@ -9,10 +9,12 @@ describe('LanguageSwitcher', () => {
     renderWithProviders(<LanguageSwitcher />);
 
     const group = await screen.findByRole('group', { name: 'Select language' });
-    const english = within(group).getByRole('button', { name: 'English' });
-    const portuguese = within(group).getByRole('button', { name: 'Portuguese (Brazil)' });
-    const spanish = within(group).getByRole('button', { name: 'Spanish' });
+    const english = within(group).getByRole('button', { name: 'EN — English' });
+    const portuguese = within(group).getByRole('button', { name: 'PT — Portuguese (Brazil)' });
+    const spanish = within(group).getByRole('button', { name: 'ES — Spanish' });
 
+    expect(english).toHaveTextContent('EN');
+    expect(english).toHaveAccessibleName('EN — English');
     expect(english).toHaveAttribute('aria-pressed', 'true');
     expect(portuguese).toHaveAttribute('aria-pressed', 'false');
     expect(spanish).toHaveAttribute('aria-pressed', 'false');
@@ -27,7 +29,7 @@ describe('LanguageSwitcher', () => {
   it('keeps the current locale when the active option is clicked', async () => {
     renderWithProviders(<LanguageSwitcher />);
 
-    const english = await screen.findByRole('button', { name: 'English' });
+    const english = await screen.findByRole('button', { name: 'EN — English' });
     const setItem = vi.spyOn(Storage.prototype, 'setItem');
 
     fireEvent.click(english);

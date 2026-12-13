@@ -19,7 +19,7 @@ describe('HeaderControls', () => {
   it('switches the document language when a locale is chosen', async () => {
     renderWithProviders(<HeaderControls />, { route: '/' });
 
-    fireEvent.click(await screen.findByRole('button', { name: 'Portuguese (Brazil)' }));
+    fireEvent.click(await screen.findByRole('button', { name: /Portuguese \(Brazil\)/ }));
 
     await waitFor(() => expect(document.documentElement.lang).toBe('pt-BR'));
   });
@@ -32,10 +32,10 @@ describe('HeaderControls', () => {
 
     expect(indicator?.style.transform).toBe('translateX(0%)');
 
-    fireEvent.click(screen.getByRole('button', { name: 'Portuguese (Brazil)' }));
+    fireEvent.click(screen.getByRole('button', { name: /Portuguese \(Brazil\)/ }));
     expect(indicator?.style.transform).toBe('translateX(100%)');
 
-    fireEvent.click(screen.getByRole('button', { name: 'Spanish' }));
+    fireEvent.click(screen.getByRole('button', { name: /Spanish/ }));
     expect(indicator?.style.transform).toBe('translateX(200%)');
   });
 });

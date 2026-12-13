@@ -38,8 +38,15 @@
     <!-- ── Theme initialization (prevents FOUC) ────────────────── -->
     <script>
       (function () {
-        const stored = localStorage.getItem('theme');
-        const isDark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        let stored = null;
+        try {
+          stored = localStorage.getItem('theme');
+        } catch {
+          // Storage can be unavailable (private mode, blocked cookies).
+        }
+
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = stored === 'dark' || (stored !== 'light' && prefersDark);
 
         document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
 

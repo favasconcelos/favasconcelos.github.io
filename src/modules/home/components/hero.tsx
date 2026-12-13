@@ -5,13 +5,15 @@ import { useLocale } from '@/shared/hooks/use-locale';
 const HERO_IMAGES = [
   {
     avif: '/frevo.avif',
+    avifSrcset: '/frevo-640w.avif 640w, /frevo-960w.avif 960w, /frevo-1280w.avif 1280w, /frevo.avif 1600w',
     webp: '/frevo.webp',
-    webpSrcset: '/frevo-640w.webp 640w, /frevo-1280w.webp 1280w, /frevo.webp 1920w',
+    webpSrcset: '/frevo-640w.webp 640w, /frevo-1280w.webp 1280w, /frevo.webp 1600w',
   },
   {
     avif: '/maracatu.avif',
+    avifSrcset: '/maracatu-640w.avif 640w, /maracatu-960w.avif 960w, /maracatu-1280w.avif 1280w, /maracatu.avif 1600w',
     webp: '/maracatu.webp',
-    webpSrcset: '/maracatu-640w.webp 640w, /maracatu-1280w.webp 1280w, /maracatu.webp 1920w',
+    webpSrcset: '/maracatu-640w.webp 640w, /maracatu-1280w.webp 1280w, /maracatu.webp 1600w',
   },
 ] as const;
 
@@ -32,7 +34,7 @@ export function Hero(): JSX.Element {
     <section className="relative flex min-h-[80vh] flex-col items-center justify-center overflow-hidden px-6 py-20 text-center">
       {/* Hero background — faded, atmospheric, rotates daily */}
       <picture className="absolute inset-0" aria-hidden="true">
-        <source srcSet={image.avif} type="image/avif" />
+        <source srcSet={image.avifSrcset} type="image/avif" sizes="100vw" />
         <source srcSet={image.webpSrcset} type="image/webp" sizes="100vw" />
         <img src={image.webp} alt="" width="1920" height="1080" className="h-full w-full object-cover opacity-[0.30] dark:opacity-[0.12]" loading="eager" decoding="async" fetchPriority="high" />
       </picture>

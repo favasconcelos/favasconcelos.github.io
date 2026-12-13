@@ -25,7 +25,7 @@ function LanguageOption({ code, label, active, onSelect }: LanguageOptionProps):
       type="button"
       onClick={handleClick}
       aria-pressed={active}
-      aria-label={label}
+      aria-label={`${LOCALE_LABELS[code]} — ${label}`}
       title={label}
       className={cn(
         'rounded-control relative flex h-full min-w-0 flex-1 items-center justify-center px-3 text-xs font-medium transition-[color,transform] duration-200 active:scale-[0.97] active:duration-100 motion-reduce:active:scale-100',
