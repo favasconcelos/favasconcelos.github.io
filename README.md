@@ -32,6 +32,7 @@ npm run dev
 | `npm run preview`       | Preview production build locally      |
 | `npm test`              | Run unit tests with Vitest            |
 | `npm run test:coverage` | Run unit tests with a coverage report |
+| `npm run test:e2e`      | Run Playwright browser tests          |
 | `npm run test:watch`    | Run Vitest in watch mode              |
 | `npm run typecheck`     | Type-check without emitting           |
 | `npm run lint`          | Lint with oxlint (warnings fail)      |
@@ -60,6 +61,7 @@ src/
     utils/
 
 test/                            # unit tests mirroring src/, plus setup + render helpers
+e2e/                             # Playwright browser and accessibility tests
 ```
 
 Each module owns its page(s) and anything only it uses. Code used by more than one module goes in `shared/`. Import with the `@/` alias (e.g. `@/modules/blog/lib/posts`). Unit tests live in `test/`, mirroring the source tree with a `.test.ts` or `.test.tsx` suffix.
@@ -98,7 +100,7 @@ Markdown body (GFM tables, task lists and fenced code with syntax highlighting a
 
 Deployed on Cloudflare Pages (`wrangler.jsonc`, output `dist/`). Unknown paths fall back to `index.html`, so `/blog/...` deep links work without extra config.
 
-CI (`.github/workflows/ci.yml`) runs lint, format check, tests, type-check and build on every push and PR to `main`.
+CI (`.github/workflows/ci.yml`) runs lint, format check, unit tests with coverage, type-check, build and Playwright browser tests on every push and PR to `main`.
 
 ## Monitoring
 
