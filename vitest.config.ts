@@ -17,5 +17,11 @@ export default defineConfig({
     pool: 'vmThreads',
     setupFiles: ['test/setup.ts'],
     include: ['test/**/*.test.ts', 'test/**/*.test.tsx'],
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'json-summary', 'json'],
+      // Keep the report available when the suite fails, so CI can still comment.
+      reportOnFailure: true,
+    },
   },
 });
