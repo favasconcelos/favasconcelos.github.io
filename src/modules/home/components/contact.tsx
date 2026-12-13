@@ -33,11 +33,11 @@ export function Contact(): JSX.Element {
                 key={link.key}
                 href={link.href}
                 {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                aria-label={label}
                 className="text-text-muted hover:text-accent flex items-center gap-2 text-sm transition-colors duration-200"
               >
                 <Icon type={link.type} size={20} />
                 <span>{label}</span>
+                {link.external ? <span className="sr-only"> {contact.externalHint}</span> : null}
               </a>
             );
           })}

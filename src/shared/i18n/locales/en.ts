@@ -96,6 +96,7 @@ export const en: Translation = {
       email: 'Email',
       resume: 'Resume',
     },
+    externalHint: '(opens in a new tab)',
     copyright: '© {year} Felipe Vasconcelos',
   },
   languageSwitcher: {
