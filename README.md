@@ -43,20 +43,24 @@ Code is organized by module under `src/`:
 
 ```
 src/
-  main.tsx, app.tsx, index.css   # entry, providers + routes, global styles
+  main.tsx, app.tsx, index.css   # entry, providers + routes, style import manifest
+  styles/                        # tokens, base, motion, markdown layers
   modules/
     home/                        # home-page.tsx + components/ (hero, about, ...) + hooks/
     blog/                        # pages, components/, hooks/, lib/ (parsing, loading), content/posts/
     not-found/
   shared/
     layout/                      # header controls, page shell, floating control, scroll-to-top
-    components/                  # theme toggle, language switcher, icons
-    hooks/                       # use-theme, use-page-meta
+    components/                  # button, icon-button, loader, theme toggle, language switcher, icons
+    config/                      # typed environment access
+    hooks/                       # shared hooks (theme, locale, page meta)
     i18n/                        # locales + provider
+    lib/                         # query client
     utils/
+  test/                          # render helpers + Vitest setup
 ```
 
-Each module owns its page(s) and anything only it uses. Code used by more than one module goes in `shared/`. Import with the `@/` alias (e.g. `@/modules/blog/lib/posts`). Unit tests sit next to their source files with a `.test.ts` suffix.
+Each module owns its page(s) and anything only it uses. Code used by more than one module goes in `shared/`. Import with the `@/` alias (e.g. `@/modules/blog/lib/posts`). Unit and component tests sit next to their source files with a `.test.ts` or `.test.tsx` suffix.
 
 ## Diagrams
 
@@ -93,3 +97,12 @@ Markdown body (GFM tables, task lists and fenced code with syntax highlighting a
 Deployed on Cloudflare Pages (`wrangler.jsonc`, output `dist/`). Unknown paths fall back to `index.html`, so `/blog/...` deep links work without extra config.
 
 CI (`.github/workflows/ci.yml`) runs lint, format check, tests, type-check and build on every push and PR to `main`.
+
+## Monitoring
+
+Errors and performance traces are sent to Sentry (project `avasconcelos-web`, org `poco-da-panela`).
+
+- Client initialization lives in `src/shared/lib/sentry.ts`; production samples 10% of traces, development samples all of them.
+- The React error boundary reports render errors with their component stack.
+- Source maps are generated and uploaded during `npm run build` only when `SENTRY_AUTH_TOKEN` is set, then deleted from `dist/`. Set it as a Cloudflare Pages build environment variable for the production build; builds without it skip map generation entirely.
+- `VITE_SENTRY_DSN` overrides the baked-in public DSN (see `.env.example`).

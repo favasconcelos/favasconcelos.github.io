@@ -1,3 +1,4 @@
+import { wrapReactRouterRouting } from '@sentry/react/react-router';
 import { lazy, Suspense, type JSX } from 'react';
 import { Route, Routes } from 'react-router';
 
@@ -12,6 +13,8 @@ const BlogIndexPage = lazy(() => import('@/modules/blog/blog-index-page').then((
 const BlogPostPage = lazy(() => import('@/modules/blog/blog-post-page').then((m) => ({ default: m.BlogPostPage })));
 const NotFoundPage = lazy(() => import('@/modules/not-found/not-found-page').then((m) => ({ default: m.NotFoundPage })));
 
+const SentryRoutes = wrapReactRouterRouting(Routes);
+
 /** Root component that wires global chrome and lazy routes. */
 export function App(): JSX.Element {
   return (
@@ -20,12 +23,12 @@ export function App(): JSX.Element {
       <ScrollToTop />
       <HeaderControls />
       <Suspense fallback={<Loader />}>
-        <Routes>
+        <SentryRoutes>
           <Route path="/" element={<HomePage />} />
           <Route path="/blog" element={<BlogIndexPage />} />
           <Route path="/blog/:slug" element={<BlogPostPage />} />
           <Route path="*" element={<NotFoundPage />} />
-        </Routes>
+        </SentryRoutes>
       </Suspense>
     </AppErrorBoundary>
   );

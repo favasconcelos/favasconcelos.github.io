@@ -1,3 +1,4 @@
+import { captureException } from '@sentry/react';
 import { Component, type ErrorInfo, type JSX, type ReactNode } from 'react';
 
 import { Button } from '@/shared/components/button';
@@ -43,6 +44,7 @@ export class AppErrorBoundary extends Component<AppErrorBoundaryProps, AppErrorB
 
   componentDidCatch(error: Error, info: ErrorInfo): void {
     console.error('Unhandled render error', error, info);
+    captureException(error, { extra: { componentStack: info.componentStack } });
   }
 
   render(): ReactNode {
