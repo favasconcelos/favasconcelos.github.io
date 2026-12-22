@@ -1,13 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { preloadLocale } from '@/shared/i18n/messages';
+import { getMessages } from '@/shared/i18n/messages';
 
-describe('preloadLocale', () => {
-  it('caches the loaded messages for each locale', async () => {
-    const first = await preloadLocale('br');
-    const second = await preloadLocale('br');
-
-    expect(second).toBe(first);
-    expect(first.skipToContent.length).toBeGreaterThan(0);
+describe('locale messages', () => {
+  it('returns messages synchronously for every supported locale', () => {
+    expect(getMessages('br').skipToContent).toBe('Pular para o conteúdo');
+    expect(getMessages('en').skipToContent).toBe('Skip to content');
+    expect(getMessages('es').skipToContent).toBe('Saltar al contenido');
   });
 });

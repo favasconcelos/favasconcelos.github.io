@@ -1,6 +1,8 @@
-import type { JSX } from 'react';
+import { useLocation, useNavigate } from '@tanstack/react-router';
+import type { JSX, MouseEvent } from 'react';
 
 import { useLocale } from '@/shared/hooks/use-locale';
+import { switchLocalePath } from '@/shared/i18n/locale-routes';
 import { SUPPORTED_LOCALES, type Locale } from '@/shared/i18n/types';
 import { trackLocaleChange } from '@/shared/lib/telemetry';
 import { cn } from '@/shared/utils/cn';
@@ -11,20 +13,26 @@ type LanguageOptionProps = {
   code: Locale;
   label: string;
   active: boolean;
+  href: string;
   onSelect: (code: Locale) => void;
 };
 
-function LanguageOption({ code, label, active, onSelect }: LanguageOptionProps): JSX.Element {
-  const handleClick = () => {
-    if (active) return;
+function LanguageOption({ code, label, active, href, onSelect }: LanguageOptionProps): JSX.Element {
+  const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (active) {
+      event.preventDefault();
+      return;
+    }
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
     onSelect(code);
   };
 
   return (
-    <button
-      type="button"
+    <a
+      href={href}
       onClick={handleClick}
-      aria-pressed={active}
+      aria-current={active ? 'page' : undefined}
       aria-label={`${LOCALE_LABELS[code]} — ${label}`}
       title={label}
       className={cn(
@@ -33,19 +41,22 @@ function LanguageOption({ code, label, active, onSelect }: LanguageOptionProps):
       )}
     >
       {LOCALE_LABELS[code]}
-    </button>
+    </a>
   );
 }
 
-/** Segmented control for switching the site language. */
+/** Segmented control for switching the site language while preserving the current route. */
 export function LanguageSwitcher(): JSX.Element {
-  const { locale, setLocale, messages } = useLocale();
+  const navigate = useNavigate();
+  const { pathname, searchStr, hash } = useLocation();
+  const { locale, messages } = useLocale();
   const { languages } = messages.languageSwitcher;
   const indicatorOffset = `${SUPPORTED_LOCALES.indexOf(locale) * 100}%`;
+  const hrefFor = (code: Locale) => `${switchLocalePath(pathname, code)}${searchStr}${hash ? `#${hash}` : ''}`;
 
   const handleSelect = (code: Locale) => {
     trackLocaleChange(code);
-    setLocale(code);
+    navigate({ href: hrefFor(code) });
   };
 
   return (
@@ -60,7 +71,7 @@ export function LanguageSwitcher(): JSX.Element {
         style={{ transform: `translateX(${indicatorOffset})` }}
       />
       {SUPPORTED_LOCALES.map((code) => (
-        <LanguageOption key={code} code={code} label={languages[code]} active={code === locale} onSelect={handleSelect} />
+        <LanguageOption key={code} code={code} label={languages[code]} active={code === locale} href={hrefFor(code)} onSelect={handleSelect} />
       ))}
     </div>
   );

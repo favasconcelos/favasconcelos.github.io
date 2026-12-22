@@ -6,9 +6,10 @@ import { BlogNavLink } from '@/shared/layout/blog-nav-link';
 
 describe('BlogNavLink', () => {
   it.each([
-    ['/', 'Blog', '/blog'],
-    ['/blog', 'Home', '/'],
-    ['/blog/hello-world', 'Home', '/'],
+    ['/en', 'Blog', '/en/blog'],
+    ['/br', 'Blog', '/br/blog'],
+    ['/en/blog', 'Home', '/en'],
+    ['/en/blog/hello-world', 'Home', '/en'],
   ])('on %s renders %s pointing at %s', async (route, label, href) => {
     renderWithProviders(<BlogNavLink />, { route });
 

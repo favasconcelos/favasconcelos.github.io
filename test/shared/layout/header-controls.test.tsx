@@ -6,7 +6,7 @@ import { HeaderControls } from '@/shared/layout/header-controls';
 
 describe('HeaderControls', () => {
   it('renders one tokenized control per action', async () => {
-    renderWithProviders(<HeaderControls />, { route: '/' });
+    renderWithProviders(<HeaderControls />, { route: '/en' });
 
     const blogLink = await screen.findByRole('link', { name: 'Blog' });
     const themeToggle = await screen.findByRole('button', { name: 'Switch to dark theme' });
@@ -17,25 +17,25 @@ describe('HeaderControls', () => {
   });
 
   it('switches the document language when a locale is chosen', async () => {
-    renderWithProviders(<HeaderControls />, { route: '/' });
+    renderWithProviders(<HeaderControls />, { route: '/en' });
 
-    fireEvent.click(await screen.findByRole('button', { name: /Portuguese \(Brazil\)/ }));
+    fireEvent.click(await screen.findByRole('link', { name: /Portuguese \(Brazil\)/ }));
 
     await waitFor(() => expect(document.documentElement.lang).toBe('pt-BR'));
   });
 
   it('slides the language indicator to the selected segment', async () => {
-    renderWithProviders(<HeaderControls />, { route: '/' });
+    renderWithProviders(<HeaderControls />, { route: '/en' });
 
     const group = await screen.findByRole('group', { name: 'Select language' });
     const indicator = group.querySelector<HTMLElement>('[aria-hidden="true"]');
 
     expect(indicator?.style.transform).toBe('translateX(0%)');
 
-    fireEvent.click(screen.getByRole('button', { name: /Portuguese \(Brazil\)/ }));
-    expect(indicator?.style.transform).toBe('translateX(100%)');
+    fireEvent.click(screen.getByRole('link', { name: /^PT —/ }));
+    await waitFor(() => expect(indicator?.style.transform).toBe('translateX(100%)'));
 
-    fireEvent.click(screen.getByRole('button', { name: /Spanish/ }));
-    expect(indicator?.style.transform).toBe('translateX(200%)');
+    fireEvent.click(screen.getByRole('link', { name: /^ES —/ }));
+    await waitFor(() => expect(indicator?.style.transform).toBe('translateX(200%)'));
   });
 });

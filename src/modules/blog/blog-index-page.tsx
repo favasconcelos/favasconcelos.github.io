@@ -1,24 +1,25 @@
+import { Link } from '@tanstack/react-router';
 import type { JSX } from 'react';
-import { Link, useSearchParams } from 'react-router';
 
 import { TagLink } from '@/modules/blog/components/tag-link';
 import { formatPostDate } from '@/modules/blog/lib/format-post-date';
-import { getPosts, getTags } from '@/modules/blog/lib/posts';
+import type { PostMeta } from '@/modules/blog/lib/parse-post';
 import { useLocale } from '@/shared/hooks/use-locale';
 import { PageShell } from '@/shared/layout/page-shell';
 
-/** Lists published posts, optionally filtered by the `tag` query parameter. */
-export function BlogIndexPage(): JSX.Element {
-  const { messages } = useLocale();
-  const { blog } = messages;
-  const [searchParams] = useSearchParams();
-  const activeTag = searchParams.get('tag');
+type BlogIndexPageProps = {
+  posts: PostMeta[];
+  tags: string[];
+  activeTag?: string;
+};
 
-  const posts = getPosts().filter((post) => !activeTag || post.tags.includes(activeTag));
-  const tags = getTags();
+/** Lists published posts, optionally filtered by the `tag` query parameter. */
+export function BlogIndexPage({ posts, tags, activeTag }: BlogIndexPageProps): JSX.Element {
+  const { locale, messages } = useLocale();
+  const { blog } = messages;
 
   return (
-    <PageShell meta={{ title: `${blog.title} — Felipe Vasconcelos`, description: blog.description, path: '/blog' }}>
+    <PageShell>
       <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">{blog.title}</h1>
       <div className="from-accent via-vermillion mt-6 h-0.5 w-24 bg-linear-to-r to-transparent" />
       <p className="text-text-muted mt-6 text-base sm:text-lg">{blog.description}</p>
@@ -30,7 +31,7 @@ export function BlogIndexPage(): JSX.Element {
             <TagLink key={tag} tag={tag} active={tag === activeTag} />
           ))}
           {activeTag && (
-            <Link to="/blog" className="text-text-muted hover:text-accent ml-2 text-xs underline underline-offset-4">
+            <Link to="/$locale/blog" params={{ locale }} search={{}} className="text-text-muted hover:text-accent ml-2 text-xs underline underline-offset-4">
               {blog.clearFilter}
             </Link>
           )}
@@ -51,7 +52,7 @@ export function BlogIndexPage(): JSX.Element {
                   {post.draft && <span className="border-vermillion text-vermillion rounded-control border px-2 py-0.5 text-xs">{blog.draft}</span>}
                 </div>
                 <h2 className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl">
-                  <Link to={`/blog/${post.slug}`} className="hover:text-accent transition-colors duration-200">
+                  <Link to="/$locale/blog/$slug" params={{ locale, slug: post.slug }} className="hover:text-accent transition-colors duration-200">
                     {post.title}
                   </Link>
                 </h2>

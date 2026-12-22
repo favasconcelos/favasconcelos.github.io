@@ -1,16 +1,17 @@
 import * as Sentry from '@sentry/react';
+import type { AnyRouter } from '@tanstack/react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getSentryDsn, isDev } from '@/shared/config/env';
 import { initSentry } from '@/shared/lib/sentry';
 
+const router = {} as AnyRouter;
+
 vi.mock('@sentry/react', () => ({
   init: vi.fn(),
+  getClient: vi.fn(),
   browserProfilingIntegration: vi.fn(() => ({ name: 'profiling' })),
-}));
-
-vi.mock('@sentry/react/react-router', () => ({
-  reactRouterBrowserTracingIntegration: vi.fn(() => ({ name: 'routing' })),
+  tanstackRouterBrowserTracingIntegration: vi.fn(() => ({ name: 'routing' })),
 }));
 
 vi.mock('@/shared/config/env', () => ({
@@ -23,23 +24,34 @@ const mockedIsDev = vi.mocked(isDev);
 
 beforeEach(() => {
   vi.clearAllMocks();
+  vi.mocked(Sentry.getClient).mockReturnValue(undefined);
 });
 
 describe('initSentry', () => {
   it('does nothing without a DSN', () => {
     mockedDsn.mockReturnValue('');
 
-    initSentry();
+    initSentry(router);
 
     expect(Sentry.init).not.toHaveBeenCalled();
   });
 
-  it('initializes Sentry with production sampling when a DSN is set', () => {
+  it('does nothing when a client is already initialized', () => {
+    mockedDsn.mockReturnValue('https://public@sentry.example/1');
+    vi.mocked(Sentry.getClient).mockReturnValue({} as ReturnType<typeof Sentry.getClient>);
+
+    initSentry(router);
+
+    expect(Sentry.init).not.toHaveBeenCalled();
+  });
+
+  it('initializes Sentry with production sampling and TanStack Router tracing', () => {
     mockedDsn.mockReturnValue('https://public@sentry.example/1');
     mockedIsDev.mockReturnValue(false);
 
-    initSentry();
+    initSentry(router);
 
+    expect(Sentry.tanstackRouterBrowserTracingIntegration).toHaveBeenCalledWith(router);
     expect(Sentry.init).toHaveBeenCalledWith({
       dsn: 'https://public@sentry.example/1',
       environment: 'production',
@@ -55,7 +67,7 @@ describe('initSentry', () => {
     mockedDsn.mockReturnValue('https://public@sentry.example/1');
     mockedIsDev.mockReturnValue(true);
 
-    initSentry();
+    initSentry(router);
 
     expect(Sentry.init).toHaveBeenCalledWith(expect.objectContaining({ environment: 'development', tracesSampleRate: 1 }));
   });

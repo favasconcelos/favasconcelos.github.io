@@ -20,7 +20,7 @@ function ErrorFallback(): JSX.Element {
   return (
     <>
       <SkipLink />
-      <PageShell meta={{ title: messages.errors.title, description: messages.errors.description, path: '/error', noindex: true }}>
+      <PageShell>
         <h1 className="text-3xl font-bold tracking-tight">{messages.errors.title}</h1>
         <p className="text-text-muted mt-4">{messages.errors.description}</p>
         <Button onClick={reloadPage} className="mt-8">

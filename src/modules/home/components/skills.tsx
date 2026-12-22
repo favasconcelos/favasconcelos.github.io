@@ -11,8 +11,8 @@ export function Skills(): JSX.Element {
   return (
     <Section title={skills.title} containIntrinsicSize="0 400px">
       <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
-        {skills.groups.map((group, groupIndex) => (
-          <div key={groupIndex} className="reveal">
+        {skills.groups.map((group) => (
+          <div key={group.label}>
             <h3 className="text-text mb-2 text-sm font-medium">{group.label}</h3>
             <div className="flex flex-wrap gap-2">
               {group.items.map((item) => (

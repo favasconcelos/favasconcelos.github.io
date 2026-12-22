@@ -4,5 +4,6 @@
   "singleQuote": true,
   "sortImports": true,
   "sortTailwindcss": true,
-  "embeddedLanguageFormatting": "off"
+  "embeddedLanguageFormatting": "off",
+  "ignorePatterns": ["src/routeTree.gen.ts"]
 }

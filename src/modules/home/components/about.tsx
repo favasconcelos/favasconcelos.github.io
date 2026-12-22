@@ -12,7 +12,7 @@ export function About(): JSX.Element {
   return (
     <Section title={about.title} containIntrinsicSize="0 500px">
       {about.paragraphs.map((paragraph, index) => (
-        <p key={index} className={cn('reveal text-text-muted text-base leading-relaxed sm:text-lg', index === 0 ? 'mt-6' : 'mt-4')}>
+        <p key={index} className={cn('text-text-muted text-base leading-relaxed sm:text-lg', index === 0 ? 'mt-6' : 'mt-4')}>
           {paragraph}
         </p>
       ))}

@@ -9,8 +9,8 @@ vi.mock('@/modules/blog/lib/posts', () => ({
   loadPostBody: vi.fn(async () => '# Body'),
 }));
 
-function BodyProbe({ slug }: { slug: string | undefined }): JSX.Element {
-  const { data } = usePostBody(slug);
+function BodyProbe({ slug, initialBody }: { slug: string | undefined; initialBody?: string }): JSX.Element {
+  const { data } = usePostBody(slug, initialBody);
 
   return <p>{data ?? 'loading'}</p>;
 }
@@ -20,6 +20,12 @@ describe('usePostBody', () => {
     renderWithProviders(<BodyProbe slug="hello" />);
 
     expect(await screen.findByText('# Body')).toBeInTheDocument();
+  });
+
+  it('uses loader data as the initial body before any query resolves', async () => {
+    renderWithProviders(<BodyProbe slug="hello" initialBody="# Preloaded" />);
+
+    expect(await screen.findByText('# Preloaded')).toBeInTheDocument();
   });
 
   it('stays disabled without a slug', async () => {

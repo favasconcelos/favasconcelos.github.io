@@ -1,5 +1,5 @@
+import { Link } from '@tanstack/react-router';
 import { useEffect, type JSX } from 'react';
-import { Link, useParams } from 'react-router';
 
 import { BlogPostBodyLoading } from '@/modules/blog/components/blog-post-body-loading';
 import { Markdown } from '@/modules/blog/components/markdown';
@@ -7,34 +7,30 @@ import { TagLink } from '@/modules/blog/components/tag-link';
 import { usePostBody } from '@/modules/blog/hooks/use-post-body';
 import { formatPostDate } from '@/modules/blog/lib/format-post-date';
 import type { PostMeta } from '@/modules/blog/lib/parse-post';
-import { getPost } from '@/modules/blog/lib/posts';
-import { NotFoundPage } from '@/modules/not-found/not-found-page';
 import { useLocale } from '@/shared/hooks/use-locale';
 import { PageShell } from '@/shared/layout/page-shell';
 import { trackPostView } from '@/shared/lib/telemetry';
 
-/** Renders a single post, or the not-found page when the slug is unknown. */
-export function BlogPostPage(): JSX.Element {
-  const { slug = '' } = useParams();
-  const post = getPost(slug);
-  const { data: body } = usePostBody(post?.slug);
+type BlogPostPageProps = {
+  post: PostMeta;
+  /** Body loaded by the route loader; also seeds the query cache on first render. */
+  body?: string;
+};
 
-  if (!post) return <NotFoundPage />;
-
-  return <PostView post={post} body={body ?? null} />;
-}
-
-function PostView({ post, body }: { post: PostMeta; body: string | null }) {
-  const { messages } = useLocale();
+/** Renders a single post from route loader data. */
+export function BlogPostPage({ post, body }: BlogPostPageProps): JSX.Element {
+  const { locale, messages } = useLocale();
   const { blog } = messages;
+  const { data } = usePostBody(post.slug, body);
+  const resolvedBody = data ?? null;
 
   useEffect(() => {
     trackPostView(post.slug, post.readingTimeMinutes);
   }, [post.slug, post.readingTimeMinutes]);
 
   return (
-    <PageShell meta={{ title: `${post.title} — Felipe Vasconcelos`, description: post.summary, path: `/blog/${post.slug}`, type: 'article' }}>
-      <Link to="/blog" className="text-text-muted hover:text-accent text-sm transition-colors duration-200">
+    <PageShell>
+      <Link to="/$locale/blog" params={{ locale }} className="text-text-muted hover:text-accent text-sm transition-colors duration-200">
         {blog.backToPosts}
       </Link>
 
@@ -56,7 +52,7 @@ function PostView({ post, body }: { post: PostMeta; body: string | null }) {
             </div>
           )}
         </header>
-        <div className="mt-6">{body === null ? <BlogPostBodyLoading label={blog.loadingBody} /> : <Markdown>{body}</Markdown>}</div>
+        <div className="mt-6">{resolvedBody === null ? <BlogPostBodyLoading label={blog.loadingBody} /> : <Markdown>{resolvedBody}</Markdown>}</div>
       </article>
     </PageShell>
   );

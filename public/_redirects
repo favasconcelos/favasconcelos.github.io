@@ -1,0 +1,4 @@
+# Locale-prefixed site: send the bare root and legacy blog URLs to English routes.
+/ /en 301
+/blog /en/blog 301
+/blog/* /en/blog/:splat 301
