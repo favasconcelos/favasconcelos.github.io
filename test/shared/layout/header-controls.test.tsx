@@ -32,7 +32,7 @@ describe('HeaderControls', () => {
 
     expect(indicator?.style.transform).toBe('translateX(0%)');
 
-    fireEvent.click(screen.getByRole('link', { name: /^PT —/ }));
+    fireEvent.click(screen.getByRole('link', { name: /^BR —/ }));
     await waitFor(() => expect(indicator?.style.transform).toBe('translateX(100%)'));
 
     fireEvent.click(screen.getByRole('link', { name: /^ES —/ }));

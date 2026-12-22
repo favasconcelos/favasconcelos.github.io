@@ -101,11 +101,11 @@ test.describe('site smoke', () => {
     await page.goto('/en/blog?tag=tooling');
 
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-    await page.getByRole('link', { name: /PT — Portuguese \(Brazil\)/ }).click();
+    await page.getByRole('link', { name: /BR — Portuguese \(Brazil\)/ }).click();
 
     await expect(page).toHaveURL(/\/br\/blog\?tag=tooling$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
-    await expect(page.getByRole('link', { name: /PT — Português \(Brasil\)/ })).toHaveAttribute('aria-current', 'page');
+    await expect(page.getByRole('link', { name: /BR — Português \(Brasil\)/ })).toHaveAttribute('aria-current', 'page');
     await expect(page.getByText('Os posts são escritos em inglês.')).toBeVisible();
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://avasconcelos.com/br/blog');
 

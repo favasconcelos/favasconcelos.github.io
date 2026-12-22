@@ -10,7 +10,7 @@ describe('LanguageSwitcher', () => {
 
     const group = await screen.findByRole('group', { name: 'Select language' });
     const english = within(group).getByRole('link', { name: 'EN — English' });
-    const portuguese = within(group).getByRole('link', { name: 'PT — Portuguese (Brazil)' });
+    const portuguese = within(group).getByRole('link', { name: 'BR — Portuguese (Brazil)' });
     const spanish = within(group).getByRole('link', { name: 'ES — Spanish' });
 
     expect(english).toHaveTextContent('EN');
