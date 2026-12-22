@@ -7,7 +7,7 @@ import { SUPPORTED_LOCALES, type Locale } from '@/shared/i18n/types';
 import { trackLocaleChange } from '@/shared/lib/telemetry';
 import { cn } from '@/shared/utils/cn';
 
-const LOCALE_LABELS: Record<Locale, string> = { en: 'EN', br: 'PT', es: 'ES' };
+const LOCALE_LABELS: Record<Locale, string> = { en: 'EN', br: 'BR', es: 'ES' };
 
 type LanguageOptionProps = {
   code: Locale;
