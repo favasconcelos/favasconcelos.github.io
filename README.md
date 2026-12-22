@@ -111,7 +111,7 @@ Markdown body (GFM tables, task lists and fenced code with syntax highlighting a
 Deployed as a static site on Cloudflare Pages (`wrangler.jsonc`, output `dist/`). No runtime Worker is required for the normal deployment: TanStack Start prerenders every public page at build time into `dist/`, with the SSR build emitted separately to `dist-ssr/` only for local preview/prerender tooling.
 
 - `public/_redirects` redirects `/` → `/en`, `/blog` → `/en/blog`, and `/blog/*` → `/en/blog/:splat` (301).
-- `dist/404.html` is a static noindex fallback page. Because Cloudflare Pages supports one `404.html`, not-found pages fall back to English; valid localized routes keep their translated UI.
+- `dist/404.html` is a static English noindex fallback page. Because Cloudflare Pages supports one `404.html`, its prerendered markup starts in English; after hydration, not-found routes upgrade to a supported locale found in the pathname (for example `/br/missing` becomes Portuguese).
 - Clean URLs resolve from `/{locale}/.../index.html` directories.
 
 CI (`.github/workflows/ci.yml`) runs lint, format check, unit tests with coverage, type-check, build and Playwright browser tests on every push and PR to `main`.

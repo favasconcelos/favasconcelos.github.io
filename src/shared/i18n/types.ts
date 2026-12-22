@@ -91,6 +91,30 @@ export type Translation = {
     notFoundText: string;
     backHome: string;
   };
+  notFound: {
+    readBlog: string;
+    trace: {
+      routeTrace: string;
+      command: string;
+      log: string;
+      error: string;
+      hint: string;
+      placeholder: string;
+      promptHint: string;
+      helpHome: string;
+      helpBlog: string;
+      helpHelp: string;
+      unknown: string;
+    };
+    shelf: {
+      title: string;
+      blurb: string;
+      latest: string;
+      sameShelf: string;
+      firstNote: string;
+      allWriting: string;
+    };
+  };
 };
 
 /** Narrows an unknown value to a supported locale id. */

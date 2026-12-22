@@ -69,6 +69,7 @@
   --color-text: var(--text);
   --color-text-muted: var(--text-muted);
   --color-border: var(--border);
+  --color-code-number: var(--code-number);
   --spacing-control-sm: 2.25rem;
   --spacing-control-md: 2.75rem;
   --spacing-control-lg: 3.25rem;
