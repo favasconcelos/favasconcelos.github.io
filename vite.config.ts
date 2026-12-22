@@ -23,13 +23,6 @@ export default defineConfig({
     client: { build: { outDir: 'dist' } },
     ssr: { build: { outDir: 'dist-ssr' } },
   },
-  // Browser profiling needs this response header; production gets it from public/_headers.
-  server: {
-    headers: { 'Document-Policy': 'js-profiling' },
-  },
-  preview: {
-    headers: { 'Document-Policy': 'js-profiling' },
-  },
   plugins: [
     tailwindcss(),
     blogMetaPlugin(),
