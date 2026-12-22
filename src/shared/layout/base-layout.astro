@@ -1,0 +1,116 @@
+---
+import '@/index.css';
+
+import { HeaderControls } from '@/shared/layout/header-controls';
+import { SITE_NAME } from '@/shared/config/site';
+import { getMessages } from '@/shared/i18n/messages';
+import { localizedPath } from '@/shared/i18n/paths';
+import { HTML_LANG, OG_LOCALE, SUPPORTED_LOCALES, type Locale } from '@/shared/i18n/types';
+import { buildRouteMeta } from '@/shared/seo/route-meta';
+import { cn } from '@/shared/utils/cn';
+
+interface Props {
+  locale: Locale;
+  /** Locale-agnostic route path, e.g. `/`, `/blog`, `/blog/hello-world`, `/404`. */
+  routePath: string;
+  title: string;
+  description: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  publishedTime?: string;
+  tags?: string[];
+  wide?: boolean;
+  className?: string;
+}
+
+const { locale, routePath, title, description, type = 'website', noindex = false, publishedTime, tags = [], wide = false, className } = Astro.props;
+const messages = getMessages(locale);
+const meta = buildRouteMeta({ locale, routePath, title, description, type, noindex });
+const headerPathname = localizedPath(locale, routePath === '/404' ? '/' : routePath);
+const otherLocales = SUPPORTED_LOCALES.filter((candidate) => candidate !== locale);
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang={HTML_LANG[locale]}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    {meta.canonical ? <link rel="canonical" href={meta.canonical} /> : null}
+    {meta.noindex ? <meta name="robots" content="noindex" /> : null}
+    <meta name="theme-color" content="#0f1117" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Felipe Vasconcelos — Blog" href="/rss.xml" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/space-grotesk-latin.woff2" />
+
+    {meta.alternates.map((alternate) => <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />)}
+
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:type" content={meta.type} />
+    <meta property="og:url" content={meta.url} />
+    <meta property="og:image" content={meta.image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content={meta.ogLocale} />
+    {meta.alternates.length > 0 ? otherLocales.map((other) => <meta property="og:locale:alternate" content={OG_LOCALE[other]} />) : null}
+    {type === 'article' && publishedTime ? <meta property="article:published_time" content={publishedTime} /> : null}
+    {type === 'article' ? tags.map((tag) => <meta property="article:tag" content={tag} />) : null}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={meta.title} />
+    <meta name="twitter:description" content={meta.description} />
+    <meta name="twitter:image" content={meta.image} />
+
+    <script is:inline>
+      (function () {
+        document.documentElement.classList.add('has-js');
+        let stored = null;
+        try {
+          stored = localStorage.getItem('theme');
+        } catch {
+          // Storage can be unavailable (private mode, blocked cookies).
+        }
+
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = stored === 'dark' || (stored !== 'light' && prefersDark);
+
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+
+        const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+        if (metaThemeColor) {
+          metaThemeColor.setAttribute('content', isDark ? '#0f1117' : '#f8f7f2');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="focus:bg-accent focus:text-bg focus:ring-accent/50 focus:rounded-panel sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:font-medium focus:ring-2 focus:outline-none"
+    >
+      {messages.skipToContent}
+    </a>
+    <script>
+      import { initSentry } from '@/shared/lib/sentry';
+      initSentry();
+    </script>
+    <HeaderControls client:load locale={locale} pathname={headerPathname} />
+    <main
+      id="main"
+      tabindex="-1"
+      class={cn('w-full', wide ? 'overflow-x-hidden' : 'mx-auto max-w-3xl px-6 pt-24 pb-16', className)}
+    >
+      <slot />
+    </main>
+    <footer class="border-border text-text-muted border-t py-6 text-center text-xs">
+      {messages.contact.copyright.replace('{year}', String(year))}
+    </footer>
+  </body>
+</html>

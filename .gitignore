@@ -4,6 +4,10 @@ node_modules/
 # Build output
 dist/
 dist-ssr/
+.astro/
+
+# Astro generated types and cache
+.astro/
 
 # Vite
 *.local

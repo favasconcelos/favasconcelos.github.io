@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const PORT = 4173;
-const previewCommand = `npm run preview -- --port ${PORT}`;
+const PORT = Number(process.env.PLAYWRIGHT_PORT ?? 4173);
+const previewCommand = `npm run preview -- --port ${PORT} --ignore-lock`;
 
 export default defineConfig({
   testDir: './e2e',
@@ -16,7 +16,7 @@ export default defineConfig({
   },
   webServer: {
     command: process.env.CI ? previewCommand : `npm run build && ${previewCommand}`,
-    url: `http://localhost:${PORT}`,
+    url: `http://localhost:${PORT}/en`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },

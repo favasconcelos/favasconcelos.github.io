@@ -1,5 +1,4 @@
 import * as Sentry from '@sentry/react';
-import { reactRouterBrowserTracingIntegration } from '@sentry/react/react-router';
 
 import { getSentryDsn, isDev } from '@/shared/config/env';
 
@@ -15,7 +14,7 @@ export function initSentry(): void {
     dsn,
     environment: isDev() ? 'development' : 'production',
     integrations: [
-      reactRouterBrowserTracingIntegration(),
+      Sentry.browserTracingIntegration(),
       // Chromium-only; profiles attach to sampled traces. Needs the Document-Policy header.
       Sentry.browserProfilingIntegration(),
     ],

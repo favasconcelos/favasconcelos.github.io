@@ -1,0 +1,38 @@
+---
+import About from '@/modules/home/components/about.astro';
+import Contact from '@/modules/home/components/contact.astro';
+import Experience from '@/modules/home/components/experience.astro';
+import Hero from '@/modules/home/components/hero.astro';
+import SectionDivider from '@/modules/home/components/section-divider.astro';
+import Skills from '@/modules/home/components/skills.astro';
+import BaseLayout from '@/shared/layout/base-layout.astro';
+import { getMessages } from '@/shared/i18n/messages';
+import { segmentForLocale } from '@/shared/i18n/paths';
+import { SUPPORTED_LOCALES, type Locale } from '@/shared/i18n/types';
+
+export function getStaticPaths() {
+  return SUPPORTED_LOCALES.map((locale) => ({ params: { locale: segmentForLocale(locale) }, props: { locale } }));
+}
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const messages = getMessages(locale);
+---
+
+<BaseLayout locale={locale} routePath="/" title={messages.meta.ogTitle} description={messages.meta.description} wide>
+  <Hero messages={messages} />
+  <SectionDivider />
+  <About messages={messages} />
+  <SectionDivider />
+  <Experience messages={messages} />
+  <SectionDivider />
+  <Skills messages={messages} />
+  <Contact messages={messages} />
+  <script>
+    import { initScrollReveal } from '@/modules/home/lib/scroll-reveal';
+    initScrollReveal();
+  </script>
+</BaseLayout>

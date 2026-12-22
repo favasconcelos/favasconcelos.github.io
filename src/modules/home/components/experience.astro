@@ -1,0 +1,55 @@
+---
+import Section from '@/modules/home/components/section.astro';
+import type { Translation } from '@/shared/i18n/types';
+import { cn } from '@/shared/utils/cn';
+
+interface Props {
+  messages: Translation;
+}
+
+const { messages } = Astro.props;
+const { experience } = messages;
+---
+
+<Section title={experience.title} containIntrinsicSize="0 800px">
+  <div class="mt-8 space-y-12">
+    {
+      experience.roles.map((role, i) => (
+        <article class={cn(i % 2 === 0 ? 'reveal-left' : 'reveal-right')}>
+          <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+            <h3 class="text-text text-lg font-semibold">{role.company}</h3>
+            <span class="text-text-muted text-sm whitespace-nowrap italic">{role.period}</span>
+          </div>
+          <p class="text-text-muted mt-0.5 text-sm">
+            {role.title} · {role.location}
+          </p>
+
+          {role.sections ? (
+            <div class="mt-4 space-y-4">
+              {role.sections.map((section) => (
+                <div>
+                  <h4 class="text-accent mb-1.5 text-xs font-semibold tracking-wider uppercase">{section.heading}</h4>
+                  <ul class="space-y-1.5">
+                    {section.items.map((item) => (
+                      <li class="text-text-muted before:bg-accent/40 relative pl-4 text-sm leading-relaxed before:absolute before:top-2.25 before:left-0 before:h-1.5 before:w-1.5 before:rounded-full before:content-['']">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <ul class="mt-3 space-y-1.5">
+              {(role.highlights ?? []).map((highlight) => (
+                <li class="text-text-muted before:bg-accent/40 relative pl-4 text-sm leading-relaxed before:absolute before:top-2.25 before:left-0 before:h-1.5 before:w-1.5 before:rounded-full before:content-['']">
+                  {highlight}
+                </li>
+              ))}
+            </ul>
+          )}
+        </article>
+      ))
+    }
+  </div>
+</Section>

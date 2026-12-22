@@ -1,0 +1,83 @@
+---
+import { render } from 'astro:content';
+
+import TagLink from '@/modules/blog/components/tag-link.astro';
+import { formatPostDate } from '@/modules/blog/lib/format-post-date';
+import type { PostMeta } from '@/modules/blog/lib/parse-post';
+import { getPostsWithEntries, type PostEntry } from '@/modules/blog/lib/posts';
+import BaseLayout from '@/shared/layout/base-layout.astro';
+import { getMessages } from '@/shared/i18n/messages';
+import { localizedPath, segmentForLocale } from '@/shared/i18n/paths';
+import { SUPPORTED_LOCALES, type Locale } from '@/shared/i18n/types';
+
+export async function getStaticPaths() {
+  const posts = await getPostsWithEntries();
+
+  return SUPPORTED_LOCALES.flatMap((locale) =>
+    posts.map(({ entry, meta }) => ({
+      params: { locale: segmentForLocale(locale), slug: meta.slug },
+      props: { locale, entry, meta },
+    })),
+  );
+}
+
+interface Props {
+  locale: Locale;
+  entry: PostEntry;
+  meta: PostMeta;
+}
+
+const { locale, entry, meta } = Astro.props;
+const { Content } = await render(entry);
+const messages = getMessages(locale);
+const { blog } = messages;
+---
+
+<BaseLayout
+  locale={locale}
+  routePath={`/blog/${meta.slug}`}
+  title={`${meta.title} — Felipe Vasconcelos`}
+  description={meta.summary}
+  type="article"
+  publishedTime={`${meta.date}T00:00:00Z`}
+  tags={meta.tags}
+>
+  <a href={localizedPath(locale, '/blog')} class="text-text-muted hover:text-accent text-sm transition-colors duration-200">
+    {blog.backToPosts}
+  </a>
+
+  <article class="mt-8" lang="en">
+    <header>
+      <div class="text-text-muted flex flex-wrap items-center gap-x-2 text-sm">
+        <time datetime={meta.date}>{formatPostDate(meta.date)}</time>
+        <span aria-hidden="true" class="bg-accent/50 h-1 w-1 rounded-full" />
+        <span>{blog.readingTime.replace('{minutes}', String(meta.readingTimeMinutes))}</span>
+        {meta.draft && <span class="border-vermillion text-vermillion rounded-control border px-2 py-0.5 text-xs">{blog.draft}</span>}
+      </div>
+      <h1 class="mt-2 text-3xl leading-[1.15] font-bold tracking-tight sm:text-4xl md:text-5xl">{meta.title}</h1>
+      <div class="from-accent via-vermillion mt-6 h-0.5 w-24 bg-linear-to-r to-transparent"></div>
+      {
+        meta.tags.length > 0 && (
+          <div class="mt-6 flex flex-wrap gap-2">
+            {meta.tags.map((tag) => (
+              <TagLink locale={locale} tag={tag} />
+            ))}
+          </div>
+        )
+      }
+    </header>
+    <div class="markdown mt-6">
+      <Content />
+    </div>
+  </article>
+
+  <div id="post-view-tracker" hidden data-slug={meta.slug} data-reading-time={String(meta.readingTimeMinutes)}></div>
+  <script>
+    import { trackPostView } from '@/shared/lib/telemetry';
+
+    const tracker = document.getElementById('post-view-tracker');
+    if (tracker) {
+      trackPostView(tracker.dataset.slug ?? '', Number(tracker.dataset.readingTime ?? 0));
+    }
+  </script>
+</BaseLayout>

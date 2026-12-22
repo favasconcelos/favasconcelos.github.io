@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { parsePost, slugFromPath } from '@/modules/blog/lib/parse-post';
+import { parsePost, readingTimeMinutes, slugFromPath } from '@/modules/blog/lib/parse-post';
 
 const withFrontmatter = (body: string, frontmatter: string) => `---\n${frontmatter}\n---\n${body}`;
 
@@ -36,6 +36,11 @@ describe('parsePost', () => {
 
     expect(post.tags).toEqual([]);
     expect(post.draft).toBe(false);
+  });
+
+  it('rounds reading time directly from a markdown body', () => {
+    expect(readingTimeMinutes('word '.repeat(400))).toBe(2);
+    expect(readingTimeMinutes('Short.')).toBe(1);
   });
 
   it('rounds the reading time from the body', () => {

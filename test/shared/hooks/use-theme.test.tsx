@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import type { JSX } from 'react';
+import { renderToString } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useTheme } from '@/shared/hooks/use-theme';
@@ -34,6 +35,15 @@ beforeEach(() => {
 });
 
 describe('useTheme', () => {
+  it('uses the deterministic light server snapshot during SSR even when storage is dark', () => {
+    localStorage.setItem('theme', 'dark');
+
+    const html = renderToString(<ThemeProbe />);
+
+    expect(html).toContain('light');
+    expect(html).not.toContain('dark');
+  });
+
   it('uses the stored theme and updates the theme-color meta', () => {
     localStorage.setItem('theme', 'dark');
     const meta = document.createElement('meta');

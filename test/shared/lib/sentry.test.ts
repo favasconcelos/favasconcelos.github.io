@@ -6,11 +6,8 @@ import { initSentry } from '@/shared/lib/sentry';
 
 vi.mock('@sentry/react', () => ({
   init: vi.fn(),
+  browserTracingIntegration: vi.fn(() => ({ name: 'tracing' })),
   browserProfilingIntegration: vi.fn(() => ({ name: 'profiling' })),
-}));
-
-vi.mock('@sentry/react/react-router', () => ({
-  reactRouterBrowserTracingIntegration: vi.fn(() => ({ name: 'routing' })),
 }));
 
 vi.mock('@/shared/config/env', () => ({
@@ -34,7 +31,7 @@ describe('initSentry', () => {
     expect(Sentry.init).not.toHaveBeenCalled();
   });
 
-  it('initializes Sentry with production sampling when a DSN is set', () => {
+  it('initializes Sentry with browser tracing and profiling when a DSN is set', () => {
     mockedDsn.mockReturnValue('https://public@sentry.example/1');
     mockedIsDev.mockReturnValue(false);
 
@@ -43,7 +40,7 @@ describe('initSentry', () => {
     expect(Sentry.init).toHaveBeenCalledWith({
       dsn: 'https://public@sentry.example/1',
       environment: 'production',
-      integrations: [{ name: 'routing' }, { name: 'profiling' }],
+      integrations: [{ name: 'tracing' }, { name: 'profiling' }],
       tracesSampleRate: 0.1,
       profileSessionSampleRate: 1,
       profileLifecycle: 'trace',

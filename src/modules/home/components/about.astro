@@ -1,0 +1,20 @@
+---
+import Section from '@/modules/home/components/section.astro';
+import type { Translation } from '@/shared/i18n/types';
+import { cn } from '@/shared/utils/cn';
+
+interface Props {
+  messages: Translation;
+}
+
+const { messages } = Astro.props;
+const { about } = messages;
+---
+
+<Section title={about.title} containIntrinsicSize="0 500px">
+  {
+    about.paragraphs.map((paragraph, index) => (
+      <p class={cn('reveal text-text-muted text-base leading-relaxed sm:text-lg', index === 0 ? 'mt-6' : 'mt-4')}>{paragraph}</p>
+    ))
+  }
+</Section>

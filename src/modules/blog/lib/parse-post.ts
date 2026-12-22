@@ -1,18 +1,20 @@
+import { z } from 'astro/zod';
 import { parse } from 'yaml';
-import { z } from 'zod';
 
 import { splitFrontmatter } from './frontmatter.ts';
 
 const WORDS_PER_MINUTE = 200;
 const DATE_PREFIX = /^\d{4}-\d{2}-\d{2}-/;
 
-const frontmatterSchema = z.object({
+export const postFrontmatterSchema = z.object({
   title: z.string().min(1),
   date: z.coerce.date(),
   summary: z.string().min(1),
   tags: z.array(z.string().min(1)).default([]),
   draft: z.boolean().default(false),
 });
+
+export type PostFrontmatter = z.infer<typeof postFrontmatterSchema>;
 
 export type PostMeta = {
   slug: string;
@@ -23,7 +25,7 @@ export type PostMeta = {
   tags: string[];
   draft: boolean;
   readingTimeMinutes: number;
-  /** Markdown file name, used to resolve the lazily loaded body. */
+  /** Source markdown filename. */
   filename: string;
 };
 
@@ -40,6 +42,12 @@ export function slugFromPath(path: string): string {
   return filename.replace(/\.md$/, '').replace(DATE_PREFIX, '');
 }
 
+/** Estimates reading time in whole minutes from a markdown body, with a floor of one minute. */
+export function readingTimeMinutes(body: string): number {
+  const words = body.trim().split(/\s+/).length;
+  return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
+}
+
 /**
  * Parses a markdown file with YAML frontmatter into a validated `Post`.
  * Throws with the offending path when the frontmatter is invalid.
@@ -48,7 +56,7 @@ export function parsePost(path: string, raw: string): Post {
   const parts = splitFrontmatter(raw);
   if (!parts) throw new Error(`Missing frontmatter in ${path}`);
 
-  const parsed = frontmatterSchema.safeParse(parse(parts.frontmatter));
+  const parsed = postFrontmatterSchema.safeParse(parse(parts.frontmatter));
 
   if (!parsed.success) {
     throw new Error(`Invalid frontmatter in ${path}: ${z.prettifyError(parsed.error)}`);
@@ -56,7 +64,6 @@ export function parsePost(path: string, raw: string): Post {
 
   const { title, date, summary, tags, draft } = parsed.data;
   const body = parts.body;
-  const words = body.trim().split(/\s+/).length;
   const filename = path.split('/').pop() ?? path;
 
   return {
@@ -67,7 +74,7 @@ export function parsePost(path: string, raw: string): Post {
     tags,
     draft,
     body,
-    readingTimeMinutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)),
+    readingTimeMinutes: readingTimeMinutes(body),
     filename,
   };
 }

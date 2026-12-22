@@ -1,0 +1,84 @@
+---
+import TagLink from '@/modules/blog/components/tag-link.astro';
+import { formatPostDate } from '@/modules/blog/lib/format-post-date';
+import { getPostsWithEntries } from '@/modules/blog/lib/posts';
+import { collectTags } from '@/modules/blog/lib/post-collection';
+import BaseLayout from '@/shared/layout/base-layout.astro';
+import { getMessages } from '@/shared/i18n/messages';
+import { localizedPath, segmentForLocale } from '@/shared/i18n/paths';
+import { SUPPORTED_LOCALES, type Locale } from '@/shared/i18n/types';
+
+export function getStaticPaths() {
+  return SUPPORTED_LOCALES.map((locale) => ({ params: { locale: segmentForLocale(locale) }, props: { locale } }));
+}
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const messages = getMessages(locale);
+const { blog } = messages;
+const posts = await getPostsWithEntries();
+const tags = collectTags(posts.map(({ meta }) => meta));
+const blogHref = localizedPath(locale, '/blog');
+---
+
+<BaseLayout locale={locale} routePath="/blog" title={`${blog.title} — Felipe Vasconcelos`} description={blog.description}>
+  <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{blog.title}</h1>
+  <div class="from-accent via-vermillion mt-6 h-0.5 w-24 bg-linear-to-r to-transparent"></div>
+  <p class="text-text-muted mt-6 text-base sm:text-lg">{blog.description}</p>
+  <p class="text-text-muted mt-1 text-sm italic">{blog.languageNote}</p>
+
+  {
+    tags.length > 0 && (
+      <nav aria-label={blog.tagsLabel} class="mt-8 flex flex-wrap items-center gap-2">
+        {tags.map((tag) => (
+          <TagLink locale={locale} tag={tag} />
+        ))}
+        <a href={blogHref} data-clear-filter hidden class="text-text-muted hover:text-accent ml-2 text-xs underline underline-offset-4">
+          {blog.clearFilter}
+        </a>
+      </nav>
+    )
+  }
+
+  <p data-empty-state hidden={posts.length > 0} class="text-text-muted mt-12">
+    {blog.empty}
+  </p>
+
+  <ul class="mt-12 space-y-10">
+    {
+      posts.map(({ meta }) => (
+        <li data-post-item data-tags={JSON.stringify(meta.tags)}>
+          <article>
+            <div class="text-text-muted flex flex-wrap items-center gap-x-2 text-sm">
+              <time datetime={meta.date}>{formatPostDate(meta.date)}</time>
+              <span aria-hidden="true" class="bg-accent/50 h-1 w-1 rounded-full" />
+              <span>{blog.readingTime.replace('{minutes}', String(meta.readingTimeMinutes))}</span>
+              {meta.draft && <span class="border-vermillion text-vermillion rounded-control border px-2 py-0.5 text-xs">{blog.draft}</span>}
+            </div>
+            <h2 class="mt-1 text-xl font-semibold tracking-tight sm:text-2xl">
+              <a href={localizedPath(locale, `/blog/${meta.slug}`)} class="hover:text-accent transition-colors duration-200">
+                {meta.title}
+              </a>
+            </h2>
+            <p class="text-text-muted mt-2 leading-relaxed">{meta.summary}</p>
+            {meta.tags.length > 0 && (
+              <div class="mt-3 flex flex-wrap gap-2">
+                {meta.tags.map((tag) => (
+                  <TagLink locale={locale} tag={tag} />
+                ))}
+              </div>
+            )}
+          </article>
+        </li>
+      ))
+    }
+  </ul>
+
+  <script>
+    import { initTagFilter } from '@/modules/blog/lib/tag-filter';
+    initTagFilter();
+  </script>
+</BaseLayout>

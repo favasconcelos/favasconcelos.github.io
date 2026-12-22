@@ -1,0 +1,27 @@
+---
+import { SITE_URL } from '@/shared/config/site';
+
+interface Props {
+  to: string;
+  title?: string;
+}
+
+const { to, title = 'Redirecting…' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${to}`} />
+    <link rel="canonical" href={`${SITE_URL}${to}`} />
+    <title>{title}</title>
+    <script is:inline define:vars={{ to }}>
+      window.location.replace(to + window.location.search + window.location.hash);
+    </script>
+  </head>
+  <body>
+    <p>Redirecting to <a href={to}>{to}</a>…</p>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+---
+import { localizedPath } from '@/shared/i18n/paths';
+import type { Locale } from '@/shared/i18n/types';
+import { cn } from '@/shared/utils/cn';
+
+interface Props {
+  locale: Locale;
+  tag: string;
+  active?: boolean;
+  className?: string;
+}
+
+const { locale, tag, active = false, className } = Astro.props;
+const href = `${localizedPath(locale, '/blog')}?tag=${encodeURIComponent(tag)}`;
+---
+
+<a
+  href={href}
+  data-tag-link
+  data-tag={tag}
+  aria-current={active ? 'true' : undefined}
+  class={cn(
+    'rounded-control border px-2.5 py-0.5 text-xs transition duration-200 active:scale-[0.97] active:duration-100 motion-reduce:active:scale-100',
+    active ? 'border-accent bg-accent/15 text-accent' : 'border-border text-text-muted hover:border-accent hover:text-accent',
+    className,
+  )}
+>
+  {tag}
+</a>

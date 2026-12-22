@@ -1,0 +1,19 @@
+---
+import BaseLayout from '@/shared/layout/base-layout.astro';
+import { getMessages } from '@/shared/i18n/messages';
+
+const messages = getMessages('en');
+const { blog } = messages;
+---
+
+<BaseLayout locale="en" routePath="/404" title={`${blog.notFoundTitle} — Felipe Vasconcelos`} description={blog.notFoundText} noindex>
+  <h1 class="text-3xl font-bold tracking-tight">{blog.notFoundTitle}</h1>
+  <p class="text-text-muted mt-4">{blog.notFoundText}</p>
+  <a href="/en" class="text-accent decoration-accent/40 hover:decoration-accent mt-8 inline-block text-sm underline underline-offset-4">
+    {blog.backHome}
+  </a>
+  <script>
+    import { trackNotFound } from '@/shared/lib/telemetry';
+    trackNotFound(window.location.pathname);
+  </script>
+</BaseLayout>

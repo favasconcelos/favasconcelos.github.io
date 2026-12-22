@@ -1,0 +1,48 @@
+---
+import Section from '@/modules/home/components/section.astro';
+import { Icon } from '@/shared/components/icon';
+import { IconType } from '@/shared/components/icons/icon-type';
+import type { Translation } from '@/shared/i18n/types';
+
+const LINK_CONFIG = [
+  { href: 'https://www.linkedin.com/in/felipevasconcelos', type: IconType.LINKEDIN, key: 'linkedIn' as const, external: true },
+  { href: 'https://github.com/favasconcelos', type: IconType.GITHUB, key: 'gitHub' as const, external: true },
+  { href: 'mailto:f@avasconcelos.com', type: IconType.EMAIL, key: 'email' as const, external: false },
+  { href: 'https://drive.google.com/file/d/1u4MOtXESS_GmHKQyBbY5wTmtfn_D4Moh/view?usp=sharing', type: IconType.RESUME, key: 'resume' as const, external: true },
+];
+
+interface Props {
+  messages: Translation;
+}
+
+const { messages } = Astro.props;
+const { contact } = messages;
+---
+
+<div class="border-border border-t">
+  <Section title={contact.title} className="py-16">
+    <p class="reveal text-text-muted mt-4 text-sm">
+      <a
+        href="mailto:f@avasconcelos.com"
+        class="text-text hover:text-accent decoration-border hover:decoration-accent underline underline-offset-4 transition-colors duration-200"
+      >
+        f@avasconcelos.com
+      </a>
+    </p>
+    <div class="reveal mt-8 flex flex-wrap gap-4">
+      {
+        LINK_CONFIG.map((link) => (
+          <a
+            href={link.href}
+            {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            class="text-text-muted hover:text-accent flex items-center gap-2 text-sm transition-colors duration-200"
+          >
+            <Icon type={link.type} size={20} />
+            <span>{contact.links[link.key]}</span>
+            {link.external ? <span class="sr-only"> {contact.externalHint}</span> : null}
+          </a>
+        ))
+      }
+    </div>
+  </Section>
+</div>

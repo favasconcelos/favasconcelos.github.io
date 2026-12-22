@@ -1,0 +1,13 @@
+---
+import RedirectPage from '@/shared/layout/redirect-page.astro';
+import { getPosts } from '@/modules/blog/lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.slug } }));
+}
+
+const { slug } = Astro.params;
+---
+
+<RedirectPage to={`/en/blog/${slug}`} title="Blog — Felipe Vasconcelos" />

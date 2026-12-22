@@ -13,7 +13,7 @@ function Boom(): JSX.Element {
 }
 
 describe('AppErrorBoundary', () => {
-  it('renders the translated fallback and reports the error with its component stack', async () => {
+  it('renders the translated island fallback and reports the error with its component stack', async () => {
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
 
     renderWithProviders(
@@ -22,8 +22,9 @@ describe('AppErrorBoundary', () => {
       </AppErrorBoundary>,
     );
 
-    expect(await screen.findByRole('heading', { name: 'Something went wrong' })).toBeInTheDocument();
+    expect(await screen.findByRole('alert')).toHaveTextContent('Something went wrong');
     expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/en');
     expect(consoleError).toHaveBeenCalled();
 
     const [error, context] = vi.mocked(captureException).mock.calls[0] ?? [];

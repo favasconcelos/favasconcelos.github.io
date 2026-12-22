@@ -45,9 +45,10 @@ beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(TEST_TIME);
   window.localStorage.clear();
-  window.localStorage.setItem('preferred-language', 'en');
+  window.history.replaceState(null, '', '/');
   document.documentElement.lang = 'en';
   document.documentElement.removeAttribute('data-theme');
+  document.documentElement.classList.remove('has-js');
 });
 
 afterEach(() => {

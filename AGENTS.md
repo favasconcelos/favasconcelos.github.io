@@ -21,6 +21,8 @@ Repo-specific values and conventions that extend `CODE_STANDARDS.md`.
   are intentional: pill controls, rounded cards.
 - Shared primitives live in `src/shared/components/` (`button`, `icon-button`,
   `loader`, `icon`). Feature views compose them instead of repeating classes.
-- `vite.config.ts`, `vitest.config.ts`, and `vite-plugins/` use relative imports:
-  Vite bundles the config before the `@` alias exists, so the alias cannot be
-  used there.
+- Public pages are static Astro routes under `src/pages/`; `src/pages/[locale]`
+  renders the public `en`/`pt`/`es` routes (`br` maps to `/pt`).
+- `astro.config.ts`, `vitest.config.ts`, `playwright.config.ts` and
+  `src/content.config.ts` use relative imports: config files load before the `@`
+  alias exists, so the alias cannot be used there.

@@ -1,0 +1,32 @@
+---
+import { cn } from '@/shared/utils/cn';
+
+interface Props {
+  title: string;
+  className?: string;
+  containIntrinsicSize?: string;
+  as?: 'section' | 'div';
+}
+
+const { title, className, containIntrinsicSize, as = 'section' } = Astro.props;
+const style = containIntrinsicSize ? `content-visibility: auto; contain-intrinsic-size: ${containIntrinsicSize};` : undefined;
+const classes = cn('mx-auto max-w-3xl px-6 py-16', className);
+---
+
+{
+  as === 'div' ? (
+    <div class={classes} style={style}>
+      <div class="reveal">
+        <h2 class="text-accent text-xs font-semibold tracking-[0.2em] uppercase">{title}</h2>
+      </div>
+      <slot />
+    </div>
+  ) : (
+    <section class={classes} style={style}>
+      <div class="reveal">
+        <h2 class="text-accent text-xs font-semibold tracking-[0.2em] uppercase">{title}</h2>
+      </div>
+      <slot />
+    </section>
+  )
+}

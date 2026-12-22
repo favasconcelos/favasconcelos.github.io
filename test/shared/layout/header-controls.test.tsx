@@ -1,41 +1,35 @@
 import { renderWithProviders } from '@test/render';
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { HeaderControls } from '@/shared/layout/header-controls';
 
 describe('HeaderControls', () => {
-  it('renders one tokenized control per action', async () => {
-    renderWithProviders(<HeaderControls />, { route: '/' });
+  it('renders localized navigation, theme toggle and language links', async () => {
+    renderWithProviders(<HeaderControls locale="en" pathname="/en" />);
 
     const blogLink = await screen.findByRole('link', { name: 'Blog' });
     const themeToggle = await screen.findByRole('button', { name: 'Switch to dark theme' });
+    const languages = screen.getByRole('group', { name: 'Select language' });
 
+    expect(blogLink).toHaveAttribute('href', '/en/blog');
     expect(blogLink).toHaveClass('h-control-md', 'rounded-control');
     expect(themeToggle).toHaveClass('h-control-md', 'w-control-md');
-    expect(await screen.findByRole('group', { name: 'Select language' })).toBeInTheDocument();
+    expect(within(languages).getByRole('link', { name: 'EN — English' })).toHaveAttribute('href', '/en');
+    expect(within(languages).getByRole('link', { name: 'PT — Portuguese (Brazil)' })).toHaveAttribute('href', '/pt');
   });
 
-  it('switches the document language when a locale is chosen', async () => {
-    renderWithProviders(<HeaderControls />, { route: '/' });
+  it('localizes the controls and preserves the current route', async () => {
+    renderWithProviders(<HeaderControls locale="br" pathname="/pt/blog" />);
 
-    fireEvent.click(await screen.findByRole('button', { name: /Portuguese \(Brazil\)/ }));
+    expect(await screen.findByRole('link', { name: 'Início' })).toHaveAttribute('href', '/pt');
+    expect(await screen.findByRole('button', { name: 'Mudar para tema escuro' })).toBeInTheDocument();
 
-    await waitFor(() => expect(document.documentElement.lang).toBe('pt-BR'));
-  });
-
-  it('slides the language indicator to the selected segment', async () => {
-    renderWithProviders(<HeaderControls />, { route: '/' });
-
-    const group = await screen.findByRole('group', { name: 'Select language' });
+    const group = await screen.findByRole('group', { name: 'Selecionar idioma' });
     const indicator = group.querySelector<HTMLElement>('[aria-hidden="true"]');
 
-    expect(indicator?.style.transform).toBe('translateX(0%)');
-
-    fireEvent.click(screen.getByRole('button', { name: /Portuguese \(Brazil\)/ }));
     expect(indicator?.style.transform).toBe('translateX(100%)');
-
-    fireEvent.click(screen.getByRole('button', { name: /Spanish/ }));
-    expect(indicator?.style.transform).toBe('translateX(200%)');
+    expect(within(group).getByRole('link', { name: 'EN — Inglês' })).toHaveAttribute('href', '/en/blog');
+    expect(within(group).getByRole('link', { name: 'ES — Espanhol' })).toHaveAttribute('href', '/es/blog');
   });
 });
