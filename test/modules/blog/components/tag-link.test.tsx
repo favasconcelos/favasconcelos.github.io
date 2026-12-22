@@ -25,8 +25,8 @@ describe('TagLink', () => {
   });
 
   it('uses the active locale in the filter URL', async () => {
-    renderWithProviders(<TagLink tag="tooling" />, { route: '/pt/blog' });
+    renderWithProviders(<TagLink tag="tooling" />, { route: '/br/blog' });
 
-    expect(await screen.findByRole('link', { name: 'tooling' })).toHaveAttribute('href', '/pt/blog?tag=tooling');
+    expect(await screen.findByRole('link', { name: 'tooling' })).toHaveAttribute('href', '/br/blog?tag=tooling');
   });
 });

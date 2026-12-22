@@ -20,12 +20,12 @@ export function Contact(): JSX.Element {
   return (
     <div className="border-border border-t">
       <Section title={contact.title} className="py-16">
-        <p className="reveal text-text-muted mt-4 text-sm">
+        <p className="text-text-muted mt-4 text-sm">
           <a href="mailto:f@avasconcelos.com" className="text-text hover:text-accent decoration-border hover:decoration-accent underline underline-offset-4 transition-colors duration-200">
             f@avasconcelos.com
           </a>
         </p>
-        <div className="reveal mt-8 flex flex-wrap gap-4">
+        <div className="mt-8 flex flex-wrap gap-4">
           {LINK_CONFIG.map((link) => {
             const label = contact.links[link.key];
             return (

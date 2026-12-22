@@ -1,8 +1,8 @@
 import type { AnyRouteMatch } from '@tanstack/react-router';
 
-import { PUBLIC_LOCALES, localizedPath } from '@/shared/i18n/locale-routes';
+import { localizedPath } from '@/shared/i18n/locale-routes';
 import { getMessages } from '@/shared/i18n/messages';
-import { HTML_LANG, type Locale } from '@/shared/i18n/types';
+import { HTML_LANG, SUPPORTED_LOCALES, type Locale } from '@/shared/i18n/types';
 
 export const SITE_URL = 'https://avasconcelos.com';
 export const SITE_NAME = 'Felipe Vasconcelos';
@@ -60,8 +60,7 @@ export function buildPageHead({ locale, path, title, description, type = 'websit
   const links: HeadLink[] = [];
   if (!noindex) {
     links.push({ rel: 'canonical', href: url });
-    for (const publicLocale of PUBLIC_LOCALES) {
-      const alternateLocale: Locale = publicLocale === 'pt' ? 'br' : publicLocale;
+    for (const alternateLocale of SUPPORTED_LOCALES) {
       links.push({
         rel: 'alternate',
         hrefLang: HTML_LANG[alternateLocale],

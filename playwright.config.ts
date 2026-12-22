@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const PORT = Number(process.env.PLAYWRIGHT_PORT ?? 4173);
+const PORT = 4173;
 const previewCommand = `npm run preview -- --port ${PORT}`;
 
 export default defineConfig({

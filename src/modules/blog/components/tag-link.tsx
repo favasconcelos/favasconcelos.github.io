@@ -2,7 +2,6 @@ import { Link } from '@tanstack/react-router';
 import type { JSX } from 'react';
 
 import { useLocale } from '@/shared/hooks/use-locale';
-import { publicSegmentFromLocale } from '@/shared/i18n/locale-routes';
 import { cn } from '@/shared/utils/cn';
 
 type TagLinkProps = {
@@ -18,7 +17,7 @@ export function TagLink({ tag, active = false, className }: TagLinkProps): JSX.E
   return (
     <Link
       to="/$locale/blog"
-      params={{ locale: publicSegmentFromLocale(locale) }}
+      params={{ locale }}
       search={{ tag }}
       aria-current={active ? 'true' : undefined}
       className={cn(

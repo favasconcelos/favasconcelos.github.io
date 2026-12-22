@@ -4,7 +4,7 @@ import { BlogPostPage } from '@/modules/blog/blog-post-page';
 import { BlogIndexLoading } from '@/modules/blog/components/blog-index-loading';
 import { postQueries } from '@/modules/blog/lib/post-queries';
 import { getPost } from '@/modules/blog/lib/posts';
-import { localeFromPublicSegment } from '@/shared/i18n/locale-routes';
+import { localeFromSegment } from '@/shared/i18n/locale-routes';
 import { SITE_NAME, buildPageHead } from '@/shared/seo/page-head';
 
 export const Route = createFileRoute('/$locale/blog/$slug')({
@@ -15,7 +15,7 @@ export const Route = createFileRoute('/$locale/blog/$slug')({
     return { post, body };
   },
   head: ({ params, loaderData }) => {
-    const locale = localeFromPublicSegment(params.locale) ?? 'en';
+    const locale = localeFromSegment(params.locale) ?? 'en';
     if (!loaderData) return buildPageHead({ locale, path: `/blog/${params.slug}` });
     const { post } = loaderData;
     return buildPageHead({

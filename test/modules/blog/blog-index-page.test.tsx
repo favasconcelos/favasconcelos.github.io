@@ -38,10 +38,10 @@ describe('BlogIndexPage', () => {
   });
 
   it('uses the active locale for surrounding UI and links', async () => {
-    renderWithProviders(<BlogIndexPage posts={getPosts()} tags={getTags()} />, { route: '/pt/blog' });
+    renderWithProviders(<BlogIndexPage posts={getPosts()} tags={getTags()} />, { route: '/br/blog' });
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Blog' })).toBeInTheDocument();
     expect(screen.getByText('Os posts são escritos em inglês.')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Hello, world ;)' })).toHaveAttribute('href', '/pt/blog/hello-world');
+    expect(screen.getByRole('link', { name: 'Hello, world ;)' })).toHaveAttribute('href', '/br/blog/hello-world');
   });
 });

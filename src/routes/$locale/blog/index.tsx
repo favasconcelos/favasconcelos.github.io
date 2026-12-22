@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router';
 
 import { BlogIndexPage } from '@/modules/blog/blog-index-page';
 import { getPosts, getTags } from '@/modules/blog/lib/posts';
-import { localeFromPublicSegment } from '@/shared/i18n/locale-routes';
+import { localeFromSegment } from '@/shared/i18n/locale-routes';
 import { getMessages } from '@/shared/i18n/messages';
 import { SITE_NAME, buildPageHead } from '@/shared/seo/page-head';
 
@@ -17,7 +17,7 @@ export const Route = createFileRoute('/$locale/blog/')({
     return tag ? { tag } : {};
   },
   head: ({ params }) => {
-    const locale = localeFromPublicSegment(params.locale) ?? 'en';
+    const locale = localeFromSegment(params.locale) ?? 'en';
     const { blog } = getMessages(locale);
     return buildPageHead({
       locale,

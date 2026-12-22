@@ -4,12 +4,11 @@ import { join, resolve } from 'node:path';
 import type { Plugin } from 'vite';
 
 import { parsePost, type Post } from '../src/modules/blog/lib/parse-post.ts';
-import { PUBLIC_LOCALE_SEGMENTS } from './prerender-routes.ts';
+import { HTML_LANG, SUPPORTED_LOCALES, type Locale } from '../src/shared/i18n/types.ts';
 
 const SITE_URL = 'https://avasconcelos.com';
 const SITE_TITLE = 'Felipe Vasconcelos — Blog';
 const SITE_DESCRIPTION = 'Work in progress, weekly findings, packages and ideas worth sharing.';
-const HREFLANG: Record<(typeof PUBLIC_LOCALE_SEGMENTS)[number], string> = { en: 'en', pt: 'pt-BR', es: 'es' };
 
 const escapeXml = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');
 
@@ -62,7 +61,7 @@ type SitemapEntry = {
   lastmod?: string;
 };
 
-function localizedUrl(locale: (typeof PUBLIC_LOCALE_SEGMENTS)[number], path: string): string {
+function localizedUrl(locale: Locale, path: string): string {
   return `${SITE_URL}/${locale}${path}`;
 }
 
@@ -73,9 +72,9 @@ export function buildSitemap(posts: Post[]): string {
 
   const urls = entries
     .flatMap(({ path, lastmod }) =>
-      PUBLIC_LOCALE_SEGMENTS.map((locale) => {
+      SUPPORTED_LOCALES.map((locale) => {
         const alternates = [
-          ...PUBLIC_LOCALE_SEGMENTS.map((alternate) => `    <xhtml:link rel="alternate" hreflang="${HREFLANG[alternate]}" href="${localizedUrl(alternate, path)}" />`),
+          ...SUPPORTED_LOCALES.map((alternate) => `    <xhtml:link rel="alternate" hreflang="${HTML_LANG[alternate]}" href="${localizedUrl(alternate, path)}" />`),
           `    <xhtml:link rel="alternate" hreflang="x-default" href="${localizedUrl('en', path)}" />`,
         ].join('\n');
 

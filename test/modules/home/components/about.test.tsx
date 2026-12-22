@@ -12,7 +12,6 @@ describe('About', () => {
 
     const paragraph = screen.getByText(/Senior Software Engineer with 15\+ years building full-stack products/);
 
-    expect(paragraph).toHaveClass('reveal');
     expect(paragraph.tagName).toBe('P');
   });
 });

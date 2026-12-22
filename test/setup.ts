@@ -4,22 +4,6 @@ import { afterEach, beforeEach, vi } from 'vitest';
 
 const TEST_TIME = new Date('2026-12-13T00:00:00.000Z');
 
-class IntersectionObserverStub {
-  readonly root = null;
-  readonly rootMargin = '';
-  readonly thresholds: readonly number[] = [];
-  readonly observe = vi.fn();
-  readonly unobserve = vi.fn();
-  readonly disconnect = vi.fn();
-  readonly takeRecords = vi.fn(() => []);
-}
-
-Object.defineProperty(window, 'IntersectionObserver', {
-  writable: true,
-  configurable: true,
-  value: IntersectionObserverStub,
-});
-
 Object.defineProperty(window, 'scrollTo', {
   writable: true,
   configurable: true,

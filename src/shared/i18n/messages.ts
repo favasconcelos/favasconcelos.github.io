@@ -9,8 +9,3 @@ const messagesByLocale: Record<Locale, Translation> = { en, br, es };
 export function getMessages(locale: Locale): Translation {
   return messagesByLocale[locale];
 }
-
-/** Resolves locale messages; kept async for callers that prefer a promise. */
-export async function preloadLocale(locale: Locale): Promise<Translation> {
-  return getMessages(locale);
-}

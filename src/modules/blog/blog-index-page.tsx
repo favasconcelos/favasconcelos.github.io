@@ -5,7 +5,6 @@ import { TagLink } from '@/modules/blog/components/tag-link';
 import { formatPostDate } from '@/modules/blog/lib/format-post-date';
 import type { PostMeta } from '@/modules/blog/lib/parse-post';
 import { useLocale } from '@/shared/hooks/use-locale';
-import { publicSegmentFromLocale } from '@/shared/i18n/locale-routes';
 import { PageShell } from '@/shared/layout/page-shell';
 
 type BlogIndexPageProps = {
@@ -18,7 +17,6 @@ type BlogIndexPageProps = {
 export function BlogIndexPage({ posts, tags, activeTag }: BlogIndexPageProps): JSX.Element {
   const { locale, messages } = useLocale();
   const { blog } = messages;
-  const segment = publicSegmentFromLocale(locale);
 
   return (
     <PageShell>
@@ -33,7 +31,7 @@ export function BlogIndexPage({ posts, tags, activeTag }: BlogIndexPageProps): J
             <TagLink key={tag} tag={tag} active={tag === activeTag} />
           ))}
           {activeTag && (
-            <Link to="/$locale/blog" params={{ locale: segment }} search={{}} className="text-text-muted hover:text-accent ml-2 text-xs underline underline-offset-4">
+            <Link to="/$locale/blog" params={{ locale }} search={{}} className="text-text-muted hover:text-accent ml-2 text-xs underline underline-offset-4">
               {blog.clearFilter}
             </Link>
           )}
@@ -54,7 +52,7 @@ export function BlogIndexPage({ posts, tags, activeTag }: BlogIndexPageProps): J
                   {post.draft && <span className="border-vermillion text-vermillion rounded-control border px-2 py-0.5 text-xs">{blog.draft}</span>}
                 </div>
                 <h2 className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl">
-                  <Link to="/$locale/blog/$slug" params={{ locale: segment, slug: post.slug }} className="hover:text-accent transition-colors duration-200">
+                  <Link to="/$locale/blog/$slug" params={{ locale, slug: post.slug }} className="hover:text-accent transition-colors duration-200">
                     {post.title}
                   </Link>
                 </h2>

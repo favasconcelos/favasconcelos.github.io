@@ -2,7 +2,6 @@ import type { JSX } from 'react';
 
 import { Section } from '@/modules/home/components/section';
 import { useLocale } from '@/shared/hooks/use-locale';
-import { cn } from '@/shared/utils/cn';
 
 /** Experience section: roles, periods and highlight bullets. */
 export function Experience(): JSX.Element {
@@ -12,8 +11,8 @@ export function Experience(): JSX.Element {
   return (
     <Section title={experience.title} containIntrinsicSize="0 800px">
       <div className="mt-8 space-y-12">
-        {experience.roles.map((role, i) => (
-          <article key={role.company} className={cn(i % 2 === 0 ? 'reveal-left' : 'reveal-right')}>
+        {experience.roles.map((role) => (
+          <article key={role.company}>
             <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
               <h3 className="text-text text-lg font-semibold">{role.company}</h3>
               <span className="text-text-muted text-sm whitespace-nowrap italic">{role.period}</span>

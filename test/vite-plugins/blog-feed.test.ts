@@ -96,12 +96,12 @@ describe('buildSitemap', () => {
 
     expect(sitemap).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"');
     expect(sitemap).toContain('<loc>https://avasconcelos.com/en</loc>');
-    expect(sitemap).toContain('<loc>https://avasconcelos.com/pt</loc>');
+    expect(sitemap).toContain('<loc>https://avasconcelos.com/br</loc>');
     expect(sitemap).toContain('<loc>https://avasconcelos.com/es</loc>');
     expect(sitemap).toContain('<loc>https://avasconcelos.com/en/blog</loc>\n    <lastmod>2026-02-01</lastmod>');
-    expect(sitemap).toContain('<loc>https://avasconcelos.com/pt/blog/foo</loc>');
+    expect(sitemap).toContain('<loc>https://avasconcelos.com/br/blog/foo</loc>');
     expect(sitemap).toContain('<loc>https://avasconcelos.com/es/blog/bar</loc>');
-    expect(sitemap).toContain('<xhtml:link rel="alternate" hreflang="pt-BR" href="https://avasconcelos.com/pt/blog/foo" />');
+    expect(sitemap).toContain('<xhtml:link rel="alternate" hreflang="pt-BR" href="https://avasconcelos.com/br/blog/foo" />');
     expect(sitemap).toContain('<xhtml:link rel="alternate" hreflang="x-default" href="https://avasconcelos.com/en/blog/foo" />');
     expect(sitemap).not.toContain('undefined');
     expect(sitemap).not.toContain('https://avasconcelos.com/blog');

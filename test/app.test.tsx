@@ -33,14 +33,14 @@ describe('app routes', () => {
   });
 
   it('loads post metadata and body through the localized post route loader', async () => {
-    const { router } = createAppRouter('/pt/blog/hello-world');
+    const { router } = createAppRouter('/br/blog/hello-world');
 
     await router.load();
 
     const match = router.state.matches.at(-1);
     const loaderData = match?.loaderData as { post?: { slug: string }; body?: string } | undefined;
 
-    expect(match?.params).toMatchObject({ locale: 'pt', slug: 'hello-world' });
+    expect(match?.params).toMatchObject({ locale: 'br', slug: 'hello-world' });
     expect(loaderData?.post?.slug).toBe('hello-world');
     expect(loaderData?.body).toContain('Why a blog');
   });

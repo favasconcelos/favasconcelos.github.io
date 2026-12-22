@@ -7,8 +7,7 @@ import { initSentry } from '@/shared/lib/sentry';
 
 import { routeTree } from './routeTree.gen';
 
-/** Creates a router with a fresh query client; Start calls this once per request. */
-export function getRouter() {
+function buildRouter() {
   const queryClient = createQueryClient();
   const router = createRouter({
     routeTree,
@@ -26,8 +25,15 @@ export function getRouter() {
   return router;
 }
 
+type AppRouter = ReturnType<typeof buildRouter>;
+
+/** Creates a router with a fresh query client; Start calls this once per request. */
+export function getRouter(): AppRouter {
+  return buildRouter();
+}
+
 declare module '@tanstack/react-router' {
   interface Register {
-    router: ReturnType<typeof getRouter>;
+    router: AppRouter;
   }
 }

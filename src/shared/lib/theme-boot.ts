@@ -7,7 +7,12 @@ export type Theme = 'light' | 'dark';
 /** Matches the theme colors in the pre-paint script and token stylesheet. */
 export const THEME_COLORS: Record<Theme, string> = { light: '#f8f7f2', dark: '#0f1117' };
 
-/** Runs before body paint so the persisted/system theme never flashes. */
+/**
+ * Runs before body paint so the persisted/system theme never flashes.
+ * Static prerendered pages cannot read localStorage during rendering, so this
+ * tiny script is emitted once by the root route's `ScriptOnce`; reading a
+ * cookie on the server would require moving off static Pages to runtime SSR.
+ */
 export const THEME_INIT_SCRIPT = `(function () {
   let stored = null;
   try {
@@ -23,6 +28,3 @@ export const THEME_INIT_SCRIPT = `(function () {
     metaThemeColor.setAttribute('content', isDark ? '${THEME_COLORS.dark}' : '${THEME_COLORS.light}');
   }
 })();`;
-
-/** Fallback style for browsers without JS: reveal sections stay visible. */
-export const NO_JS_REVEAL_STYLE = '.reveal,.reveal-left,.reveal-right{opacity:1;transform:none}';

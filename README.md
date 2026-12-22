@@ -42,7 +42,7 @@ npm run dev
 
 ## Routing and locales
 
-Public routes are locale-prefixed: `/en`, `/pt`, and `/es`, with home, blog index (`/{locale}/blog`) and post (`/{locale}/blog/:slug`) pages. Internal locale id `br` is served under `/pt` with `lang="pt-BR"`. Blog posts stay English-only (`<article lang="en">`), while the surrounding UI is translated from synchronously available locale messages. The language switcher is link-based and preserves the current pathname, query string and hash.
+Public routes are locale-prefixed: `/en`, `/br`, and `/es`, with home, blog index (`/{locale}/blog`) and post (`/{locale}/blog/:slug`) pages. Brazilian Portuguese uses the `br` route segment with `lang="pt-BR"`. Blog posts stay English-only (`<article lang="en">`), while the surrounding UI is translated from synchronously available locale messages. The language switcher is link-based and preserves the current pathname, query string and hash.
 
 TanStack Start prerenders complete HTML for every public locale route at build time into `dist/` (`en/index.html`, etc.), including full post bodies, per-route title/description/canonical/Open Graph/Twitter tags and hreflang alternates. React hydrates over that HTML for client navigation and interactivity.
 
@@ -57,7 +57,7 @@ src/
   index.css                     # Tailwind + style layer manifest
   styles/                       # tokens, base, motion, markdown layers
   modules/
-    home/                       # home-page.tsx + components/ (hero, about, ...) + hooks/
+    home/                       # home-page.tsx + components/ (hero, about, ...)
     blog/                       # pages, components/, hooks/, lib/ (parsing, loading), content/posts/
     not-found/
   shared/
@@ -99,7 +99,7 @@ draft: false
 Markdown body (GFM tables, task lists and fenced code with syntax highlighting are supported).
 ```
 
-- File name: `YYYY-MM-DD-some-slug.md`. The canonical URL is `/en/blog/some-slug` (the date prefix is dropped); localized copies exist at `/pt/blog/some-slug` and `/es/blog/some-slug`.
+- File name: `YYYY-MM-DD-some-slug.md`. The canonical URL is `/en/blog/some-slug` (the date prefix is dropped); localized copies exist at `/br/blog/some-slug` and `/es/blog/some-slug`.
 - Quote titles that contain `: `.
 - `draft: true` posts show up in `npm run dev` only. They are excluded from production builds, the RSS feed and the sitemap.
 - Post bodies are loaded by the route loader (with a Query cache entry per router) and are present in the prerendered HTML; client navigation still works through the route tree.
@@ -121,9 +121,9 @@ CI (`.github/workflows/ci.yml`) runs lint, format check, unit tests with coverag
 Errors, performance traces, logs, metrics and browser profiles are sent to Sentry (project `avasconcelos-web`, org `poco-da-panela`).
 
 - Client initialization lives in `src/shared/lib/sentry.ts` and runs from `getRouter()` in the browser, using Sentry's TanStack Router browser tracing integration; production samples 10% of traces, development samples all of them.
-- `src/shared/telemetry.ts` is the single place for custom logs and metrics: theme changes, language changes, blog post views and 404s. Keep metric attributes low-cardinality; put high-cardinality details in logs.
+- `src/shared/lib/telemetry.ts` is the single place for custom logs and metrics: theme changes, language changes, blog post views and 404s. Keep metric attributes low-cardinality; put high-cardinality details in logs.
 - Browser profiling is Chromium-only and attaches profiles to sampled traces. `public/_headers` serves the required `Document-Policy: js-profiling` header in production; the Vite dev and preview servers set the same header locally.
 - `AppErrorBoundary` reports render errors with their component stack; route errors render a translated fallback through the router's `errorComponent`.
-- Theme is applied before paint by the root document's inline boot script; `useTheme` renders deterministic markup for hydration and syncs state in effects.
+- Theme is applied before paint by a tiny pre-paint script emitted once through TanStack Router's `ScriptOnce` in the root document (static hosting cannot read `localStorage` on a server); `useTheme` renders deterministic markup for hydration and syncs state in effects.
 - Source maps are generated and uploaded during `npm run build` only when `SENTRY_AUTH_TOKEN` is set, then deleted from `dist/`. Set it as a Cloudflare Pages build environment variable for the production build; builds without it skip map generation entirely.
 - `VITE_SENTRY_DSN` overrides the baked-in public DSN (see `.env.example`).

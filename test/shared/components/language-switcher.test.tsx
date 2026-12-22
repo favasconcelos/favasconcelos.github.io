@@ -17,7 +17,7 @@ describe('LanguageSwitcher', () => {
     expect(english).toHaveAccessibleName('EN — English');
     expect(english).toHaveAttribute('aria-current', 'page');
     expect(portuguese).not.toHaveAttribute('aria-current');
-    expect(portuguese).toHaveAttribute('href', '/pt/blog/hello-world?tag=meta#comments');
+    expect(portuguese).toHaveAttribute('href', '/br/blog/hello-world?tag=meta#comments');
     expect(spanish).not.toHaveAttribute('aria-current');
 
     fireEvent.click(portuguese);

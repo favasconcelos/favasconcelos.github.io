@@ -1,5 +1,4 @@
-/** Public URL locale segments, in hreflang order. */
-export const PUBLIC_LOCALE_SEGMENTS = ['en', 'pt', 'es'] as const;
+import { SUPPORTED_LOCALES } from '../src/shared/i18n/types.ts';
 
 export type PrerenderPage = {
   path: string;
@@ -12,7 +11,7 @@ export type PrerenderPage = {
 export function buildPrerenderPages(posts: Array<{ slug: string }>): PrerenderPage[] {
   const pages: PrerenderPage[] = [];
 
-  for (const locale of PUBLIC_LOCALE_SEGMENTS) {
+  for (const locale of SUPPORTED_LOCALES) {
     pages.push({ path: `/${locale}` }, { path: `/${locale}/blog` });
     for (const post of posts) pages.push({ path: `/${locale}/blog/${post.slug}` });
   }

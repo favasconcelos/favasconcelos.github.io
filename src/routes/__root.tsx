@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 import { QueryClientProvider, type QueryClient } from '@tanstack/react-query';
-import { HeadContent, Outlet, Scripts, createRootRouteWithContext, type AnyRouteMatch } from '@tanstack/react-router';
+import { HeadContent, Outlet, ScriptOnce, Scripts, createRootRouteWithContext, type AnyRouteMatch } from '@tanstack/react-router';
 import type { JSX, ReactNode } from 'react';
 
 import { NotFoundPage } from '@/modules/not-found/not-found-page';
@@ -12,7 +12,7 @@ import { I18nProvider } from '@/shared/i18n/context';
 import { getMessages } from '@/shared/i18n/messages';
 import { HTML_LANG } from '@/shared/i18n/types';
 import { HeaderControls } from '@/shared/layout/header-controls';
-import { NO_JS_REVEAL_STYLE, THEME_COLORS, THEME_INIT_SCRIPT } from '@/shared/lib/theme-boot';
+import { THEME_COLORS, THEME_INIT_SCRIPT } from '@/shared/lib/theme-boot';
 import { SITE_NAME, siteWideMeta } from '@/shared/seo/page-head';
 
 import appCss from '@/index.css?url';
@@ -70,10 +70,7 @@ function RootDocument({ children }: { children: ReactNode }): JSX.Element {
     <html lang={HTML_LANG[locale]} suppressHydrationWarning>
       <head>
         <HeadContent />
-        <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-        <noscript>
-          <style dangerouslySetInnerHTML={{ __html: NO_JS_REVEAL_STYLE }} />
-        </noscript>
+        <ScriptOnce>{THEME_INIT_SCRIPT}</ScriptOnce>
       </head>
       <body>
         <QueryClientProvider client={queryClient}>

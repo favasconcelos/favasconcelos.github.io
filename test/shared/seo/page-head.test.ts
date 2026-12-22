@@ -11,11 +11,11 @@ describe('buildPageHead', () => {
     const head = buildPageHead({ locale: 'br', path: '/blog' });
 
     expect(head.meta).toContainEqual({ title: 'Felipe Vasconcelos — Engenheiro de Software Sênior' });
-    expect(findMeta(head.meta, 'property', 'og:url')).toMatchObject({ content: 'https://avasconcelos.com/pt/blog' });
+    expect(findMeta(head.meta, 'property', 'og:url')).toMatchObject({ content: 'https://avasconcelos.com/br/blog' });
     expect(findMeta(head.meta, 'property', 'og:locale')).toMatchObject({ content: 'pt_BR' });
-    expect(head.links).toContainEqual({ rel: 'canonical', href: 'https://avasconcelos.com/pt/blog' });
+    expect(head.links).toContainEqual({ rel: 'canonical', href: 'https://avasconcelos.com/br/blog' });
     expect(head.links).toContainEqual({ rel: 'alternate', hrefLang: 'en', href: 'https://avasconcelos.com/en/blog' });
-    expect(head.links).toContainEqual({ rel: 'alternate', hrefLang: 'pt-BR', href: 'https://avasconcelos.com/pt/blog' });
+    expect(head.links).toContainEqual({ rel: 'alternate', hrefLang: 'pt-BR', href: 'https://avasconcelos.com/br/blog' });
     expect(head.links).toContainEqual({ rel: 'alternate', hrefLang: 'es', href: 'https://avasconcelos.com/es/blog' });
     expect(head.links).toContainEqual({ rel: 'alternate', hrefLang: 'x-default', href: 'https://avasconcelos.com/en/blog' });
   });

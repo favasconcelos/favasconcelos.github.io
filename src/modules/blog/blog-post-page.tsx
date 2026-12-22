@@ -8,7 +8,6 @@ import { usePostBody } from '@/modules/blog/hooks/use-post-body';
 import { formatPostDate } from '@/modules/blog/lib/format-post-date';
 import type { PostMeta } from '@/modules/blog/lib/parse-post';
 import { useLocale } from '@/shared/hooks/use-locale';
-import { publicSegmentFromLocale } from '@/shared/i18n/locale-routes';
 import { PageShell } from '@/shared/layout/page-shell';
 import { trackPostView } from '@/shared/lib/telemetry';
 
@@ -22,7 +21,6 @@ type BlogPostPageProps = {
 export function BlogPostPage({ post, body }: BlogPostPageProps): JSX.Element {
   const { locale, messages } = useLocale();
   const { blog } = messages;
-  const segment = publicSegmentFromLocale(locale);
   const { data } = usePostBody(post.slug, body);
   const resolvedBody = data ?? null;
 
@@ -32,7 +30,7 @@ export function BlogPostPage({ post, body }: BlogPostPageProps): JSX.Element {
 
   return (
     <PageShell>
-      <Link to="/$locale/blog" params={{ locale: segment }} className="text-text-muted hover:text-accent text-sm transition-colors duration-200">
+      <Link to="/$locale/blog" params={{ locale }} className="text-text-muted hover:text-accent text-sm transition-colors duration-200">
         {blog.backToPosts}
       </Link>
 

@@ -1,6 +1,5 @@
 import { renderWithProviders } from '@test/render';
 import { screen } from '@testing-library/react';
-import { createRef } from 'react';
 import { describe, expect, it } from 'vitest';
 
 import { PageShell } from '@/shared/layout/page-shell';
@@ -30,18 +29,15 @@ describe('PageShell', () => {
     expect(main).not.toHaveClass('max-w-3xl');
   });
 
-  it('forwards the main ref and caller classes to the main landmark', async () => {
-    const mainRef = createRef<HTMLElement>();
-
+  it('forwards caller classes to the main landmark', async () => {
     renderWithProviders(
-      <PageShell mainRef={mainRef} className="pb-0">
+      <PageShell className="pb-0">
         <p>Content</p>
       </PageShell>,
     );
 
     const main = await screen.findByRole('main');
 
-    expect(mainRef.current).toBe(main);
     expect(main).toHaveClass('pb-0');
   });
 });

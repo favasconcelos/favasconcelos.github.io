@@ -18,9 +18,7 @@ export function Section({ title, children, className, containIntrinsicSize, as =
 
   return (
     <Container className={cn('mx-auto max-w-3xl px-6 py-16', className)} style={containIntrinsicSize ? { contentVisibility: 'auto', containIntrinsicSize } : undefined}>
-      <div className="reveal">
-        <h2 className="text-accent text-xs font-semibold tracking-[0.2em] uppercase">{title}</h2>
-      </div>
+      <h2 className="text-accent text-xs font-semibold tracking-[0.2em] uppercase">{title}</h2>
       {children}
     </Container>
   );

@@ -25,10 +25,10 @@ describe('BlogPostPage', () => {
     const post = getPost('hello-world');
     if (!post) throw new Error('Expected hello-world post');
     const body = await loadPostBody(post.slug);
-    const { container } = renderWithProviders(<BlogPostPage post={post} body={body} />, { route: '/pt/blog/hello-world' });
+    const { container } = renderWithProviders(<BlogPostPage post={post} body={body} />, { route: '/br/blog/hello-world' });
 
-    expect(await screen.findByRole('link', { name: 'Voltar para todos os posts' })).toHaveAttribute('href', '/pt/blog');
-    expect(screen.getByRole('link', { name: 'meta' })).toHaveAttribute('href', '/pt/blog?tag=meta');
+    expect(await screen.findByRole('link', { name: 'Voltar para todos os posts' })).toHaveAttribute('href', '/br/blog');
+    expect(screen.getByRole('link', { name: 'meta' })).toHaveAttribute('href', '/br/blog?tag=meta');
     expect(container.querySelector('article')).toHaveAttribute('lang', 'en');
     expect(screen.getByRole('heading', { level: 2, name: 'Why a blog' })).toBeInTheDocument();
   });

@@ -1,6 +1,6 @@
 import { useRouterState } from '@tanstack/react-router';
 
-import { localeFromPublicSegment } from '@/shared/i18n/locale-routes';
+import { localeFromSegment } from '@/shared/i18n/locale-routes';
 import type { Locale } from '@/shared/i18n/types';
 
 /**
@@ -14,7 +14,7 @@ export function useActiveLocale(): Locale {
       const localeMatch = state.matches.find((match) => match.routeId === '/$locale');
       const params = localeMatch?.params as Record<string, unknown> | undefined;
       const segment = typeof params?.locale === 'string' ? params.locale : undefined;
-      return localeFromPublicSegment(segment) ?? 'en';
+      return localeFromSegment(segment) ?? 'en';
     },
   });
 }
