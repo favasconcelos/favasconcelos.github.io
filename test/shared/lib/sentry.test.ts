@@ -10,7 +10,6 @@ const router = {} as AnyRouter;
 vi.mock('@sentry/react', () => ({
   init: vi.fn(),
   getClient: vi.fn(),
-  browserProfilingIntegration: vi.fn(() => ({ name: 'profiling' })),
   tanstackRouterBrowserTracingIntegration: vi.fn(() => ({ name: 'routing' })),
 }));
 
@@ -55,10 +54,8 @@ describe('initSentry', () => {
     expect(Sentry.init).toHaveBeenCalledWith({
       dsn: 'https://public@sentry.example/1',
       environment: 'production',
-      integrations: [{ name: 'routing' }, { name: 'profiling' }],
+      integrations: [{ name: 'routing' }],
       tracesSampleRate: 0.1,
-      profileSessionSampleRate: 1,
-      profileLifecycle: 'trace',
       dataCollection: { userInfo: false },
     });
   });

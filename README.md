@@ -118,11 +118,10 @@ CI (`.github/workflows/ci.yml`) runs lint, format check, unit tests with coverag
 
 ## Monitoring
 
-Errors, performance traces, logs, metrics and browser profiles are sent to Sentry (project `avasconcelos-web`, org `poco-da-panela`).
+Errors, performance traces, logs and metrics are sent to Sentry (project `avasconcelos-web`, org `poco-da-panela`).
 
 - Client initialization lives in `src/shared/lib/sentry.ts` and runs from `getRouter()` in the browser, using Sentry's TanStack Router browser tracing integration; production samples 10% of traces, development samples all of them.
 - `src/shared/lib/telemetry.ts` is the single place for custom logs and metrics: theme changes, language changes, blog post views and 404s. Keep metric attributes low-cardinality; put high-cardinality details in logs.
-- Browser profiling is Chromium-only and attaches profiles to sampled traces. `public/_headers` serves the required `Document-Policy: js-profiling` header in production; the Vite dev and preview servers set the same header locally.
 - `AppErrorBoundary` reports render errors with their component stack; route errors render a translated fallback through the router's `errorComponent`.
 - Theme is applied before paint by a tiny pre-paint script emitted once through TanStack Router's `ScriptOnce` in the root document (static hosting cannot read `localStorage` on a server); `useTheme` renders deterministic markup for hydration and syncs state in effects.
 - Source maps are generated and uploaded during `npm run build` only when `SENTRY_AUTH_TOKEN` is set, then deleted from `dist/`. Set it as a Cloudflare Pages build environment variable for the production build; builds without it skip map generation entirely.
