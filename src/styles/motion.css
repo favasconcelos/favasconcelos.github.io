@@ -36,6 +36,16 @@
   transform: translateX(0);
 }
 
+/* Without JavaScript the observer never runs; keep prerendered content visible. */
+@media (scripting: none) {
+  .reveal,
+  .reveal-left,
+  .reveal-right {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* ── Blog loading states (terminal) ───────────────────────── */
 /* Decorative sequence: each node lives inside an aria-hidden wrapper, so the
    motion never competes with the status region's screen-reader text. */

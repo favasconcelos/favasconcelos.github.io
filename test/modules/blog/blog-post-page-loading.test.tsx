@@ -1,10 +1,10 @@
 import { renderWithProviders } from '@test/render';
 import { screen } from '@testing-library/react';
-import { Route, Routes } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { BlogPostPage } from '@/modules/blog/blog-post-page';
 import { usePostBody } from '@/modules/blog/hooks/use-post-body';
+import { getPost } from '@/modules/blog/lib/posts';
 
 vi.mock('@/modules/blog/hooks/use-post-body', () => ({ usePostBody: vi.fn() }));
 
@@ -16,12 +16,10 @@ beforeEach(() => {
 
 describe('BlogPostPage loading state', () => {
   it('renders the accessible body placeholder while the markdown is pending', async () => {
-    renderWithProviders(
-      <Routes>
-        <Route path="/blog/:slug" element={<BlogPostPage />} />
-      </Routes>,
-      { route: '/blog/hello-world' },
-    );
+    const post = getPost('hello-world');
+    if (!post) throw new Error('Expected hello-world post');
+
+    renderWithProviders(<BlogPostPage post={post} />, { route: '/en/blog/hello-world' });
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Hello, world ;)' })).toBeInTheDocument();
 

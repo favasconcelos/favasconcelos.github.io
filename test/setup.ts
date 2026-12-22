@@ -45,7 +45,6 @@ beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(TEST_TIME);
   window.localStorage.clear();
-  window.localStorage.setItem('preferred-language', 'en');
   document.documentElement.lang = 'en';
   document.documentElement.removeAttribute('data-theme');
 });

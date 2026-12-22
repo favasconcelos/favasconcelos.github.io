@@ -1,22 +1,24 @@
+import { Link, useLocation } from '@tanstack/react-router';
 import type { JSX } from 'react';
-import { Link, useLocation } from 'react-router';
 
 import { buttonVariants } from '@/shared/components/button-variants';
 import { useLocale } from '@/shared/hooks/use-locale';
+import { localeFromPathname, pathWithoutLocale, publicSegmentFromLocale } from '@/shared/i18n/locale-routes';
 
 type BlogNavLinkProps = {
   className?: string;
 };
 
-/** Toggles between the home and blog routes. */
+/** Toggles between the localized home and blog routes. */
 export function BlogNavLink({ className }: BlogNavLinkProps): JSX.Element {
   const { pathname } = useLocation();
-  const { messages } = useLocale();
-  const onHome = pathname === '/';
+  const { locale, messages } = useLocale();
+  const segment = publicSegmentFromLocale(localeFromPathname(pathname) ?? locale);
+  const onHome = pathWithoutLocale(pathname) === '';
   const label = onHome ? messages.blog.navBlog : messages.blog.navHome;
 
   return (
-    <Link to={onHome ? '/blog' : '/'} className={buttonVariants({ size: 'md', className })}>
+    <Link to={onHome ? '/$locale/blog' : '/$locale'} params={{ locale: segment }} className={buttonVariants({ size: 'md', className })}>
       {label}
     </Link>
   );

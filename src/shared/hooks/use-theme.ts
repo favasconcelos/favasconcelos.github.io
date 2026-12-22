@@ -1,15 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-const STORAGE_KEY = 'theme';
-type Theme = 'light' | 'dark';
+import { THEME_COLORS, THEME_STORAGE_KEY, type Theme } from '@/shared/lib/theme-boot';
 
 type UseThemeResult = {
   theme: Theme;
   toggleTheme: () => void;
 };
-
-/** Matches the theme colors in `index.html`'s pre-paint script. */
-const THEME_COLORS: Record<Theme, string> = { light: '#f8f7f2', dark: '#0f1117' };
 
 function getSystemTheme(): Theme {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -17,7 +13,7 @@ function getSystemTheme(): Theme {
 
 function getStoredTheme(): Theme | null {
   try {
-    const value = localStorage.getItem(STORAGE_KEY);
+    const value = localStorage.getItem(THEME_STORAGE_KEY);
     return value === 'light' || value === 'dark' ? value : null;
   } catch {
     return null;
@@ -26,7 +22,7 @@ function getStoredTheme(): Theme | null {
 
 function persistTheme(theme: Theme): void {
   try {
-    localStorage.setItem(STORAGE_KEY, theme);
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
   } catch {
     // Ignore storage errors (e.g. private mode).
   }
@@ -37,18 +33,36 @@ function applyTheme(theme: Theme): void {
   document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[theme]);
 }
 
+function readBootTheme(): Theme {
+  const booted = document.documentElement.getAttribute('data-theme');
+  if (booted === 'light' || booted === 'dark') return booted;
+  return getStoredTheme() ?? getSystemTheme();
+}
+
 /** Reads and persists the active color theme, following the OS until the user chooses. */
 export function useTheme(): UseThemeResult {
-  const [theme, setTheme] = useState<Theme>(() => getStoredTheme() ?? getSystemTheme());
-  const hasStoredTheme = useRef(getStoredTheme() !== null);
+  // First render is deterministic for SSR and hydration; the boot script
+  // already painted the right colors, and effects sync the control state.
+  const [theme, setTheme] = useState<Theme>('light');
+  const [ready, setReady] = useState(false);
+  const hasStoredTheme = useRef(false);
 
   useEffect(() => {
+    const initial = readBootTheme();
+    hasStoredTheme.current = getStoredTheme() !== null;
+    applyTheme(initial);
+    setTheme(initial);
+    setReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return;
     applyTheme(theme);
-  }, [theme]);
+  }, [ready, theme]);
 
   // Follow OS changes until the user picks a theme explicitly.
   useEffect(() => {
-    if (hasStoredTheme.current) return;
+    if (!ready || hasStoredTheme.current) return;
 
     const media = window.matchMedia('(prefers-color-scheme: dark)');
     const onChange = (event: MediaQueryListEvent) => {
@@ -58,7 +72,7 @@ export function useTheme(): UseThemeResult {
 
     media.addEventListener('change', onChange);
     return () => media.removeEventListener('change', onChange);
-  }, []);
+  }, [ready]);
 
   const toggleTheme = useCallback(() => {
     setTheme((current) => {
