@@ -1,6 +1,8 @@
 import type { JSX } from 'react';
 import { Link } from 'react-router';
 
+import { useLocale } from '@/shared/hooks/use-locale';
+import { localizedPath } from '@/shared/i18n/locale-routes';
 import { cn } from '@/shared/utils/cn';
 
 type TagLinkProps = {
@@ -9,11 +11,13 @@ type TagLinkProps = {
   className?: string;
 };
 
-/** Link that filters the blog index by tag. */
+/** Link that filters the localized blog index by tag. */
 export function TagLink({ tag, active = false, className }: TagLinkProps): JSX.Element {
+  const { locale } = useLocale();
+
   return (
     <Link
-      to={`/blog?tag=${encodeURIComponent(tag)}`}
+      to={`${localizedPath(locale, '/blog')}?tag=${encodeURIComponent(tag)}`}
       aria-current={active ? 'true' : undefined}
       className={cn(
         'rounded-control border px-2.5 py-0.5 text-xs transition duration-200 active:scale-[0.97] active:duration-100 motion-reduce:active:scale-100',

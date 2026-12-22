@@ -60,5 +60,5 @@ Senior Software Engineer with 15+ years building full-stack products across mobi
 
 ## Blog
 
-- [Blog](https://avasconcelos.com/blog): work in progress, weekly findings, packages and ideas (English)
+- [Blog](https://avasconcelos.com/en/blog): work in progress, weekly findings, packages and ideas (English)
 - [RSS feed](https://avasconcelos.com/rss.xml)

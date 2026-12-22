@@ -1,13 +1,13 @@
 import { resolve } from 'node:path';
 
+import { reactRouter } from '@react-router/dev/vite';
 import { sentryVitePlugin } from '@sentry/vite-plugin';
 import tailwindcss from '@tailwindcss/vite';
-import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
 import { blogFeedPlugin } from './vite-plugins/blog-feed.ts';
 import { blogMetaPlugin } from './vite-plugins/blog-meta.ts';
-import { blogPrerenderPlugin } from './vite-plugins/blog-prerender.ts';
+import { legacyRedirectsPlugin } from './vite-plugins/legacy-redirects.ts';
 
 const sentryAuthToken = process.env.SENTRY_AUTH_TOKEN;
 
@@ -24,18 +24,18 @@ export default defineConfig({
     headers: { 'Document-Policy': 'js-profiling' },
   },
   plugins: [
-    react(),
     tailwindcss(),
+    reactRouter(),
     blogMetaPlugin(),
     blogFeedPlugin(),
-    blogPrerenderPlugin(),
+    legacyRedirectsPlugin(),
     ...(sentryAuthToken
       ? [
           sentryVitePlugin({
             org: 'poco-da-panela',
             project: 'avasconcelos-web',
             authToken: sentryAuthToken,
-            sourcemaps: { filesToDeleteAfterUpload: ['./dist/**/*.map'] },
+            sourcemaps: { filesToDeleteAfterUpload: ['./build/client/**/*.map'] },
           }),
         ]
       : []),

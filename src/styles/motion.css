@@ -1,7 +1,8 @@
 /* ── Scroll reveal animations ─────────────────────────────── */
 /* `useScrollReveal` toggles `.visible` outside React, so these states
-   cannot be expressed as utilities. */
-.reveal {
+   cannot be expressed as utilities. Elements stay visible without JS; the
+   pre-paint script adds `.js` to scope the initial hidden state to JS visitors. */
+html.js .reveal {
   opacity: 0;
   transform: translateY(24px);
   transition:
@@ -9,12 +10,12 @@
     transform 0.45s var(--ease-out);
 }
 
-.reveal.visible {
+html.js .reveal.visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-.reveal-left {
+html.js .reveal-left {
   opacity: 0;
   transform: translateX(-32px);
   transition:
@@ -22,7 +23,7 @@
     transform 0.45s var(--ease-out);
 }
 
-.reveal-right {
+html.js .reveal-right {
   opacity: 0;
   transform: translateX(32px);
   transition:
@@ -30,8 +31,8 @@
     transform 0.45s var(--ease-out);
 }
 
-.reveal-left.visible,
-.reveal-right.visible {
+html.js .reveal-left.visible,
+html.js .reveal-right.visible {
   opacity: 1;
   transform: translateX(0);
 }
@@ -122,9 +123,9 @@
     scroll-behavior: auto;
   }
 
-  .reveal,
-  .reveal-left,
-  .reveal-right {
+  html.js .reveal,
+  html.js .reveal-left,
+  html.js .reveal-right {
     transition: none;
     opacity: 1;
     transform: none;

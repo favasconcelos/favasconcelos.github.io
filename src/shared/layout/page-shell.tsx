@@ -1,12 +1,10 @@
 import { type JSX, type ReactNode, type Ref } from 'react';
 
 import { useLocale } from '@/shared/hooks/use-locale';
-import { usePageMeta, type PageMeta } from '@/shared/hooks/use-page-meta';
 import { cn } from '@/shared/utils/cn';
 
 type PageShellProps = {
   children: ReactNode;
-  meta: PageMeta;
   /** Attaches the reveal observer or other route-level behavior to the main landmark. */
   mainRef?: Ref<HTMLElement>;
   /** Full-bleed layout for the landing page; defaults to the constrained column. */
@@ -14,12 +12,8 @@ type PageShellProps = {
   className?: string;
 };
 
-/**
- * Shared content frame: owns route metadata, the main landmark and the footer.
- * Pages only provide their content.
- */
-export function PageShell({ children, meta, mainRef, wide = false, className }: PageShellProps): JSX.Element {
-  usePageMeta(meta);
+/** Shared content frame: owns the main landmark and the footer. Pages only provide their content. */
+export function PageShell({ children, mainRef, wide = false, className }: PageShellProps): JSX.Element {
   const { messages } = useLocale();
   const year = new Date().getFullYear();
 

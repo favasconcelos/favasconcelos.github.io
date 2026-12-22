@@ -12,10 +12,11 @@
     "resolveJsonModule": true,
     "forceConsistentCasingInFileNames": true,
     "allowSyntheticDefaultImports": true,
+    "rootDirs": [".", "./.react-router/types"],
     "paths": {
       "@/*": ["./src/*"],
       "@test/*": ["./test/*"]
     }
   },
-  "include": ["src", "test", "e2e", "vite.config.ts", "vitest.config.ts", "playwright.config.ts", "vite-plugins"]
+  "include": ["src", "test", "e2e", "scripts", "vite-plugins", "vite.config.ts", "vitest.config.ts", "playwright.config.ts", "react-router.config.ts", ".react-router/types/**/*"]
 }

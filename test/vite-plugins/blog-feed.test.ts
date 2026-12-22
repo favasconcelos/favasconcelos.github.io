@@ -70,14 +70,15 @@ describe('loadPublishedPosts', () => {
 });
 
 describe('buildRss', () => {
-  it('writes absolute links, tags and escaped text', () => {
+  it('writes localized English links, tags, alternate links and escaped text', () => {
     const rss = buildRss([makePost({ slug: 'tom-jerry', title: 'Tom & Jerry <3 "quoted"', summary: "It's a summary & more", tags: ['a&b'] })]);
 
-    expect(rss).toContain('<link>https://avasconcelos.com/blog/tom-jerry</link>');
+    expect(rss).toContain('<link>https://avasconcelos.com/en/blog/tom-jerry</link>');
     expect(rss).toContain('<title>Tom &amp; Jerry &lt;3 &quot;quoted&quot;</title>');
     expect(rss).toContain('<description>It&apos;s a summary &amp; more</description>');
     expect(rss).toContain('<category>a&amp;b</category>');
     expect(rss).toContain('<pubDate>Thu, 01 Jan 2026 00:00:00 GMT</pubDate>');
+    expect(rss).toContain('<atom:link rel="alternate" type="text/html" hreflang="pt-BR" href="https://avasconcelos.com/pt/blog/tom-jerry" />');
     expect(rss).not.toContain('&amp;amp;');
   });
 
@@ -85,26 +86,31 @@ describe('buildRss', () => {
     const rss = buildRss([]);
 
     expect(rss).toContain('<channel>');
-    expect(rss).toContain('<link>https://avasconcelos.com/blog</link>');
+    expect(rss).toContain('<link>https://avasconcelos.com/en/blog</link>');
     expect(rss).not.toContain('<item>');
   });
 });
 
 describe('buildSitemap', () => {
-  it('includes the home, blog index and every post', () => {
+  it('includes every locale home, blog index and post with hreflang alternates', () => {
     const sitemap = buildSitemap([makePost({ slug: 'foo', date: '2026-02-01' }), makePost({ slug: 'bar', date: '2026-01-01' })]);
 
-    expect(sitemap).toContain('<loc>https://avasconcelos.com/</loc>');
-    expect(sitemap).toContain('<loc>https://avasconcelos.com/blog</loc>\n    <lastmod>2026-02-01</lastmod>');
-    expect(sitemap).toContain('<loc>https://avasconcelos.com/blog/foo</loc>');
-    expect(sitemap).toContain('<loc>https://avasconcelos.com/blog/bar</loc>');
+    expect(sitemap).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"');
+    expect(sitemap).toContain('<loc>https://avasconcelos.com/en</loc>');
+    expect(sitemap).toContain('<loc>https://avasconcelos.com/pt</loc>');
+    expect(sitemap).toContain('<loc>https://avasconcelos.com/es</loc>');
+    expect(sitemap).toContain('<loc>https://avasconcelos.com/en/blog</loc>\n    <lastmod>2026-02-01</lastmod>');
+    expect(sitemap).toContain('<loc>https://avasconcelos.com/pt/blog/foo</loc>');
+    expect(sitemap).toContain('<loc>https://avasconcelos.com/es/blog/bar</loc>');
+    expect(sitemap).toContain('<xhtml:link rel="alternate" hreflang="pt-BR" href="https://avasconcelos.com/pt/blog/foo" />');
+    expect(sitemap).toContain('<xhtml:link rel="alternate" hreflang="x-default" href="https://avasconcelos.com/en/blog/foo" />');
     expect(sitemap).not.toContain('undefined');
   });
 
   it('omits the blog lastmod when there are no posts', () => {
     const sitemap = buildSitemap([]);
 
-    expect(sitemap).toContain('<loc>https://avasconcelos.com/blog</loc>');
+    expect(sitemap).toContain('<loc>https://avasconcelos.com/en/blog</loc>');
     expect(sitemap).not.toContain('<lastmod>');
   });
 });
@@ -120,7 +126,7 @@ describe('blogFeedPlugin', () => {
       expect(emitFile).toHaveBeenNthCalledWith(1, expect.objectContaining({ type: 'asset', fileName: 'rss.xml', source: expect.stringContaining('<title>Hello</title>') }));
       expect(emitFile).toHaveBeenNthCalledWith(
         2,
-        expect.objectContaining({ type: 'asset', fileName: 'sitemap.xml', source: expect.stringContaining('<loc>https://avasconcelos.com/blog/hello</loc>') }),
+        expect.objectContaining({ type: 'asset', fileName: 'sitemap.xml', source: expect.stringContaining('<loc>https://avasconcelos.com/en/blog/hello</loc>') }),
       );
     } finally {
       rmSync(root, { recursive: true, force: true });

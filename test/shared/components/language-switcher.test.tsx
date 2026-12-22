@@ -1,40 +1,33 @@
 import { renderWithProviders } from '@test/render';
-import { fireEvent, screen, within } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { screen, within } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
 
 import { LanguageSwitcher } from '@/shared/components/language-switcher';
 
 describe('LanguageSwitcher', () => {
-  it('marks the active locale and updates the pressed state on selection', async () => {
-    renderWithProviders(<LanguageSwitcher />);
+  it('marks the active locale and links each option to the equivalent localized URL', async () => {
+    renderWithProviders(<LanguageSwitcher />, { route: '/en/blog?tag=tooling' });
 
-    const group = await screen.findByRole('group', { name: 'Select language' });
-    const english = within(group).getByRole('button', { name: 'EN — English' });
-    const portuguese = within(group).getByRole('button', { name: 'PT — Portuguese (Brazil)' });
-    const spanish = within(group).getByRole('button', { name: 'ES — Spanish' });
+    const nav = await screen.findByRole('navigation', { name: 'Select language' });
+    const english = within(nav).getByRole('link', { name: 'EN — English' });
+    const portuguese = within(nav).getByRole('link', { name: 'PT — Portuguese (Brazil)' });
+    const spanish = within(nav).getByRole('link', { name: 'ES — Spanish' });
 
     expect(english).toHaveTextContent('EN');
-    expect(english).toHaveAccessibleName('EN — English');
-    expect(english).toHaveAttribute('aria-pressed', 'true');
-    expect(portuguese).toHaveAttribute('aria-pressed', 'false');
-    expect(spanish).toHaveAttribute('aria-pressed', 'false');
-
-    fireEvent.click(portuguese);
-
-    expect(portuguese).toHaveAttribute('aria-pressed', 'true');
-    expect(english).toHaveAttribute('aria-pressed', 'false');
-    expect(spanish).toHaveAttribute('aria-pressed', 'false');
+    expect(english).toHaveAttribute('aria-current', 'page');
+    expect(english).toHaveAttribute('href', '/en/blog?tag=tooling');
+    expect(portuguese).not.toHaveAttribute('aria-current');
+    expect(portuguese).toHaveAttribute('href', '/pt/blog?tag=tooling');
+    expect(spanish).toHaveAttribute('href', '/es/blog?tag=tooling');
   });
 
-  it('keeps the current locale when the active option is clicked', async () => {
-    renderWithProviders(<LanguageSwitcher />);
+  it('reflects the Portuguese locale selected from the route', async () => {
+    renderWithProviders(<LanguageSwitcher />, { route: '/pt/blog' });
 
-    const english = await screen.findByRole('button', { name: 'EN — English' });
-    const setItem = vi.spyOn(Storage.prototype, 'setItem');
+    const nav = await screen.findByRole('navigation', { name: 'Selecionar idioma' });
+    const portuguese = within(nav).getByRole('link', { name: 'PT — Português (Brasil)' });
 
-    fireEvent.click(english);
-
-    expect(english).toHaveAttribute('aria-pressed', 'true');
-    expect(setItem).not.toHaveBeenCalled();
+    expect(portuguese).toHaveAttribute('aria-current', 'page');
+    expect(portuguese).toHaveAttribute('href', '/pt/blog');
   });
 });
