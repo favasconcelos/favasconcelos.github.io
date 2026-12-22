@@ -1,14 +1,39 @@
 # 404 page proposals
 
-Five directions for a 404 page that feels intentional rather than empty. Each mockup uses the site's real tokens (`src/styles/tokens.css`), Space Grotesk, header controls and footer, in light and dark themes and at desktop and mobile widths.
+Five initial directions for a 404 page that feels intentional rather than empty, plus the hybrid combining 3, 4 and 5. Each mockup uses the site's real tokens (`src/styles/tokens.css`), Space Grotesk, header controls and footer, in light and dark themes and at desktop and mobile widths.
 
-| #   | Direction                             | Angle                             | Effort |
-| --- | ------------------------------------- | --------------------------------- | ------ |
-| 1   | [Errata](#1-errata)                   | Quiet editorial typography        | S      |
-| 2   | [The Wayfinder](#2-the-wayfinder)     | Recovery-first search and links   | M      |
-| 3   | [O Frevo Sumiu](#3-o-frevo-sumiu)     | Playful inline-SVG frevo umbrella | S      |
-| 4   | [The Margin Note](#4-the-margin-note) | Content-connected detour          | M      |
-| 5   | [Unmatched Route](#5-unmatched-route) | Developer route-trace console     | M      |
+| #   | Direction                             | Angle                                 | Effort |
+| --- | ------------------------------------- | ------------------------------------- | ------ |
+| H   | [Your hybrid](#hybrid)                | Frevo hero + post shelf + route trace | M      |
+| 1   | [Errata](#1-errata)                   | Quiet editorial typography            | S      |
+| 2   | [The Wayfinder](#2-the-wayfinder)     | Recovery-first search and links       | M      |
+| 3   | [O Frevo Sumiu](#3-o-frevo-sumiu)     | Playful inline-SVG frevo umbrella     | S      |
+| 4   | [The Margin Note](#4-the-margin-note) | Content-connected detour              | M      |
+| 5   | [Unmatched Route](#5-unmatched-route) | Developer route-trace console         | M      |
+
+---
+
+## Hybrid
+
+**The selected mix.** Option 3's centered frevo umbrella hero, option 4's “While you're here” post shelf, and option 5's developer flavor reduced to a compact, expandable route trace under the copy.
+
+![Hybrid — light desktop](./06-hybrid-light.png)
+
+| Dark desktop                                   | Mobile light                                     | Mobile dark                                          |
+| ---------------------------------------------- | ------------------------------------------------ | ---------------------------------------------------- |
+| ![Hybrid — dark desktop](./06-hybrid-dark.png) | ![Hybrid — mobile light](./06-hybrid-mobile.png) | ![Hybrid — mobile dark](./06-hybrid-mobile-dark.png) |
+
+Expanded trace with the working command prompt (`home`, `blog`, `help`):
+
+![Hybrid — expanded route trace](./06-hybrid-expanded.png)
+
+**The look.** The hero stays centered and narrow: frevo `4 ☂ 4` art, existing `h1`, body copy and actions from option 3. Between body and actions sits one compact surface strip: `$ open /en/blog/typo` with the unmatched tail wavy-underlined, a branch hint always visible (`hint: /en/blog is a real route.`), and a disclosure labelled `route trace` that reveals the error, log and interactive prompt. Below a full-width rule, option 4's shelf spreads across `max-w-5xl`: a quiet label column and one ruled card with Latest / Same shelf / First note rows and `All writing →`. One `h1`, one filled primary action.
+
+**Copy.** Reuses option 3's `Page not found` and body, option 5's route-trace and command strings (localized in en/pt-BR/es; commands stay ASCII), and option 4's shelf labels and post metadata. With zero posts the shelf disappears; absent rows are omitted for one or two posts.
+
+**Implementation shape.** Rework `not-found-page.tsx`; add `not-found-art.tsx`, a compact `route-trace.tsx`, `detour-reading-list.tsx`, `pick-detour-posts.ts` and `missing-route.ts`; extend the `notFound` locale keys and the frevo keyframes. The trace mounts its interactive prompt client-side with static fallback markup; post selection uses synchronous `getPosts()` metadata. Tests cover post selection counts, trace commands/history/IME, no-JS fallback, reduced motion and locales.
+
+**Tradeoff.** Keeps personality, discovery and developer flavor without three competing heroes. Slightly taller page; the disclosure adds a little state and the shelf selection logic needs tests. Effort M.
 
 ---
 
