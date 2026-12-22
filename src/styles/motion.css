@@ -78,6 +78,37 @@
   }
 }
 
+/* ── 404 frevo umbrella ─────────────────────────────────────── */
+.frevo-icon {
+  transform-origin: 50% 73%;
+  animation: frevo-sway 3.6s ease-in-out infinite alternate;
+}
+
+.frevo-art:hover .frevo-icon,
+.frevo-scene:has(.frevo-trigger:hover) .frevo-icon {
+  animation: frevo-twirl 0.8s var(--ease-out);
+}
+
+@keyframes frevo-sway {
+  from {
+    transform: rotate(-9deg);
+  }
+
+  to {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes frevo-twirl {
+  from {
+    transform: rotate(-6deg);
+  }
+
+  to {
+    transform: rotate(354deg);
+  }
+}
+
 /* ── Reduced motion ───────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -96,5 +127,15 @@
 
   .loader-sweep-bar {
     width: 100%;
+  }
+
+  .frevo-icon {
+    animation: none;
+    transform: rotate(-6deg);
+  }
+
+  .frevo-art:hover .frevo-icon,
+  .frevo-scene:has(.frevo-trigger:hover) .frevo-icon {
+    animation: none;
   }
 }

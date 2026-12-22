@@ -1,14 +1,17 @@
 import { useRouterState } from '@tanstack/react-router';
+import { useEffect, useState } from 'react';
 
-import { localeFromSegment } from '@/shared/i18n/locale-routes';
+import { localeFromPathname, localeFromSegment } from '@/shared/i18n/locale-routes';
 import type { Locale } from '@/shared/i18n/types';
 
 /**
  * Reads the locale from the matched `$locale` route. Invalid or not-found
- * routes fall back to English so the single static 404 page hydrates cleanly.
+ * routes start in English so the single static 404 page hydrates cleanly, then
+ * upgrade to a supported locale in the pathname after mount.
  */
 export function useActiveLocale(): Locale {
-  return useRouterState({
+  const [hydrated, setHydrated] = useState(false);
+  const routeLocale = useRouterState({
     select: (state) => {
       if (state.matches.some((match) => match.status === 'notFound' || match._notFound)) return 'en';
       const localeMatch = state.matches.find((match) => match.routeId === '/$locale');
@@ -17,4 +20,12 @@ export function useActiveLocale(): Locale {
       return localeFromSegment(segment) ?? 'en';
     },
   });
+  const pathnameLocale = useRouterState({ select: (state) => localeFromPathname(state.location.pathname) });
+
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
+
+  if (hydrated) return pathnameLocale ?? routeLocale;
+  return routeLocale;
 }

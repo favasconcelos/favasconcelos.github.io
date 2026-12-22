@@ -114,17 +114,56 @@ test.describe('site smoke', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
   });
 
-  test('renders the 404 page with noindex metadata for missing and invalid routes', async ({ page }) => {
+  test('renders the hybrid 404 with noindex metadata, trace and post shelf', async ({ page }) => {
     await page.goto('/missing');
 
     await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+    await expect(page.locator('.frevo-art')).toHaveAttribute('aria-hidden', 'true');
+    await expect(page.getByRole('heading', { level: 2, name: 'While you’re here' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Hello, world ;)' })).toHaveAttribute('href', '/en/blog/hello-world');
+    await expect(page.getByText('hint: /en is a real route.')).toBeVisible();
+
+    await page.goto('/en/blog/typo');
+
+    await expect(page.getByText('hint: /en/blog is a real route.')).toBeVisible();
+    await page.locator('summary').click();
+    await page.getByRole('textbox', { name: 'Command' }).fill('help');
+    await page.getByRole('textbox', { name: 'Command' }).press('Enter');
+    await expect(page.getByRole('log', { name: 'Route trace output' })).toContainText('home — go to the home page');
 
     await page.goto('/fr');
 
     await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  });
+
+  test('upgrades a localized 404 to its locale after hydration', async ({ page }) => {
+    await page.goto('/br/missing');
+
+    await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
+    await expect(page.getByRole('heading', { level: 1, name: 'Página não encontrada' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Enquanto você está aqui' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Hello, world ;)' })).toHaveAttribute('href', '/br/blog/hello-world');
+    await expect(page.getByRole('link', { name: 'Voltar para o início' })).toHaveAttribute('href', '/br');
+    await expect(page.getByText('dica: /br é uma rota real.')).toBeVisible();
+  });
+
+  test('runs the 404 trace navigation commands', async ({ page }) => {
+    await page.goto('/en/blog/typo');
+
+    await page.locator('summary').click();
+    const command = page.getByRole('textbox', { name: 'Command' });
+
+    await command.fill('nope');
+    await command.press('Enter');
+    await expect(page.getByRole('log', { name: 'Route trace output' })).toContainText('command not found: nope. Try help.');
+
+    await command.fill('blog');
+    await command.press('Enter');
+    await expect(page).toHaveURL(/\/en\/blog$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Blog' })).toBeVisible();
   });
 
   test('persists the selected theme across reloads', async ({ page }) => {
@@ -168,6 +207,12 @@ test.describe('site smoke', () => {
 
     await expect(page.getByRole('heading', { level: 1, name: 'Hello, world ;)' })).toBeVisible();
     await expect(page.getByRole('heading', { level: 2, name: 'Why a blog' })).toBeVisible();
+
+    await page.goto('/missing');
+
+    await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'While you’re here' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Back to home' })).toHaveAttribute('href', '/en');
 
     await context.close();
   });
@@ -216,7 +261,10 @@ test.describe('static build output', () => {
 
     expect(notFound).toContain('<meta name="robots" content="noindex"');
     expect(notFound).toContain('Page not found');
+    expect(notFound).toContain('While you’re here');
+    expect(notFound).toContain('Every write goes through the same lock file');
     expect(notFound).not.toContain('rel="canonical"');
+    expect(notFound).not.toMatch(/open \/404/);
 
     const redirects = readDist('_redirects');
 
@@ -238,7 +286,7 @@ test.describe('static build output', () => {
 });
 
 test.describe('accessibility', () => {
-  for (const path of ['/en', '/br', '/es', '/en/blog', '/br/blog/hello-world', '/en/blog/hello-world']) {
+  for (const path of ['/en', '/br', '/es', '/en/blog', '/br/blog/hello-world', '/en/blog/hello-world', '/missing', '/br/missing']) {
     test(`${path} has no WCAG A/AA violations`, async ({ page }) => {
       await page.goto(path);
 
