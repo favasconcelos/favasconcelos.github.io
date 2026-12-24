@@ -19,7 +19,7 @@
     "check": "npm run fmt:check && npm run lint && npm run typecheck && npm test"
   },
   "dependencies": {
-    "@sentry/react": "11.25.0",
+    "@sentry/react": "11.28.0",
     "@tanstack/react-query": "5.108.7",
     "@tanstack/react-router": "1.171.0",
     "@tanstack/react-start": "1.170.1",
@@ -35,25 +35,25 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@playwright/test": "1.65.2",
-    "@sentry/vite-plugin": "11.25.0",
+    "@playwright/test": "1.66.0",
+    "@sentry/vite-plugin": "11.28.0",
     "@tailwindcss/vite": "4.3.5",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
     "@tsconfig/node24": "24.0.6",
     "@types/node": "26.6.12",
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.1",
     "@vitest/coverage-v8": "5.1.2",
-    "jsdom": "31.1.0",
-    "oxfmt": "0.82.0",
-    "oxlint": "1.97.0",
+    "jsdom": "31.3.0",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
     "tailwindcss": "4.3.5",
     "typescript": "7.0.2",
-    "vite": "8.4.2",
+    "vite": "8.4.4",
     "vitest": "5.1.2",
-    "wrangler": "4.173.0"
+    "wrangler": "4.175.0"
   }
 }
