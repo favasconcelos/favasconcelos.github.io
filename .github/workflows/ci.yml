@@ -12,10 +12,15 @@ permissions:
   # Required for the coverage action to write and update its pull-request comment.
   pull-requests: write
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   ci:
     name: Lint, Format, Test, Type-check & Build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout
@@ -69,7 +74,9 @@ jobs:
         run: npm run build
 
       - name: Install Playwright browser
+        timeout-minutes: 10
         run: npx playwright install --with-deps chromium
 
       - name: E2E tests
+        timeout-minutes: 10
         run: npm run test:e2e
